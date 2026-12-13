@@ -1,0 +1,92 @@
+esptool --chip esp32s3 --port COM14 --baud 460800 --before default-reset --after hard-reset write-flash --flash-mode dio --flash-freq 80m --flash-size 16MB 0x0 bootloader/bootloader.bin 0x8000 partition_table/partition-table.bin 0x10000 trail_car.bin
+esptool v5.7.0
+Serial port COM14:
+Connecting....
+Connected to ESP32-S3 on COM14:
+Chip type:          ESP32-S3 (QFN56) (revision v0.2)
+Features:           Wi-Fi, BT 5 (LE), Dual Core + LP Core, 240MHz, Embedded PSRAM 8MB (AP_3v3)
+Crystal frequency:  40MHz
+MAC:                ec:d6:1b:32:26:3c
+
+Uploading stub flasher...
+Running stub flasher...
+Stub flasher running.
+Changing baud rate to 460800...
+Changed.
+
+Configuring flash size...
+
+Writing 'bootloader/bootloader.bin' at 0x00000000...
+SHA digest in image updated.
+Flash will be erased from 0x00000000 to 0x00005fff...
+Compressed 20656 bytes to 13391...
+Writing at 0x000050b0 ============================== 100.0% 13.08kB/13.08kB [0s] 
+Wrote 20656 bytes (13391 compressed) at 0x00000000 in 0.5 seconds (323.7 kbit/s).
+Verifying written data...
+Hash of data verified.
+
+Writing 'partition_table/partition-table.bin' at 0x00008000...
+Flash will be erased from 0x00008000 to 0x00008fff...
+Compressed 3072 bytes to 105...
+Writing at 0x00008c00 ============================== 100.0% 105B/105B [0s] 
+Wrote 3072 bytes (105 compressed) at 0x00008000 in 0.0 seconds (660.0 kbit/s).
+Verifying written data...
+Hash of data verified.
+
+Writing 'trail_car.bin' at 0x00010000...
+Flash will be erased from 0x00010000 to 0x0012bfff...
+Compressed 1161984 bytes to 792907...
+Writing at 0x0001c1dd >                                2.1% 16.00kB/774.32kB [0s] 
+Writing at 0x00028180 =                                4.1% 32.00kB/774.32kB [0s] 
+Writing at 0x0002ec71 =>                               6.2% 48.00kB/774.32kB [1s] 
+Writing at 0x00033906 ==                               8.3% 64.00kB/774.32kB [1s] 
+Writing at 0x00038999 ===                             10.3% 80.00kB/774.32kB [1s] 
+Writing at 0x0003e789 ===>                            12.4% 96.00kB/774.32kB [2s] 
+Writing at 0x00045626 ====                            14.5% 112.00kB/774.32kB [2s] 
+Writing at 0x00050ac4 ====>                           16.5% 128.00kB/774.32kB [3s] 
+Writing at 0x00056488 =====>                          18.6% 144.00kB/774.32kB [3s] 
+Writing at 0x0005bf8e ======                          20.7% 160.00kB/774.32kB [3s] 
+Writing at 0x000614f4 ======>                         22.7% 176.00kB/774.32kB [4s] 
+Writing at 0x00066dcb =======                         24.8% 192.00kB/774.32kB [4s] 
+Writing at 0x0006c983 ========                        26.9% 208.00kB/774.32kB [5s] 
+Writing at 0x000720d4 ========>                       28.9% 224.00kB/774.32kB [5s] 
+Writing at 0x000773d5 =========                       31.0% 240.00kB/774.32kB [5s] 
+Writing at 0x0007d548 =========>                      33.1% 256.00kB/774.32kB [6s] 
+Writing at 0x00082c6d ==========>                     35.1% 272.00kB/774.32kB [6s] 
+Writing at 0x00087f23 ===========                     37.2% 288.00kB/774.32kB [7s] 
+Writing at 0x0008d2ef ===========>                    39.3% 304.00kB/774.32kB [7s] 
+Writing at 0x000928b9 ============                    41.3% 320.00kB/774.32kB [7s] 
+Writing at 0x00098079 =============                   43.4% 336.00kB/774.32kB [8s] 
+Writing at 0x0009d8c7 =============>                  45.5% 352.00kB/774.32kB [8s] 
+Writing at 0x000a2bb0 ==============                  47.5% 368.00kB/774.32kB [9s] 
+Writing at 0x000a80e9 ==============>                 49.6% 384.00kB/774.32kB [9s] 
+Writing at 0x000ad4f5 ===============                 51.7% 400.00kB/774.32kB [9s] 
+Writing at 0x000b26e7 ================                53.7% 416.00kB/774.32kB [10s] 
+Writing at 0x000b7bb9 ================>               55.8% 432.00kB/774.32kB [10s] 
+Writing at 0x000bd400 =================               57.9% 448.00kB/774.32kB [11s] 
+Writing at 0x000c294e =================>              59.9% 464.00kB/774.32kB [11s] 
+Writing at 0x000c7d10 ==================>             62.0% 480.00kB/774.32kB [11s] 
+Writing at 0x000cd271 ===================             64.1% 496.00kB/774.32kB [12s] 
+Writing at 0x000d28dd ===================>            66.1% 512.00kB/774.32kB [12s] 
+Writing at 0x000d8607 ====================            68.2% 528.00kB/774.32kB [13s] 
+Writing at 0x000dd590 =====================           70.3% 544.00kB/774.32kB [13s] 
+Writing at 0x000e2777 =====================>          72.3% 560.00kB/774.32kB [13s] 
+Writing at 0x000e77e2 ======================          74.4% 576.00kB/774.32kB [14s] 
+Writing at 0x000ec8f6 ======================>         76.5% 592.00kB/774.32kB [14s] 
+Writing at 0x000f1edd =======================>        78.5% 608.00kB/774.32kB [15s] 
+Writing at 0x000f6fe5 ========================        80.6% 624.00kB/774.32kB [15s] 
+Writing at 0x000fc192 ========================>       82.7% 640.00kB/774.32kB [15s] 
+Writing at 0x00101b72 =========================       84.7% 656.00kB/774.32kB [16s] 
+Writing at 0x00107392 ==========================      86.8% 672.00kB/774.32kB [16s] 
+Writing at 0x0010cd4f ==========================>     88.9% 688.00kB/774.32kB [16s] 
+Writing at 0x00112a34 ===========================     90.9% 704.00kB/774.32kB [17s] 
+Writing at 0x0011877a ===========================>    93.0% 720.00kB/774.32kB [17s] 
+Writing at 0x0011e8f8 ============================>   95.1% 736.00kB/774.32kB [18s] 
+Writing at 0x0012426a =============================   97.1% 752.00kB/774.32kB [18s] 
+Writing at 0x001291ca =============================>  99.2% 768.00kB/774.32kB [18s] 
+Writing at 0x0012bb00 ============================== 100.0% 774.32kB/774.32kB [19s] 
+Wrote 1161984 bytes (792907 compressed) at 0x00010000 in 19.1 seconds (485.5 kbit/s).
+Verifying written data...
+Hash of data verified.
+
+Hard resetting via RTS pin...
