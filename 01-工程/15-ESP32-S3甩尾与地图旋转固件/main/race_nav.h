@@ -1,0 +1,19 @@
+#pragma once
+
+#include "course.h"
+
+typedef struct {
+    float cost[2][COURSE_MAX_BINS];
+    int8_t signature[COURSE_MAX_BINS], turn[5];
+    uint8_t good[5];
+    unsigned bins, votes, conflict;
+    int candidate, candidate_dir, direction;
+    float mass, shape, coverage, age_mm, inside, delta, visible;
+    float position, correction, confidence, weight, settle, optical_hold;
+    float slip_hold;
+    bool seeded;
+} race_nav_t;
+
+void race_nav_start(race_nav_t *s, const course_profile_t *p);
+course_guidance_t race_nav_update(race_nav_t *s, course_run_t *r,const course_profile_t *p,
+    unsigned speed,bool odom,float dt,float traveled,float delta,line_observation_t line,float mm_s);
