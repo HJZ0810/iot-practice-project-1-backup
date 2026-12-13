@@ -17,7 +17,7 @@ import re
 import sqlite3
 
 from course_store import CourseStore, InvalidCourse
-from live_fit import LiveFit, fit
+from live_fit import LiveFit, fit, previous_race
 
 
 APP = Path(__file__).resolve().parent
@@ -227,16 +227,26 @@ class Handler(BaseHTTPRequestHandler):
             return self.respond(200, page.read_bytes(), "text/html; charset=utf-8")
         if not paired:
             return self.respond(403)
+        if self.path == "/api/previous-race":
+            # No shared lock while looking back through telemetry.
+            db = sqlite3.connect(DB.as_uri()+"?mode=ro",uri=True)
+            try:
+                data = previous_race(db)
+            finally:
+                db.close()
+            return self.respond(200,json.dumps(data,separators=(",",":")).encode(),"application/json")
         if self.path == "/api/live-fit":
             with self.relay.condition:
                 trace = self.relay.live_fit
                 key, samples = trace.key, tuple(trace.samples)
+                times = tuple(trace.times)
                 lengths = [row[0] for row in self.relay.db.execute(
                     "SELECT DISTINCT count*100 FROM courses WHERE verified=1 "
                     "AND id NOT IN (SELECT course_id FROM deleted_courses)")]
             result = fit(samples,lengths) if key else {}
-            if result:
+            if key:
                 result["run"] = key[1]
+                result["times"] = times
             return self.respond(200,json.dumps(result,separators=(",",":")).encode(),"application/json")
         if self.path == "/api/courses":
             with self.relay.condition:

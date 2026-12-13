@@ -2,6 +2,9 @@
 from bisect import bisect_right
 from math import cos, sin, pi
 from statistics import median
+from time import monotonic
+from collections import deque
+import json
 
 
 def _bends(samples):
@@ -149,18 +152,78 @@ class LiveFit:
     def __init__(self):
         self.key = None
         self.samples = []
+        self.times = deque(maxlen=3600)
+        self.started = 0
 
     def add(self,boot,live):
         path = live.get("path")
         if not isinstance(path,list) or len(path)<3 or not all(type(v) is int for v in path[:3]):
             return
         run,mm,yaw = path[:3]
-        if not run or not 0<=mm<=39000 or abs(yaw)>200000 or live.get("state")=="manual":
+        if not run or not 0<=mm<=2000000 or live.get("state")=="manual":
             return
         if (boot,run)!=self.key:
             if live.get("ready"):
                 return
             self.key = (boot,run)
             self.samples = [(0,0)] if 0<mm<=800 else []
+            self.times.clear()
+            self.started = monotonic()
+        # Preserve distance/time pairs beyond the geometry window, even with
+        # the browser asleep. The practice firmware has no competition timer.
+        task = live.get("task")
+        if isinstance(task,list) and len(task)>=3 and task[0] in (0,1):
+            elapsed = task[2] if task[0] else round((monotonic()-self.started)*1000)
+            if type(elapsed) is int and (not self.times or
+                    (mm>self.times[-1][0] and elapsed>self.times[-1][1])):
+                self.times.append((mm,elapsed))
+        if mm>39000 or abs(yaw)>200000:
+            return
         if not self.samples or mm-self.samples[-1][0]>=18:
             self.samples.append((mm,yaw))
+
+
+def previous_race(db):
+    """Recover a closed session after a relay restart. Logs have no gate timestamps."""
+    start = db.execute("SELECT boot,seq,received FROM logs WHERE json_extract(CAST(payload AS TEXT),"
+                       "'$.state')='race' ORDER BY rowid DESC LIMIT 1").fetchone()
+    if not start:
+        return {}
+    boot,seq,received=start
+    first=last=None
+    samples=[]
+    times=[]
+    distance=yaw=0
+    for payload, in db.execute("SELECT payload FROM logs WHERE boot=? AND seq>? ORDER BY seq LIMIT 5000",
+                               (boot,seq)):
+        r=json.loads(payload)
+        if r['state'] in ('stop','braking','idle'):
+            break
+        if r['state'] not in ('track','recovering','seeking','race_gate'):
+            continue
+        if first is None:
+            first=r['ms']
+        l,right=r['ticks']
+        us=r['steer_us']
+        z=(us-1780)/(820 if us>1780 else 480)
+        bend=max(0,z-.135) if z>0 else min(0,z+.135)
+        if last:
+            a,b,k=last
+            dl,dr=(l-a)/7.575,(right-b)/7.575
+            ds=max(0,(dl+dr)/2)
+            distance+=ds
+            yaw+=2.2*ds*(k+bend)/2+4*(dl-dr)
+        last=l,right,bend
+        mm=round(distance)
+        if not times or mm>times[-1][0]:
+            times.append((mm,r['ms']-first))
+            if mm<39000:
+                samples.append((mm,round(yaw)))
+    else:
+        return {}
+    lengths=[row[0] for row in db.execute("SELECT DISTINCT count*100 FROM courses WHERE verified=1 "
+                                          "AND id NOT IN (SELECT course_id FROM deleted_courses)")]
+    period=fit(samples,lengths).get("period")
+    if period and distance>=period:
+        return dict(times=times,period=period,received=received)
+    return {}
