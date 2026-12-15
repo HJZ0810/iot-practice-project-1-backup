@@ -1,0 +1,243 @@
+#include "race_nav.h"
+
+#include <math.h>
+#include <stdlib.h>
+#include <string.h>
+
+/* One state per possible current 100 mm cell and direction. Costs are
+   accumulated in distance, independent of speed, network and servo trim.
+   The filter lives in static RAM; the control loop never allocates. */
+static float bound(float x, float lo, float hi) { return fminf(hi, fmaxf(lo,x)); }
+static int wrap(int x, int n)
+{
+    if (x < 0) x += n;
+    if (x >= n) x -= n;
+    return x;
+}
+static float distance_error(float x, float length)
+{
+    if (x > length*.5f) x -= length;
+    if (x < -length*.5f) x += length;
+    return x;
+}
+static float wrap_mm(float x, float length)
+{
+    if (x >= length) x -= length;
+    if (x < 0) x += length;
+    return x;
+}
+static void reset_evidence(race_nav_t *s)
+{
+    memset(s->cost,0,sizeof(s->cost));
+    s->bins = s->votes = s->conflict = 0;
+    s->mass = s->shape = s->coverage = s->age_mm = 0;
+    s->inside = s->delta = s->visible = s->correction = 0;
+}
+void race_nav_start(race_nav_t *s, const course_profile_t *p)
+{
+    memset(s,0,sizeof(*s));
+    if (!p->verified || p->count<30 || p->count>COURSE_MAX_BINS) return;
+    int n=p->count;
+    for (int i=0;i<n;i++) {
+        int sum=0;
+        for (int j=-2;j<=2;j++) sum+=p->turn[wrap(i+j,n)];
+        s->signature[i]=lroundf(sum*.2f);
+    }
+    if (p->marked && p->start_mm<p->count*COURSE_BIN_MM) {
+        s->direction=1;
+        s->position=p->start_mm;
+        s->confidence=76;
+        s->seeded=true;
+    }
+}
+
+/* k is the most recently completed cell. Compare the five most recent
+   wheel increments to the same five cells, including across the seam.
+   A left turn at reverse travel has the opposite sign and different gain. */
+static void match_bin(race_nav_t *s, int n)
+{
+    unsigned slot=s->bins%5;
+    s->turn[slot]=lroundf(bound(230*s->delta/COURSE_BIN_MM,-100,100));
+    s->good[slot]=lroundf(100*s->visible/COURSE_BIN_MM);
+    s->delta=s->visible=s->inside=0;
+    s->bins++;
+    if (s->bins<5) return;
+    int sum=0,good=0;
+    for (int j=0;j<5;j++) { sum+=s->turn[j]; good+=s->good[j]; }
+    int obs=lroundf(bound(sum*.20f,-68,68));
+    float reliability=.48f+.52f*good/500;
+    s->mass=.974f*s->mass+reliability;
+    s->coverage=.974f*s->coverage+reliability*good/500;
+    s->shape=.974f*s->shape+reliability*bound((abs(obs)-8)/22.f,0,1);
+    float best=1e9f, other=1e9f;
+    int winner=0,sign=1;
+    for (int side=0;side<2;side++) {
+        int dir=side ? -1 : 1;
+        float *cost=s->cost[side];
+        /* Transport one cell forward without a second cost bank. */
+        float carry=cost[side ? 0 : n-1];
+        for (int k=side ? n-1 : 0; k>=0 && k<n; k+=dir) {
+            float last=cost[k];
+            float ref=s->signature[wrap(k-2*dir,n)]*(side ? -.86f : 1.08f);
+            float error=fminf(32,fabsf(obs-ref));
+            cost[k]=.974f*carry+reliability*error;
+            carry=last;
+        }
+        /* Accommodate slow slip without letting a single correction
+           transfer probability to the opposite straight. */
+        if (!(s->bins%6)) {
+            float prev=cost[n-1], first=cost[0];
+            for (int k=0;k<n;k++) {
+                float old=cost[k], next=k+1<n ? cost[k+1] : first;
+                cost[k]=fminf(old,32+fminf(prev,next));
+                prev=old;
+            }
+        }
+        for (int k=0;k<n;k++) if (cost[k]<best) {
+            best=cost[k]; winner=k; sign=dir;
+        }
+    }
+    for (int side=0;side<2;side++) for (int k=0;k<n;k++) {
+        int gap=abs(k-winner);
+        if ((side ? -1 : 1)==sign && (gap<=4 || gap>=n-4)) continue;
+        other=fminf(other,s->cost[side][k]);
+    }
+    float length=n*COURSE_BIN_MM;
+    float candidate=wrap_mm((winner+(sign>0))*COURSE_BIN_MM,length);
+    float error=distance_error(candidate-s->position,length);
+    float mean=best/s->mass, margin=(other-best)/s->mass;
+    bool informative=s->mass>=7 && s->shape>=3.2f && s->coverage>.48f*s->mass;
+    bool decisive=informative && mean<13.8f && margin>1.65f;
+    int step=abs(winner-wrap(s->candidate+sign,n));
+    bool consistent=s->candidate_dir==sign && (step<=1 || step>=n-1);
+    s->votes=decisive ? (consistent ? s->votes+1 : 1) : 0;
+    s->candidate=winner;
+    s->candidate_dir=sign;
+    float score=bound(82+4*margin-1.45f*mean,68,97);
+    bool near=s->direction==sign && fabsf(error)<=460;
+    /* After initialization a symmetric bend must not teleport the estimate.
+       Corrections stay local, limited again per millimetre in update(). */
+    if (s->votes>=(s->direction ? 3U : 5U) && good>=220 && (!s->direction || near)) {
+        if (!s->direction) {
+            s->position=candidate;
+            s->direction=sign;
+            s->correction=s->weight=0;
+            s->settle=.14f;
+        } else s->correction=bound(error*.72f,-90,90);
+        s->age_mm=0;
+        s->confidence=score;
+        s->conflict=0;
+        return;
+    }
+    if (!s->direction) return;
+    int dir=s->direction;
+    int k=wrap((int)lroundf(s->position/COURSE_BIN_MM)-(dir>0),n);
+    float *bank=s->cost[dir<0];
+    int close=k;
+    for (int j=-2;j<=2;j++) {
+        int bin=wrap(k+j,n);
+        if (bank[bin]+6*abs(j)<bank[close]) close=bin;
+    }
+    float residual=fabsf(obs-s->signature[wrap(close-2*dir,n)]*(dir<0 ? -.86f : 1.08f));
+    bool diverging=informative && residual>18 && bank[close]>best+3*s->mass;
+    if (diverging || residual>28) { if(s->conflict<10) ++s->conflict; }
+    else if (s->conflict) s->conflict--;
+    if (s->conflict>=3) {
+        s->confidence=fmaxf(0,s->confidence-16);
+        s->correction=0;
+    } else if (residual<16 && !diverging && good>=300) {
+        if (close!=k && abs(obs)>10 && bank[close]+12<bank[k]) {
+            float anchor=wrap_mm((close+(dir>0))*COURSE_BIN_MM,length);
+            s->correction=bound(.45f*distance_error(anchor-s->position,length),-55,55);
+        }
+        if (abs(obs)>10 && residual<11 && s->conflict==0) s->age_mm=0;
+        if (s->age_mm<length*.55f || (informative && near)) {
+            s->confidence=fminf(88,s->confidence+5);
+        } else s->confidence=fmaxf(0,s->confidence-2);
+    } else s->confidence=fmaxf(0,s->confidence-3);
+    if (s->age_mm>length*.85f || s->conflict>=9 || s->confidence<=0) {
+        s->confidence=s->weight=s->correction=0;
+        // Keep integrating the last continuous position with zero map authority.
+    }
+}
+
+static void preview(const race_nav_t *s, const course_profile_t *p, float speed, course_guidance_t *g)
+{
+    int n=p->count, dir=s->direction;
+    float lead=bound(20+.072f*speed,28,115);
+    float bin=wrap_mm(s->position+dir*lead,n*COURSE_BIN_MM)/COURSE_BIN_MM-.5f;
+    int a=(int)floorf(bin);
+    float u=bin-a;
+    a=wrap(a,n);
+    int b=wrap(a+1,n);
+    float turn=p->turn[a]+u*(p->turn[b]-p->turn[a]);
+    float learned=p->steer[a]+u*(p->steer[b]-p->steer[a]);
+    /* Reverse data can inform shape, never replay forward linkage trim. */
+    float request=dir<0 ? -.0092f*turn : .006f*learned+.0032f*turn;
+    float bend=bound((fabsf(turn)-5)/14,0,1);
+    g->steer=bound(request*bend,-.60f,.60f);
+    g->curvature=bound(dir*turn*bend/230,-.26f,.26f);
+}
+
+course_guidance_t race_nav_update(race_nav_t *s,course_run_t *r,const course_profile_t *p,
+    unsigned speed,bool odom,float dt,float traveled,float delta,line_observation_t line,float mm_s)
+{
+    course_guidance_t g={.speed=speed};
+    if (!p->verified || p->count<30 || p->count>COURSE_MAX_BINS) return g;
+    float length=p->count*COURSE_BIN_MM;
+    r->bad_odom_s=odom ? 0 : r->bad_odom_s+dt;
+    if (r->bad_odom_s>.16f && (s->bins || s->direction || s->inside>0)) {
+        reset_evidence(s);
+        s->weight=s->confidence=0;
+        r->loss_reason=MAP_LOSS_ODOMETRY;
+    }
+    if (odom && traveled>0) {
+        r->total_mm+=traveled;
+        r->tail_cool_mm=fmaxf(0,r->tail_cool_mm-traveled);
+        float remain=traveled;
+        while (remain>.0001f) {
+            float room=COURSE_BIN_MM-s->inside;
+            float piece=fminf(remain,room);
+            if (s->direction) {
+                float adjust=bound(s->correction,-.28f*piece,.28f*piece);
+                if(s->seeded) {
+                    // Limit accumulated trim to a small neighbourhood of the
+                    // marked origin plus encoder travel, including lap wraps.
+                    float predicted=fmodf(p->start_mm+r->total_mm-remain,length);
+                    float bias=distance_error(s->position-predicted,length);
+                    float limit=fminf(350,.045f*length);
+                    adjust=bound(bias+adjust,-limit,limit)-bias;
+                }
+                s->correction-=adjust;
+                s->position=wrap_mm(s->position+s->direction*piece+adjust,length);
+                s->age_mm+=piece;
+            }
+            s->inside+=piece;
+            s->delta+=delta*piece/traveled;
+            if (line.mask) s->visible+=piece;
+            remain-=piece;
+            if (piece>=room) match_bin(s,p->count);
+        }
+    }
+    /* On a long blank continue the distance estimate but mark it as
+       provisional, independent of the ordinary line-loss timer. */
+    r->loss_s=line.mask ? fmaxf(0,r->loss_s-3*dt) : r->loss_s+dt;
+    s->settle=fmaxf(0,s->settle-dt);
+    float offset=fabsf(line.center);
+    bool off=!line.mask || offset>=2.5f;
+    s->optical_hold=off ? .105f : fmaxf(0,s->optical_hold-dt);
+    bool trusted=s->direction && s->confidence>=(r->phase==COURSE_LOCKED ? 48 : 65) &&
+                 s->conflict<3 && r->bad_odom_s<.04f && r->loss_s<.16f;
+    r->phase=trusted ? COURSE_LOCKED : s->direction ? COURSE_DEGRADED : COURSE_LOCATING;
+    if (trusted) r->loss_reason=0;
+    else if (s->direction) r->loss_reason=!odom ? MAP_LOSS_ODOMETRY :
+        r->loss_s>=.16f ? MAP_LOSS_BLANK : MAP_LOSS_TURN;
+    float goal=trusted && s->settle<=0 && s->optical_hold<=0 && odom ?
+        bound((s->confidence-46)/32,0,1) : 0;
+    s->weight+=bound(goal-s->weight,-dt/.045f,dt/.30f);
+    if (s->direction && s->weight>0 && line.mask && odom && s->conflict<3) {
+        preview(s,p,mm_s,&g);
+        g.blend=s->weight*(s->seeded ? .72f : 1);
+    }
+    return g;
+}

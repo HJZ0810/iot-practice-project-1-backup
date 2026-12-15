@@ -1,0 +1,158 @@
+#include "test_log.h"
+
+#include <inttypes.h>
+#include <stdio.h>
+#include <string.h>
+#include "esp_timer.h"
+#include "freertos/FreeRTOS.h"
+
+enum { HISTORY = 96, SAMPLE_MS = 250 };
+
+typedef struct {
+    uint32_t seq, ms;
+    const char *event, *state, *reason;
+    int value, direction;
+    bool accepted, ai;
+    uint8_t speed;
+    uint8_t raw, track, line, phase_changes, imu_state, imu_fault;
+    int steer, pan, gz;
+    unsigned steer_read, pan_read;
+    float left, right;
+    int32_t ticks[2];
+    unsigned requested, phase, flags, mm, map_id;
+} event_t;
+
+static portMUX_TYPE lock = portMUX_INITIALIZER_UNLOCKED;
+static event_t ring[HISTORY];
+static uint32_t newest;
+
+static void append_event(event_t event)
+{
+    event.ms = (uint32_t)(esp_timer_get_time() / 1000);
+    portENTER_CRITICAL(&lock);
+    event.seq = ++newest;
+    ring[(event.seq - 1) % HISTORY] = event;
+    portEXIT_CRITICAL(&lock);
+}
+
+void test_log_network(const char *state, int value)
+{
+    append_event((event_t){.event = "network", .state = state, .reason = "", .value = value});
+}
+
+void test_log_state(const car_status_t *s)
+{
+    static const char *last_state, *last_notice;
+    static uint32_t last_ms;
+    static unsigned last_speed, last_phase, last_patch;
+    static bool last_ai, levels_ready;
+    static int32_t last_ticks[2];
+    static uint8_t last_imu, last_fault;
+    static uint8_t levels, phase_changes;
+    if (levels_ready) phase_changes |= levels ^ s->encoder_levels;
+    levels = s->encoder_levels;
+    levels_ready = true;
+    uint32_t now = (uint32_t)(esp_timer_get_time() / 1000);
+    bool transition = !last_state || strcmp(last_state, s->state) || strcmp(last_notice, s->notice) ||
+        last_ai != s->track_ai || last_speed != s->track_speed || last_phase != s->course_phase ||
+        last_patch!=s->last_patch;
+    bool idle = !strcmp(s->state,"idle");
+    bool changed_imu = last_imu!=s->imu_state || last_fault!=s->imu_fault;
+    bool moved = last_ticks[0]!=s->ticks[0] || last_ticks[1]!=s->ticks[1];
+    if (!transition && ((idle && !moved && !changed_imu) ||
+        now-last_ms < (idle ? 500U : changed_imu ? 50U : SAMPLE_MS))) return;
+    last_imu=s->imu_state; last_fault=s->imu_fault;
+    last_ticks[0]=s->ticks[0]; last_ticks[1]=s->ticks[1];
+    last_ai = s->track_ai;
+    last_speed = s->track_speed;
+    last_phase = s->course_phase;
+    last_patch = s->last_patch;
+    last_state = s->state;
+    last_notice = s->notice;
+    last_ms = now;
+    uint8_t changed = phase_changes;
+    phase_changes = 0;
+    append_event((event_t){
+        .phase_changes = changed, .imu_state=s->imu_state, .imu_fault=s->imu_fault,
+        .event = transition ? "state" : "sample", .state = s->state, .reason = s->notice,
+        /* State/sample fields only. Command value/direction stay unchanged. */
+        .gz=s->imu_state==2 ? s->yaw_rate : -9999, .map_id=s->course_id, .value = s->measured_mm_s, .direction = s->map_loss_reason,
+        .requested = s->requested_speed, .phase = s->course_phase, .mm = (s->course_mode & (TRACK_LEARN|TRACK_VERIFY)) ? s->course_mm : s->course_position_mm,
+        .flags = s->track_preview_slow | (s->track_rejoining<<1) | (s->track_ai_used<<2) |
+                 (s->track_differential<<3) | (s->map_control<<4) | (s->track_odometry<<5) |
+                 (s->tail_active<<6) | (s->track_ai_inferred<<7) | (s->capture_laps<<8) | ((unsigned)s->isolated_edges<<16) |
+                 ((unsigned)(s->nav_direction<0)<<10) | ((unsigned)(s->nav_direction!=0)<<11) |
+                 ((unsigned)s->last_patch<<12) | ((unsigned)s->nav_confidence<<24),
+        .accepted = s->servo_pwm_ok, .ai = s->track_ai, .speed = s->track_speed, .raw = s->raw_track, .track = s->track, .line = s->line_mask,
+        .ticks = {s->ticks[0],s->ticks[1]}, .steer = s->steer_us, .pan = s->pan_us, .left = s->duty_pct[0], .right = s->duty_pct[1],
+        .steer_read = s->steer_read_us, .pan_read = s->pan_read_us,
+    });
+}
+
+void test_log_command(test_action_t action, int value, int direction, bool accepted)
+{
+    static const char *const names[] = {"idle","stop","move","track","keep","steer","pan","ir","race","target","speed"};
+    if ((unsigned)action < sizeof(names) / sizeof(names[0])) {
+        append_event((event_t){
+            .event = "command", .state = names[action], .reason = accepted ? "" : "command_rejected",
+            .value = value, .direction = direction, .accepted = accepted,
+            .ai = (action == TEST_TRACK || action == TEST_RACE) && (direction & TRACK_AI),
+        });
+    }
+}
+
+size_t test_log_next(uint32_t after, uint32_t *sequence, char *out, size_t capacity)
+{
+    event_t event = {0};
+    portENTER_CRITICAL(&lock);
+    if (after < newest) {
+        uint32_t oldest = newest > HISTORY ? newest - HISTORY + 1 : 1;
+        uint32_t want = after + 1 < oldest ? oldest : after + 1;
+        event = ring[(want - 1) % HISTORY];
+    }
+    portEXIT_CRITICAL(&lock);
+    if (!event.seq) {
+        return 0;
+    }
+
+    int count = snprintf(out, capacity,
+        "{\"seq\":%" PRIu32 ",\"ms\":%" PRIu32 ",\"event\":\"%s\",\"state\":\"%s\",\"reason\":\"%s\","
+        "\"ok\":%s,\"ai\":%s,\"speed\":%u,\"value\":%d,\"direction\":%d,\"raw\":%u,\"track\":%u,\"line\":%u,"
+        "\"imu\":[%u,%u],\"ep\":%u,\"req\":%u,\"phase\":%u,\"flags\":%u,\"mm\":%u,\"map\":%u,\"gz\":%d,\"steer_us\":%d,\"pan_us\":%d,\"servo_read\":[%u,%u],\"duty\":[%.1f,%.1f],\"ticks\":[%" PRId32 ",%" PRId32 "]}\n",
+        event.seq, event.ms, event.event, event.state, event.reason, event.accepted ? "true" : "false", event.ai ? "true" : "false", (unsigned)event.speed,
+        event.value, event.direction, (unsigned)event.raw, (unsigned)event.track, (unsigned)event.line,
+        (unsigned)event.imu_state, (unsigned)event.imu_fault, (unsigned)event.phase_changes, event.requested, event.phase, event.flags, event.mm, event.map_id,
+        event.gz, event.steer, event.pan, event.steer_read, event.pan_read, event.left, event.right, event.ticks[0], event.ticks[1]);
+    // One unusually long event must never block all live relay updates.
+    if (count >= TEST_LOG_LINE_CAPACITY) {
+        count=snprintf(out,capacity,
+            "{\"seq\":%" PRIu32 ",\"ms\":%" PRIu32 ",\"event\":\"%s\",\"state\":\"%s\",\"reason\":\"%s\","
+            "\"ok\":%s,\"raw\":%u,\"track\":%u,\"gz\":%d,\"mm\":%u,\"ticks\":[%" PRId32 ",%" PRId32 "]}\n",
+            event.seq,event.ms,event.event,event.state,event.reason,event.accepted?"true":"false",
+            (unsigned)event.raw,(unsigned)event.track,event.gz,event.mm,event.ticks[0],event.ticks[1]);
+    }
+    if (count < 0 || (size_t)count >= capacity) {
+        return 0;
+    }
+    *sequence = event.seq;
+    return (size_t)count;
+}
+
+esp_err_t test_log_http_get(httpd_req_t *request)
+{
+    httpd_resp_set_type(request, "application/x-ndjson; charset=utf-8");
+    httpd_resp_set_hdr(request, "Cache-Control", "no-store");
+    char row[TEST_LOG_LINE_CAPACITY];
+    uint32_t sequence = 0;
+    /* Bound the work even if the control task continues to publish new events. */
+    for (unsigned i = 0; i < HISTORY; ++i) {
+        size_t bytes = test_log_next(sequence, &sequence, row, sizeof(row));
+        if (!bytes) {
+            break;
+        }
+        if (httpd_resp_send_chunk(request, row, bytes) != ESP_OK) {
+            return ESP_FAIL;
+        }
+    }
+    return httpd_resp_send_chunk(request, NULL, 0);
+}
