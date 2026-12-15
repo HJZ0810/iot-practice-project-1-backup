@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>靶道巡礼 · 赛前设置</title>
+<style>
+  :root {
+    --bg:#eef3f2; --paper:#fff; --ink:#162922; --quiet:#4a6259; --line:#d4e0db;
+    --accent:#006651; --accent-soft:#e1f1eb; --alert:#a23822; --alert-bg:#fff0e9;
+    --radius:16px; --shadow:0 3px 14px #0f3e2910;
+    font:15px/1.55 Inter,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;
+  }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  body { margin:0; color:var(--ink); background:var(--bg); }
+  button,input,select { font:inherit; }
+  button,select,input[type=checkbox],input[type=radio] { cursor:pointer; }
+  button:disabled,fieldset:disabled button { cursor:default; opacity:.56; }
+  button { min-height:42px; padding:8px 14px; border:1px solid var(--line); border-radius:9px;
+    background:var(--paper); color:var(--ink); font-weight:660; }
+  button:hover:not(:disabled) { border-color:var(--accent); color:var(--accent); }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+  h1,h2,p { margin:0; }
+  h1 { font-size:clamp(26px,4vw,34px); line-height:1.2; letter-spacing:-.025em; font-weight:770; }
+  h2 { font-size:19px; line-height:1.45; }
+  .muted,.hint { color:var(--quiet); }
+  .hint { font-size:13px; }
+  .shell { max-width:1120px; margin:auto; padding:34px 24px 64px; }
+  header { display:flex; gap:18px; justify-content:space-between; align-items:center; margin-bottom:22px; }
+  .identity { display:flex; align-items:center; gap:12px; }
+  .mark { width:42px; height:42px; border-radius:12px; color:#fff; background:var(--accent);
+    display:grid; place-items:center; flex:none; }
+  .mark::before { content:""; width:21px; height:14px; border:2px solid currentColor; border-radius:7px; }
+  .heading-note { font-size:13px; color:var(--quiet); margin-top:3px; }
+  .link-state { display:flex; align-items:center; gap:7px; padding:6px 10px; border:1px solid var(--line);
+    border-radius:999px; background:#fff; flex:none; font-size:13px; font-weight:650; }
+  .link-state::before { content:""; width:8px; height:8px; border-radius:50%; background:#8b8178; }
+  .link-state[data-online=true]::before { background:var(--accent); }
+  .dashboard { display:grid; grid-template-columns:minmax(0,1.19fr) minmax(0,1fr); gap:16px; align-items:start; }
+  .stack { display:grid; gap:14px; min-width:0; }
+  .panel { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
+    padding:20px; box-shadow:var(--shadow); min-width:0; }
+  .panel-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; }
+  fieldset { border:0; padding:0; margin:0; min-width:0; }
+  legend { padding:0; font-weight:680; margin-bottom:7px; }
+  .choose { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-bottom:13px; }
+  .choose label { display:flex; align-items:center; gap:8px; border:1px solid var(--line); border-radius:10px;
+    padding:10px; font-weight:700; cursor:pointer; }
+  .choose label:has(input:checked) { background:var(--accent-soft); border-color:var(--accent); color:var(--accent); }
+  input[type=radio],input[type=checkbox] { accent-color:var(--accent); width:17px; height:17px; flex:none; margin:0; }
+  .fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:12px 0; }
+  .field { display:flex; flex-direction:column; gap:5px; min-width:0; font-weight:630; font-size:13px; }
+  .field span { min-height:1.4em; }
+  .field input,.field select { width:100%; min-height:42px; padding:8px 9px; border:1px solid #b9cbc3;
+    border-radius:8px; color:var(--ink); background:#fff; font-size:15px; font-variant-numeric:tabular-nums; }
+  .check { display:flex; align-items:center; gap:8px; font-weight:660; margin:12px 0 4px; }
+  .advanced { border-top:1px solid var(--line); margin-top:17px; padding-top:3px; }
+  details + details { border-top:1px solid var(--line); }
+  summary { cursor:pointer; padding:11px 2px; font-weight:690; }
+  .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .primary { background:var(--accent); color:white; border-color:var(--accent); }
+  .primary:hover:not(:disabled) { color:#fff; background:#004f40; }
+  .message { margin-top:9px; padding:8px 10px; background:var(--accent-soft); color:#054e3e;
+    border-radius:7px; font-size:13px; overflow-wrap:anywhere; }
+  .message:empty { display:none; }
+  .message[data-error=true] { color:var(--alert); background:var(--alert-bg); }
+  .mini { color:var(--quiet); font-size:12px; font-weight:620; margin-bottom:5px; }
+  .mono { font-family:"IBM Plex Mono",Consolas,monospace; font-variant-numeric:tabular-nums; }
+  .sensor { list-style:none; display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:5px;
+    margin:4px 0 9px; padding:0; }
+  .sensor li { text-align:center; font-size:12px; color:var(--quiet); }
+  .sensor b { display:block; min-height:29px; padding:4px 1px; border-radius:6px; color:var(--quiet);
+    background:#eef4f1; border:1px solid var(--line); }
+  .sensor li[data-black=true] b { background:#153e34; border-color:#153e34; color:#fff; }
+  .axes { display:flex; justify-content:space-between; gap:4px; color:var(--quiet); font-size:12px; }
+  .readings { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px;
+    margin:12px 0 8px; }
+  .number { background:#f2f6f4; border-radius:9px; padding:7px 9px; min-width:0; }
+  .number output { display:block; color:var(--ink); font-weight:700; overflow-wrap:anywhere; }
+  .roll { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .roll button { min-height:38px; padding:6px 9px; font-size:13px; }
+  .servo-row { display:grid; grid-template-columns:45px repeat(3,minmax(0,1fr)); gap:5px;
+    align-items:center; margin-top:7px; font-size:13px; }
+  .servo-row button { min-height:36px; padding:6px 4px; }
+  .result-line { display:flex; gap:8px 15px; flex-wrap:wrap; color:var(--quiet); }
+  .export { display:inline-block; margin-top:9px; color:var(--accent); font-weight:690; }
+  .result-line output { color:var(--ink); font-weight:700; }
+  #splits { margin:6px 0 0; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:5px; }
+  #splits li { padding:3px 7px; border-radius:5px; background:#f1f5f4; font-size:13px; }
+  @media (max-width:760px) {
+    .dashboard { grid-template-columns:minmax(0,1fr); gap:13px; }
+    .shell { max-width:560px; padding:20px 12px 42px; }
+    .panel { padding:15px; }
+    header { margin-bottom:15px; gap:6px; }
+    .mark { width:34px; height:34px; border-radius:9px; }
+    .mark::before { width:17px; height:12px; }
+    .identity { gap:8px; }
+  }
+</style>
+<div class="shell">
+  <header>
+    <div class="identity">
+      <span class="mark" aria-hidden="true"></span>
+      <div><h1>靶道巡礼</h1><p class="heading-note">ESP32-S3-Zero · 赛前设置</p></div>
+    </div>
+    <span class="link-state" id="link" aria-live="polite">正在连接</span>
+  </header>
+  <main class="dashboard">
+    <section class="panel" aria-labelledby="raceTitle">
+      <div class="panel-heading"><h2 id="raceTitle">本场配置</h2></div>
+      <form id="configForm" novalidate>
+        <fieldset id="parameters" disabled>
+          <fieldset>
+            <legend>比赛模式</legend>
+            <div class="choose">
+              <label><input name="mode" type="radio" value="0" checked> 自主竞速</label>
+              <label><input name="mode" type="radio" value="1"> 自主打靶</label>
+            </div>
+          </fieldset>
+          <p id="modeHint" class="hint">沿黑线循迹，完成设置的圈数。</p>
+          <div class="fields" id="raceFields">
+            <label class="field"><span>竞速圈数</span><input name="race_laps" type="number" min="1" max="8" required inputmode="numeric"></label>
+          </div>
+          <div class="fields" id="targetFields" hidden>
+            <label class="field"><span>左靶 · 一道杠</span><select name="left_addr"><option value="1">01</option><option value="2">02</option></select></label>
+            <label class="field"><span>右靶 · 两道杠</span><select name="right_addr"><option value="1">01</option><option value="2">02</option></select></label>
+          </div>
+          <label class="check"><input name="calibrated" type="checkbox"> 已完成实车校准，允许按 BOOT 发车</label>
+          <p class="hint">赛前保存设置，裁判下令后短按 BOOT。车动之前会关闭热点。</p>
+          <div class="actions">
+            <button type="submit" class="primary">保存参数</button>
+            <button type="button" id="refresh">读取已保存参数</button>
+          </div>
+          <p class="message" id="saveMessage" role="status"></p>
+          <div class="advanced" id="advanced"></div>
+        </fieldset>
+      </form>
+    </section>
+    <div class="stack">
+      <section class="panel" aria-labelledby="diagTitle">
+        <div class="panel-heading"><h2 id="diagTitle">循迹与编码器</h2><span id="raw" class="mini mono">原始 —</span></div>
+        <p class="axes"><span>车头左侧</span><span>车头右侧</span></p>
+        <ol id="bits" class="sensor" aria-label="按左右顺序排列的灰度通道"></ol>
+        <p class="hint">深色代表压到黑线。遮住单路可核对通道顺序。</p>
+        <div class="readings">
+          <div class="number"><span class="mini">左轮正向计数</span><output id="left" class="mono">—</output></div>
+          <div class="number"><span class="mini">右轮正向计数</span><output id="right" class="mono">—</output></div>
+        </div>
+        <div class="roll"><button type="button" id="markOrigin" disabled>记录推车起点</button><output id="roll" class="hint mono"></output></div>
+      </section>
+      <section class="panel" aria-labelledby="servoTitle">
+        <div class="panel-heading"><h2 id="servoTitle">舵机静态对位</h2></div>
+        <p class="hint">使用已保存的脉宽。端点停留 3 秒，然后回中。</p>
+        <div class="servo-row"><b>转向</b>
+          <button type="button" data-steer="-1" data-pan="0" disabled>左</button>
+          <button type="button" data-steer="0" data-pan="0" disabled aria-label="转向回中">中</button>
+          <button type="button" data-steer="1" data-pan="0" disabled>右</button>
+        </div>
+        <div class="servo-row"><b>云台</b>
+          <button type="button" data-steer="0" data-pan="-1" disabled>左</button>
+          <button type="button" data-steer="0" data-pan="0" disabled aria-label="云台回中">中</button>
+          <button type="button" data-steer="0" data-pan="1" disabled>右</button>
+        </div>
+        <p id="previewMessage" class="message" role="status"></p>
+      </section>
+      <section class="panel" aria-labelledby="resultTitle">
+        <div class="panel-heading"><h2 id="resultTitle">车端记录</h2><span id="phase" class="mini">等待状态</span></div>
+        <p class="result-line">
+          <span>用时 <output id="time" class="mono">—</output></span>
+          <span>里程 <output id="distance" class="mono">—</output></span>
+          <span>发帧 / 回包 <output id="ir" class="mono">—</output></span>
+        </p>
+        <ul id="splits" aria-label="分圈时间"></ul>
+        <p id="scoring" class="hint"></p>
+        <a id="trace" class="export" href="/api/trace.csv" download hidden>下载本次运行 CSV</a>
+        <p id="notice" class="message" role="status" data-error="true"></p>
+      </section>
+    </div>
+  </main>
+</div>
+<script>
+'use strict';
+const byId = name => document.getElementById(name);
+const form = byId('configForm');
+const groupLabels = {
+  line:['循迹与丢线','前轮舵机控制方向。先核对八路灰度顺序，再调循迹增益。'],
+  lap:['计圈与白线','一圈里程应实测。白线模式只在预计起终点附近识别黑线短断口。'],
+  patch:['补丁与红外','以毫米设定横杠宽度与两杠间隙。云台脉宽请在舵机对位中标定。'],
+  wheels:['后轮与里程标定','推车正向走 1 米。两个正向计数都应增加，分别填入每米计数。'],
+  speed:['车速与电机闭环','先从低速验车。前轮偏转较大时会自动降低行驶速度。'],
+  servo:['舵机脉宽','用较小的端点偏移验证左右。确保舵机全程无机械顶死。']
+};
+const choices = {
+  dark_high:['黑线为低电平','黑线为高电平'],
+  reverse_sensors:['按 GL1 → GL8','按 GL8 → GL1'],
+  lap_source:['白线识别 + 里程窗口','仅里程估算'],
+  launch_on_white:['要求起跑时有中间黑线','已确认全白是起跑白段'],
+  swap_motors:['A 左 / B 右','B 左 / A 右'],
+  left_motor_rev:['正向','反向'], right_motor_rev:['正向','反向'],
+  left_encoder_rev:['原始计数','反向计数'], right_encoder_rev:['原始计数','反向计数']
+};
+const phases = {
+  startup:'上电自检',ready:'待命',arming:'发车准备',follow:'正在循迹',approach:'驶向瞄准点',
+  brake:'停车',aim:'云台瞄准',ir_hold:'红外发射',recenter:'云台回中',finished:'路线结束',partial:'已过线，发帧不足两次',fault:'保护停车'
+};
+const notices = {
+  needs_calibration:'请先核对灰度、后轮、舵机和赛道长度，然后启用 BOOT 发车。',
+  config_busy:'配置保存中，请稍后再按 BOOT。',
+  prestart_output:'电机或舵机输出异常，小车保持停车。',
+  stop_unsettled:'无法确认两后轮已停稳，本次未发帧。',
+  cutoff_failed:'驱动输出关闭失败，请切断车上动力。',
+  bad_start:'起跑位循迹状态异常，请把车头对正黑线。',
+  preview_active:'舵机正在对位，等待回中再按 BOOT。',
+  boot_stop:'已通过 BOOT 停车。',
+  line_lost:'丢线超过设定范围，小车已停。',
+  start_line_missing:'离开起跑位后没有找到黑线。',
+  gate_missing:'已超出白线窗口，检查一圈里程或白线是否覆盖黑线。',
+  wide_stuck:'过宽的黑色信号持续超限，检查灰度电平与赛道。',
+  left_stall:'左轮无有效速度反馈，请检查电机或编码器。',
+  right_stall:'右轮无有效速度反馈，请检查电机或编码器。',
+  left_reverse:'左轮速度反馈反向，请核对电机方向与编码器。',
+  right_reverse:'右轮速度反馈反向，请核对电机方向与编码器。',
+  run_timeout:'达到单次比赛时限，已停车。',
+  encoder_io:'编码器读取失败。', pwm_io:'电机 PWM 输出故障已锁止，检查接线后重新上电。', servo_io:'舵机 PWM 输出失败。',
+  ir_io:'红外串口写入失败。', control_late:'控制循环超时，已停车。',
+  wifi_off_failed:'热点关闭失败，小车保持停车。', wifi_restore_failed:'停车后热点恢复失败。'
+};
+let saved = null, last = null, origin = null, dirty = false, online = false, busy = false;
+const sensorNodes = Array.from({length:8}, (_,i) => {
+  const li = document.createElement('li');
+  const bit = document.createElement('b');
+  bit.textContent = '—';
+  li.append(bit, String(i + 1));
+  byId('bits').appendChild(li);
+  return li;
+});
+
+function message(id, text, error = false) {
+  const node = byId(id);
+  node.textContent = text;
+  node.dataset.error = error;
+}
+
+async function fetchLocal(path, options) {
+  const abort = new AbortController();
+  const timer = setTimeout(() => abort.abort(), 2400);
+  try {
+    const res = await fetch(path, {...options, cache:'no-store', signal:abort.signal});
+    if (!res.ok) throw Error(await res.text() || '请求失败');
+    return res.headers.get('content-type')?.includes('application/json') ? await res.json() : await res.text();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function submit(path, body) {
+  return fetchLocal(path, {method:'POST', headers:{'X-Car-Config':'1'}, body});
+}
+
+function syncEnabled() {
+  const available = online && saved && last && !last.active && last.state !== 'arming';
+  byId('parameters').disabled = !available || busy;
+  byId('markOrigin').disabled = !available;
+  for (const button of document.querySelectorAll('button[data-steer]')) button.disabled = !available || busy;
+}
+
+function showMode() {
+  const targets = form.elements.mode.value === '1';
+  byId('targetFields').hidden = !targets;
+  byId('raceFields').hidden = targets;
+  form.elements.race_laps.disabled = targets;
+  form.elements.left_addr.disabled = !targets;
+  form.elements.right_addr.disabled = !targets;
+  byId('modeHint').textContent = targets ? '一圈。按裁判抽签填写左右靶号，空白补丁直接通过。' :
+                                          '沿黑线循迹，完成设置的圈数。';
+}
+
+function fieldFor(param) {
+  const label = document.createElement('label');
+  label.className = 'field';
+  const title = document.createElement('span');
+  title.textContent = param.label + (param.unit ? '（' + param.unit + '）' : '');
+  const options = choices[param.key];
+  const control = document.createElement(options ? 'select' : 'input');
+  control.name = param.key;
+  if (options) {
+    options.forEach((option, v) => control.add(new Option(option, String(v))));
+  } else {
+    control.type = 'number';
+    control.min = param.min;
+    control.max = param.max;
+    control.inputMode = 'numeric';
+    control.required = true;
+  }
+  control.value = String(param.value);
+  label.append(title, control);
+  return label;
+}
+
+async function readConfig() {
+  const config = await fetchLocal('/api/config');
+  const advanced = byId('advanced');
+  const openGroups = Array.from(advanced.querySelectorAll('details[open]'), n => n.dataset.group);
+  const groups = {};
+  for (const [key, [title, help]] of Object.entries(groupLabels)) {
+    const panel = document.createElement('details');
+    panel.dataset.group = key;
+    panel.open = openGroups.includes(key);
+    const summary = document.createElement('summary');
+    summary.textContent = title;
+    const guide = document.createElement('p');
+    guide.className = 'hint';
+    guide.textContent = help;
+    const fields = document.createElement('div');
+    fields.className = 'fields';
+    panel.append(summary, guide, fields);
+    groups[key] = {panel, fields};
+  }
+  for (const param of config.params) {
+    if (param.group === 'race') {
+      const input = form.elements[param.key];
+      if (param.key === 'calibrated') input.checked = Boolean(param.value);
+      else input.value = String(param.value);
+    } else {
+      groups[param.group].fields.appendChild(fieldFor(param));
+    }
+  }
+  advanced.replaceChildren(...Object.values(groups).map(group => group.panel));
+  saved = config;
+  dirty = false;
+  showMode();
+  syncEnabled();
+}
+
+function updateRoll() {
+  if (!origin || !last || !saved) return;
+  const delta = last.ticks.map((value, index) => value - origin[index]);
+  const counts = Object.fromEntries(saved.params.map(p => [p.key, p.value]));
+  const mm = 500 * (delta[0] / counts.left_ticks_per_m + delta[1] / counts.right_ticks_per_m);
+  byId('roll').textContent = '增量 ' + delta.join(' / ') + ' tick · 估算 ' + Math.round(mm) + ' mm';
+}
+
+function renderStatus(s) {
+  last = s;
+  const raw = s.raw_track.toString(16).toUpperCase().padStart(2, '0');
+  byId('raw').textContent = '原始 0x' + raw;
+  sensorNodes.forEach((node, i) => {
+    const black = Boolean(s.track & (1 << i));
+    node.dataset.black = black;
+    node.firstChild.textContent = black ? '黑' : '白';
+    node.setAttribute('aria-label', '通道 ' + (i + 1) + (black ? ' 黑' : ' 白'));
+  });
+  byId('left').textContent = s.ticks[0];
+  byId('right').textContent = s.ticks[1];
+  byId('phase').textContent = phases[s.state] || s.state;
+  byId('time').textContent = (s.ms / 1000).toFixed(2) + ' s';
+  byId('distance').textContent = (s.mm / 1000).toFixed(2) + ' m';
+  byId('ir').textContent = s.shots + ' / ' + s.replies;
+  const splits = s.lap_ms.map((end, index) => {
+    const li = document.createElement('li');
+    const seconds = (end - (index ? s.lap_ms[index - 1] : 0)) / 1000;
+    li.textContent = '第 ' + (index + 1) + ' 圈 ' + seconds.toFixed(2) + ' s';
+    return li;
+  });
+  byId('splits').replaceChildren(...splits);
+  const notes = [];
+  if (s.lap_ms.length) notes.push(s.lap_source === 1 ? '里程估算圈数' : '白线识别圈数');
+  if (s.last_patch) notes.push('最近补丁 ' + (s.last_patch === 1 ? 'A' : 'B'));
+  if (s.last_addr) notes.push('最近发帧靶号 0' + s.last_addr);
+  if (s.trace_count && s.trace_dropped) notes.push('早期 ' + s.trace_dropped + ' 个采样已覆盖');
+  byId('scoring').textContent = notes.join(' · ');
+  byId('trace').hidden = !s.trace_count || s.active || s.state === 'arming';
+  message('notice', notices[s.notice] || s.notice || '', true);
+  updateRoll();
+}
+
+async function poll() {
+  try {
+    const status = await fetchLocal('/api/status');
+    online = true;
+    if (byId('link').dataset.online !== 'true') byId('link').textContent = '热点已连接';
+    byId('link').dataset.online = true;
+    renderStatus(status);
+    if (!saved && !busy && !status.active) await readConfig();
+  } catch {
+    online = false;
+    if (byId('link').dataset.online !== 'false') byId('link').textContent = '热点离线';
+    byId('link').dataset.online = false;
+  } finally {
+    syncEnabled();
+    setTimeout(poll, online ? 450 : 1200);
+  }
+}
+
+form.addEventListener('input', () => {
+  dirty = true;
+  showMode();
+  message('saveMessage','有未保存的修改');
+});
+
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  const invalid = Array.from(form.elements).find(control => control.willValidate && !control.validity.valid);
+  if (invalid) {
+    const section = invalid.closest('details');
+    if (section) section.open = true;
+    invalid.reportValidity();
+    return;
+  }
+  const data = new URLSearchParams();
+  data.set('revision', saved.revision);
+  for (const param of saved.params) {
+    const control = form.elements[param.key];
+    const value = param.key === 'calibrated' ? Number(control.checked) : control.value;
+    data.set(param.key, control.disabled ? param.value : value);
+  }
+  busy = true;
+  syncEnabled();
+  try {
+    const result = await submit('/api/config', data);
+    await readConfig();
+    message('saveMessage', result);
+  } catch (error) {
+    message('saveMessage', error.message, true);
+  } finally {
+    busy = false;
+    syncEnabled();
+  }
+});
+
+byId('refresh').addEventListener('click', async () => {
+  if (dirty && !window.confirm('重新读取将清除未保存的修改。继续吗？')) return;
+  busy = true;
+  syncEnabled();
+  try {
+    await readConfig();
+    message('saveMessage','已读取车上的参数');
+  } catch (error) {
+    message('saveMessage', error.message, true);
+  } finally {
+    busy = false;
+    syncEnabled();
+  }
+});
+
+byId('markOrigin').addEventListener('click', () => { origin = last.ticks.slice(); updateRoll(); });
+for (const button of document.querySelectorAll('button[data-steer]')) {
+  button.addEventListener('click', async () => {
+    if (dirty) { message('previewMessage','请保存修改后对位。',true); return; }
+    try {
+      const body = new URLSearchParams({steer:button.dataset.steer, pan:button.dataset.pan});
+      const result = await submit('/api/preview', body);
+      message('previewMessage', result);
+    } catch (error) {
+      message('previewMessage', error.message, true);
+    }
+  });
+}
+poll();
+</script>
+</html>
