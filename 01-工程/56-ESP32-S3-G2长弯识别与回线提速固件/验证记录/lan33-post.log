@@ -1,0 +1,13 @@
+physical LAN 1.6.33-g2 idle 192.168.137.136 True
+158.0.8127.18
+initial 车况直连 · 95 ms · 服务器控制 直连 · 云控
+refresh 车况直连 · 70 ms · 服务器控制
+errors []
+denied 直连暂不可用，暂用云控并自动重试。
+reconnected after permission and online event
+errors []
+guest no probe
+errors []
+changed address refreshed once
+errors []
+PASS 10 real LAN status responses with paired relay fixture, no actuator writes

@@ -1,0 +1,17 @@
+side -1 mode 0 request 100 corner 96.00
+high yaw steering 0.348 split 13.45, low yaw 0.705 split 21.74
+side -1 mode 1 request 100 corner 100.00
+side -1 mode 2 request 100 corner 100.00
+side -1 mode 3 request 100 corner 100.00
+side -1 mode 4 request 100 corner 100.00
+side -1 mode 0 request 96 corner 96.00
+high yaw steering 0.348 split 13.45, low yaw 0.705 split 21.74
+side +1 mode 0 request 100 corner 96.00
+high yaw steering 0.348 split 15.56, low yaw 0.705 split 25.08
+side +1 mode 1 request 100 corner 100.00
+side +1 mode 2 request 100 corner 100.00
+side +1 mode 3 request 100 corner 100.00
+side +1 mode 4 request 100 corner 100.00
+side +1 mode 0 request 96 corner 96.00
+high yaw steering 0.348 split 15.56, low yaw 0.705 split 25.08
+PASS fast bend ceiling, straight recovery, turn direction, search release and fallback

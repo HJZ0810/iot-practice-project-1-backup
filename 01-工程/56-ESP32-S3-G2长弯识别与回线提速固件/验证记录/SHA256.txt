@@ -1,0 +1,2 @@
+14325ade1f03c18ff9a9ad82a7a846cff82e99a0f7b7f92701e50c1c939ba487  firmware/trail_car.bin
+ac265d5311113d4e5ce163751dbb33720e4623eb85ff1d3e3283859f3b4ab57c  cloud/dashboard.html

@@ -1,0 +1,5 @@
+PASS rejected first lap, clean relearn, later failure, skip, reset and both signs
+side 1 pulse 0.214 0.060 split 19.152 4.000
+PASS centre pulse, full straight, fresh bend, yaw excess, rapid return and loss
+side -1 pulse -0.204 -0.060 split 16.560 4.000
+PASS centre pulse, full straight, fresh bend, yaw excess, rapid return and loss

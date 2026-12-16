@@ -1,0 +1,24 @@
+32
+742 745 motion 2.438 min steering -0.13238 mean pwm 100.0
+855 859 motion 2.378 min steering -0.03765 mean pwm 100.0
+926 929 motion 3.131 min steering -0.28203 mean pwm 100.0
+742 929 motion 91.088 min steering -0.97386 mean pwm 88.63
+826 834 motion 4.229 min steering -0.88586 mean pwm 82.94
+timings rejoin
+749 95% [790] ms
+770 95% [1170] ms
+799 95% [1085] ms
+863 95% [1085] ms
+907 95% [1105] ms
+33
+742 745 motion 2.306 min steering -0.05567 mean pwm 100.0
+855 859 motion 2.524 min steering -0.03765 mean pwm 100.0
+926 929 motion 2.963 min steering -0.06894 mean pwm 100.0
+742 929 motion 90.357 min steering -0.97386 mean pwm 88.71
+826 834 motion 4.229 min steering -0.88586 mean pwm 82.94
+timings rejoin
+749 95% [720] ms
+770 95% [1170] ms
+799 95% [1085] ms
+863 95% [1085] ms
+907 95% [1105] ms
