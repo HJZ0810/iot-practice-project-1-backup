@@ -1,0 +1,5 @@
+Double stripe, 10 ms centre and 10 ms edge: 26/30 bridge frames
+Double stripe, 15 ms mixed gap: 25/28 bridge frames, PWM 100.0
+Settled rejoin 65 to 100: 305 ms
+Straight model 90%: peak 1021.5 final 1021.5 mm/s, PWM 90.00
+Straight model 100%: peak 1135.0 final 1135.0 mm/s, PWM 100.00

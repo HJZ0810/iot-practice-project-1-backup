@@ -1,0 +1,5 @@
+46 source files match stage/main. Partition table unchanged.
+trail_car.bin binary size 0x131cb0 bytes. Smallest app partition is 0x177000 bytes. 0x45350 bytes (18%) free.
+SHA-256  9732f9b1f4413996d84fd3f672c3b044a706d34f57b5e7e33207bcd2537e2814
+Host test PASS lines  286
+固定停车方式为满圈停车。旧版白区停车仅保留历史状态翻译。

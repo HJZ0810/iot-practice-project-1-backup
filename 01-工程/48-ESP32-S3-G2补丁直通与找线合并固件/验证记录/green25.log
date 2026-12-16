@@ -1,0 +1,11 @@
+PASS lap 1..8 incl. patch at finish, bounded mark correction
+diff=0 request=50 black+white race=1 min_outer=50.0 brake_frames=0
+diff=0 request=50 white race=1 min_outer=50.0 brake_frames=0
+diff=0 request=100 black+white race=1 min_outer=100.0 brake_frames=0
+diff=0 request=100 white race=1 min_outer=100.0 brake_frames=0
+diff=1 request=50 black+white race=1 min_outer=50.0 brake_frames=0
+diff=1 request=50 white race=1 min_outer=50.0 brake_frames=0
+diff=1 request=100 black+white race=1 min_outer=100.0 brake_frames=0
+diff=1 request=100 white race=1 min_outer=100.0 brake_frames=0
+diff=1 request=100 black+white race=0 min_outer=0.0 brake_frames=36
+PASS short patches, practice isolation, sustained loss

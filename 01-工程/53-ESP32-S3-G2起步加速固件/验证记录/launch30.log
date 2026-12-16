@@ -1,0 +1,5 @@
+race=1 request=100 speed_model=1 half=245 ms full=485 ms
+race=1 request=100 speed_model=0 half=245 ms full=485 ms
+race=1 request=60 speed_model=1 half=640 ms full=910 ms
+race=0 request=100 speed_model=1 half=820 ms full=1275 ms
+PASS one launch per start, stripe, loss, edge, yaw, invalid sensors and stalled encoder

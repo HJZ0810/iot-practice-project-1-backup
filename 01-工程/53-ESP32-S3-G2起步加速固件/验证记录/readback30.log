@@ -1,0 +1,4 @@
+Board 192.168.137.136 1.6.30-g2
+idle True [0.0, 0.0] [0, 0]
+idle True [0.0, 0.0] [0, 0]
+MATCH 88 saved parameters, ready True imu [2, 0, 0, 0] encoders 3

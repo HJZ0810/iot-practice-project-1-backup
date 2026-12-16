@@ -1,0 +1,5 @@
+idle True [0.0, 0.0] [0, 0]
+idle True [0.0, 0.0] [0, 0]
+1.6.27-g2
+MATCH 88 saved parameters, ready True imu [2, 0, 0, 0] encoders 3
+PD 900 34

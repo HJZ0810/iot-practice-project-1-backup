@@ -1,0 +1,57 @@
+Activating ESP-IDF 6.1
+Setting IDF_PATH to 'D:\Espressif\v6.1.1\esp-idf'.
+* Checking python version ... 3.11.15
+* Checking python dependencies ... OK
+* Deactivating the current ESP-IDF environment (if any) ... OK
+* Establishing a new ESP-IDF environment ... OK
+* Identifying shell ... pwsh.exe
+* Detecting outdated tools in system ... OK - no outdated tools found
+
+Done! You can now compile ESP-IDF projects.
+Go to the project directory and run:
+
+  idf.py build
+
+[1/9] Performing build step for 'bootloader'
+[1/1] C:\Windows\system32\cmd.exe /C "cd /D D:\PRO\G2-race-20261216\stage\build\bootloader && D:\Espressif\tools\python_env\idf6.1_py3.11_env\Scripts\python.exe D:/Espressif/v6.1.1/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 D:/PRO/G2-race-20261216/stage/build/bootloader/bootloader.bin"
+
+Bootloader binary size 0x50d0 bytes. 0x2f30 bytes (37%) free.
+
+
+[2/9] No install step for 'bootloader'
+[3/9] Completed 'bootloader'
+[4/9] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/test_log.c.obj
+[5/9] Linking C static library esp-idf\main\libmain.a
+[6/9] Generating esp-idf/esp_system/ld/sections.ld
+Skipping linker script generation, section names unchanged
+
+[7/9] Linking CXX executable trail_car.elf
+[8/9] Generating binary image from built executable
+esptool v5.7.0
+
+Creating ESP32-S3 image...
+
+Merged 3 ELF sections.
+
+Successfully created ESP32-S3 image.
+
+Generated D:/PRO/G2-race-20261216/stage/build/trail_car.bin
+[9/9] C:\Windows\system32\cmd.exe /C "cd /D D:\PRO\G2-race-20261216\stage\build && D:\Espressif\tools\python_env\idf6.1_py3.11_env\Scripts\python.exe D:/Espressif/v6.1.1/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app D:/PRO/G2-race-20261216/stage/build/partition_table/partition-table.bin D:/PRO/G2-race-20261216/stage/build/trail_car.bin"
+trail_car.bin binary size 0x12e910 bytes. Smallest app partition is 0x177000 bytes. 0x486f0 bytes (19%) free.
+
+Executing action: all (aliases: build)
+Running ninja in directory D:\PRO\G2-race-20261216\stage\build
+Executing "ninja all"...
+
+
+Project build complete. To flash, run:
+ idf.py flash
+or
+ idf.py -p PORT flash
+or
+ python -m esptool --chip esp32s3 -b 460800 --before default-reset --after hard-reset write-flash --flash-mode dio --flash-size 4MB --flash-freq 80m 0x0 D:\PRO\G2-race-20261216\stage\build\bootloader\bootloader.bin 0x8000 D:\PRO\G2-race-20261216\stage\build\partition_table\partition-table.bin 0x10000 D:\PRO\G2-race-20261216\stage\build\trail_car.bin
+or from the "D:\PRO\G2-race-20261216\stage\build" directory
+ python -m esptool --chip esp32s3 -b 460800 --before default-reset --after hard-reset write-flash "@flash_args"
+Build: D:\PRO\G2-race-20261216\stage\build
+Flash files: C:\Users\Administrator\Pictures\pic\物联网实训\codex-代码存放 - 副本\versions\1.6.23-g2\firmware
+The build did not open a serial port or flash a device.

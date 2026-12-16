@@ -1,0 +1,6 @@
+sprint 0 launch 0 to 100 = 1275 ms
+50ms loss then centered: minimum 81.5, final 100.0
+sprint 1 launch 0 to 100 = 825 ms
+50ms loss then centered: minimum 81.5, final 100.0
+marked origin 265 mm: locked 3960/3960, active curve 1864, finish 265.0 mm
+PASS two laps, invalid odometry releases fixed start, unmarked start remains free

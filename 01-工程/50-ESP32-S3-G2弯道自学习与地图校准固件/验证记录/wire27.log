@@ -1,0 +1,4 @@
+PASS status 57 keys 1037 -> 473 bytes
+PASS status 57 keys 1033 -> 473 bytes
+PASS log overflow, schema, order, lap retention 97 events 31075 -> 12896 bytes
+PASS loopback legacy + binary HTTP 204, truncated HTTP 400

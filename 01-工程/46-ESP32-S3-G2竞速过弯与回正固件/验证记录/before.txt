@@ -1,0 +1,3 @@
+gap routed to white gate = 1
+straight ramp 100 = 845 ms (simulated odometry)
+80 ms edge loss: mapped 90.4, fallback 90.4

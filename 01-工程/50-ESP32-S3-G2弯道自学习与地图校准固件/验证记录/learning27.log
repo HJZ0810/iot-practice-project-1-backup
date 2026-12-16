@@ -1,0 +1,3 @@
+direction +1 active 862 scale 0.99081 mark updates 4 phase 70.8
+direction -1 active 862 scale 0.99081 mark updates 4 phase 70.8
+PASS first lap silent, both directions, scale tracking, no blind authority, bad odometry and reset

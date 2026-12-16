@@ -1,0 +1,14 @@
+gap routed to white gate = 0
+straight ramp 100 = 745 ms (simulated odometry)
+80 ms edge loss: mapped 100.0, fallback 90.4
+course 13 direction -1: trusted 3500/5940, curve 1580, straight 1671
+side -1 sprint 0 map 0 command variation 1.836
+side -1 sprint 1 map 0 command variation 0.984
+side -1 sprint 1 map 1 command variation 0.972
+exit -1 steering + split: original 0.167, free 0.055, map 0.050
+course 13 direction +1: trusted 3821/5940, curve 1754, straight 1885
+side +1 sprint 0 map 0 command variation 1.738
+side +1 sprint 1 map 0 command variation 0.996
+side +1 sprint 1 map 1 command variation 0.984
+exit +1 steering + split: original 0.158, free 0.057, map 0.051
+PASS sprint: short loss, lock veto, timeout, mirrored exits and signed map replay
