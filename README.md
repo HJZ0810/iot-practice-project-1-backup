@@ -1,8 +1,71 @@
 # 物联网实训 · 项目一 · 智能小车
 
-本仓库同时归档底板硬件与 ESP32-S3 巡线固件：[R0.9 Zero 两层底板](#当前底板--r09-zero) 与巡线固件的四十二个版本（[1.7.0](#esp32-s3-g2-摩擦圆漂移固件--170-g2) / [1.6.22](#esp32-s3-g2-红外回执与左右码固件--1622-g2) / [1.6.21](#esp32-s3-g2-云台预转舵机固件--1621-g2) / [1.6.20](#esp32-s3-g2-回线误停车修复固件--1620-g2) / [1.6.19](#esp32-s3-g2-定向同轴回正固件--1619-g2) / [1.6.18](#esp32-s3-g2-转向判据修正固件--1618-g2) / [1.6.17](#esp32-s3-g2-刹车余程与转向保护固件--1617-g2) / [1.6.16](#esp32-s3-g2-横杠检测与小数行程固件--1616-g2) / [1.6.15](#esp32-s3-g2-双横杠倒车与提速固件--1615-g2) / [1.6.14](#esp32-s3-g2-双横杠倒车回线固件--1614-g2) / [1.6.13](#esp32-s3-g2-打靶连续发送固件--1613-g2) / [1.6.12](#esp32-s3-g2-双模式与云台固件--1612-g2) / [1.6.11](#esp32-s3-g2-停车靠近与回线固件--1611-g2) / [1.6.10](#esp32-s3-g2-弧线转向与回程固件--1610-g2) / [1.6.9](#esp32-s3-g2-转向调速与防窜动固件--169-g2) / [1.6.8](#esp32-s3-g2-回正低速找线固件--168-g2) / [1.6.7](#esp32-s3-g2-转向前行与转角固件--167-g2) / [1.6.6](#esp32-s3-g2-车头固定红外计分固件--166-g2) / [1.6.5](#esp32-s3-g2-云台方向与转速固件--165-g2) / [1.6.4](#esp32-s3-g2-漂移过弯固件--164-g2) / [1.6.3](#esp32-s3-g2-甩尾强度固件--163-g2) / [1.6.2](#esp32-s3-g2-掉头与甩尾固件--162-g2) / [1.6.1](#esp32-s3-g2-多圈停车固件--161-g2) / [1.6.0](#esp32-s3-g2-白区与计圈固件--160-g2) / [1.5.3](#esp32-s3-g2-差速方向固件--153-g2) / [1.5.2](#esp32-s3-g2-编码器与惯导固件--152-g2) / [1.5.1](#esp32-s3-g2-方向与滤波固件--151-g2) / [1.5.0](#esp32-s3-g2-平台适配固件--150-g2) / [1.4.41](#esp32-s3-双机位实时建图固件-1441-track) / [1.4.40](#esp32-s3-任务二重调固件-1440-track) / [1.4.39](#esp32-s3-甩尾与地图旋转固件-1439-track) / [1.4.38](#esp32-s3-竞速地图定位固件-1438-track) / [1.4.37](#esp32-s3-差速与双向赛道固件-1437-track) / [1.4.36](#esp32-s3-调中与断联固件-1436-track) / [1.4.35](#esp32-s3-日志复盘与地图降级固件-1435-track) / [1.4.34](#esp32-s3-视频复盘与两圈建图固件-1434-track) / [1.4.33](#esp32-s3-实车复盘固件-1433-track) / [1.4.32](#esp32-s3-无地图高速巡线固件-1432-track) / [1.4.31](#esp32-s3-赛道地图与差速固件-1431-course) / [1.4.29](#esp32-s3-比赛固件-1429-competition) / [1.4.28](#esp32-s3-赛道学习固件-1428-course-learning) / [1.4.27](#esp32-s3-巡线固件-1427-stable-rejoin)）是同一台小车的组成部分。
+本仓库归档 ESP32-S3 巡线固件与底板资料。下文按**从旧到新**列出全部固件版本，各版本的工程目录、文档、烧录固件与截图见后文对应章节。
 
-更早的 1.1.0 ~ 1.4.26 早期固件快照（1.4.27 之前未入 git，2026-12-15 从本机备份找回）见 [01-工程/早期固件-1.1.0至1.4.26/](01-工程/早期固件-1.1.0至1.4.26/)。
+## 全部固件版本一览（从旧到新）
+
+| 存档编号 | 版本 | 主题 | Release |
+|---|---|---|---|
+| 早期 | 1.1.0 | 最早 ESP32-S3 工程 | [v1.1.0](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.1.0) |
+| 早期 | 1.4.6-oppo-test | MCPWM 舵机 | [v1.4.6-oppo-test](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.4.6-oppo-test) |
+| 早期 | 1.4.7-oppo-test | 在线速度 | [v1.4.7-oppo-test](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.4.7-oppo-test) |
+| 早期 | 1.4.9-oppo-test | 急弯 | [v1.4.9-oppo-test](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.4.9-oppo-test) |
+| 早期 | 1.4.11-oppo-test | 边缘回找 | [v1.4.11-oppo-test](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.4.11-oppo-test) |
+| 早期 | 1.4.12-oppo-test | 漂移 | [v1.4.12-oppo-test](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.4.12-oppo-test) |
+| 早期 | 1.4.13-oppo-test | 反打 | [v1.4.13-oppo-test](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.4.13-oppo-test) |
+| 早期 | 1.4.14-oppo-test | 编码器回退 | [v1.4.14-oppo-test](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.4.14-oppo-test) |
+| 早期 | 1.4.19-oppo-test | 高速 | [v1.4.19-oppo-test](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.4.19-oppo-test) |
+| 早期 | 1.4.20-oppo-test | AI 接入 | [v1.4.20-oppo-test](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.4.20-oppo-test) |
+| 早期 | 1.4.21-ai-ab | AI A/B | [v1.4.21-ai-ab](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.4.21-ai-ab) |
+| 早期 | 1.4.22-ai-observer | AI 观测者 | [v1.4.22-ai-observer](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.4.22-ai-observer) |
+| 早期 | 1.4.23-ai-real-track | AI 真车模型 | [v1.4.23-ai-real-track](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.4.23-ai-real-track) |
+| 早期 | 1.4.24-ai-rear-assist | AI 后轮辅助 | [v1.4.24-ai-rear-assist](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.4.24-ai-rear-assist) |
+| 早期 | 1.4.25-fast-entry | 快速入弯 | [v1.4.25-fast-entry](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.4.25-fast-entry) |
+| 早期 | 1.4.26-track-recovery | 赛道恢复 | [v1.4.26-track-recovery](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.4.26-track-recovery) |
+| 04 | 1.4.27-stable-rejoin | 八路巡线固件（stable-rejoin） | [v1.4.27-stable-rejoin](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.4.27-stable-rejoin) |
+| 05 | 1.4.28-course-learning | 赛道学习 | [v1.4.28-course-learning](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.4.28-course-learning) |
+| 06 | 1.4.29-competition | 比赛固件 | [v1.4.29-competition](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.4.29-competition) |
+| 07 | 1.4.31-course | 赛道地图与差速 | [v1.4.31-course](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.4.31-course) |
+| 08 | 1.4.32-track | 无地图高速巡线 | [v1.4.32-track](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.4.32-track) |
+| 09 | 1.4.33-track | 实车复盘 | [v1.4.33-track](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.4.33-track) |
+| 10 | 1.4.34-track | 视频复盘与两圈建图 | [v1.4.34-track](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.4.34-track) |
+| 11 | 1.4.35-track | 日志复盘与地图降级 | [v1.4.35-track](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.4.35-track) |
+| 12 | 1.4.36-track | 调中与断联 | [v1.4.36-track](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.4.36-track) |
+| 13 | 1.4.37-track | 差速与双向赛道 | [v1.4.37-track](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.4.37-track) |
+| 14 | 1.4.38-track | 竞速地图定位 | [v1.4.38-track](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.4.38-track) |
+| 15 | 1.4.39-track | 甩尾与地图旋转 | [v1.4.39-track](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.4.39-track) |
+| 16 | 1.4.40-track | 任务二重调 | [v1.4.40-track](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.4.40-track) |
+| 17 | 1.4.41-track | 双机位实时建图 | [v1.4.41-track](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.4.41-track) |
+| 18 | 1.5.0-g2 | G2 平台适配（新板引脚/惯导） | [v1.5.0-g2](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.5.0-g2) |
+| 19 | 1.5.1-g2 | 方向与滤波 | [v1.5.1-g2](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.5.1-g2) |
+| 20 | 1.5.2-g2 | 编码器与惯导 | [v1.5.2-g2](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.5.2-g2) |
+| 21 | 1.5.3-g2 | 差速方向 | [v1.5.3-g2](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.5.3-g2) |
+| 22 | 1.6.0-g2 | 44.5 cm 白区与计圈 | [v1.6.0-g2](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.6.0-g2) |
+| 23 | 1.6.1-g2 | 多圈停车（五策略、车尾补行） | [v1.6.1-g2](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.6.1-g2) |
+| 24 | 1.6.2-g2 | 掉头与带油甩尾 | [v1.6.2-g2](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.6.2-g2) |
+| 25 | 1.6.3-g2 | 甩尾强度 `tail_peak_pct` | [v1.6.3-g2](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.6.3-g2) |
+| 26 | 1.6.4-g2 | 满油门漂移过弯 | [v1.6.4-g2](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.6.4-g2) |
+| 27 | 1.6.5-g2 | 云台方向与转速 | [v1.6.5-g2](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.6.5-g2) |
+| 28 | 1.6.6-g2 | 车头固定红外计分 | [v1.6.6-g2](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.6.6-g2) |
+| 29 | 1.6.7-g2 | 转向前行与转角 | [v1.6.7-g2](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.6.7-g2) |
+| 30 | 1.6.8-g2 | 回正低速找线 | [v1.6.8-g2](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.6.8-g2) |
+| 31 | 1.6.9-g2 | 转向调速与防窜动 | [v1.6.9-g2](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.6.9-g2) |
+| 32 | 1.6.10-g2 | 弧线转向与回程 | [v1.6.10-g2](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.6.10-g2) |
+| 33 | 1.6.11-g2 | 停车靠近与回线 | [v1.6.11-g2](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.6.11-g2) |
+| 34 | 1.6.12-g2 | 双模式与 MG996R 云台 | [v1.6.12-g2](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.6.12-g2) |
+| 35 | 1.7.0-g2 | 摩擦圆漂移重写（试验） | [v1.7.0-g2](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.7.0-g2) |
+| 36 | 1.6.13-g2 | 打靶连续发送开关 | [v1.6.13-g2](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.6.13-g2) |
+| 37 | 1.6.14-g2 | 双横杠倒车回线 | [v1.6.14-g2](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.6.14-g2) |
+| 38 | 1.6.15-g2 | 双横杠倒车与提速 | [v1.6.15-g2](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.6.15-g2) |
+| 39 | 1.6.16-g2 | 横杠检测与小数行程 | [v1.6.16-g2](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.6.16-g2) |
+| 40 | 1.6.17-g2 | 刹车余程与转向保护 | [v1.6.17-g2](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.6.17-g2) |
+| 41 | 1.6.18-g2 | 转向判据修正 | [v1.6.18-g2](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.6.18-g2) |
+| 42 | 1.6.19-g2 | 定向同轴回正 | [v1.6.19-g2](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.6.19-g2) |
+| 43 | 1.6.20-g2 | 回线误停车修复 | [v1.6.20-g2](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.6.20-g2) |
+| 44 | 1.6.21-g2 | 云台预转舵机 | [v1.6.21-g2](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.6.21-g2) |
+| 45 | 1.6.22-g2 | 红外回执与左右码 | [v1.6.22-g2](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.6.22-g2) |
+
+注：部分快照 1.4.10 / 1.4.17 / 1.4.18 仅存局部文件，见 [01-工程/早期固件-1.1.0至1.4.26/部分快照/](01-工程/早期固件-1.1.0至1.4.26/)，无独立 Release。
 
 ## ESP32-S3 G2 摩擦圆漂移固件 · 1.7.0 g2
 
