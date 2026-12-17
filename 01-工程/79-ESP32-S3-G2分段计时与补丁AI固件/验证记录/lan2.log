@@ -1,0 +1,2 @@
+PASS LAN parser, unmarked launch reset, reject legacy and malformed plans, local stop, cloud pause, yaw wrap and LAN JSON 1074
+PASS G29 LAN/cloud splits and laps match, backward compatible G27/G28 570

@@ -1,0 +1,12 @@
+Recorded candidates (none A B C) fit / holdout [369   1   1   0] [1104    1    1    0]
+Train rows 31571 nodes 39 max depth 6
+Held-out real rows = actual, columns = predicted (none A B C)
+[[1104    0    0    0]
+ [   0    1    0    0]
+ [   0    0    1    0]
+ [   0    0    0    0]]
+Simulated independent seed rows = actual, columns = predicted (none A B C)
+[[6300    0    0    0]
+ [   0  700    0    0]
+ [   0    0  700    0]
+ [   0    0    0 1400]]

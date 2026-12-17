@@ -1,0 +1,6 @@
+d40592482b14 1.6.57-g2 ota_0 6acd0d8e7b0d3e56865feddda4acfa8225c46788555ea4e87448a3ed352eb62c age 1 pending False
+active
+http://127.0.0.1:18765/ 200 15773316f16e99250e3b24a673d8fe035c052c53b43c6d374c288756a38579d1
+https://iot.luo-jin-ai.com/trail-car/ 200 15773316f16e99250e3b24a673d8fe035c052c53b43c6d374c288756a38579d1
+PASS dashboard local and public
+PASS 1.6.57-g2 single/prepan mode control

@@ -1,0 +1,6 @@
+PASS 390 no cloud launch without LAN
+PASS 390 blank plan/local save/reload/drag/swap/rotate/running/pan/no course requests
+PASS 1536 no cloud launch without LAN
+PASS 1536 blank plan/local save/reload/drag/swap/rotate/running/pan/no course requests
+PASS 320 no cloud launch without LAN
+PASS 320 blank plan/local save/reload/drag/swap/rotate/running/pan/no course requests

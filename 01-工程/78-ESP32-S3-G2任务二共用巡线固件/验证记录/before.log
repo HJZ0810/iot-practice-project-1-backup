@@ -1,0 +1,3 @@
+d40592482b14 1.6.55-g2 ota_0 e36c67f62c788f8a19281e6754d9bb6ce20c8d4bbfd55be5bd7e9eccd638d2d8 age 897 pending False
+dashboard dc7737d72b0469e2cead5f6a7dcbb5611314ca2f304a2d2518bea56a531e6714
+('{"start": 250, "patches": [{"mm": 7700, "kind": "A"}, {"mm": 2750, "kind": "B"}, {"mm": 5250, "kind": "C"}]}',)

@@ -1,0 +1,14 @@
+hist10 2180 divergences 0 first mm - bridges 0 brakes 2 2 arm 934 shots 0
+hist11 2139 divergences 0 first mm - bridges 0 brakes 2 2 arm 938 shots 0
+long-1 1930 divergences 376 first mm 4660.0 bridges 0 brakes 14 2 arm 569 shots 2
+long -1 white 136 bridge 136 brake 0 steer min/max 1845.0 1845.0 AI_used 0
+long1 1930 divergences 379 first mm 4660.0 bridges 0 brakes 14 2 arm 569 shots 2
+long 1 white 136 bridge 136 brake 0 steer min/max 1715.0 1715.0 AI_used 0
+noise-1 1930 divergences 346 first mm 4660.0 bridges 0 brakes 2 2 arm 569 shots 2
+noise -1 white 136 bridge 136 brake 0 steer min/max 1845.0 1845.0 AI_used 0
+noise1 1930 divergences 349 first mm 4660.0 bridges 0 brakes 2 2 arm 569 shots 2
+noise 1 white 136 bridge 136 brake 0 steer min/max 1715.0 1715.0 AI_used 0
+edgein-1 1930 divergences 346 first mm 4660.0 bridges 0 brakes 2 2 arm 569 shots 2
+edgein -1 white 136 bridge 136 brake 0 steer min/max 1845.0 1845.0 AI_used 0
+edgein1 1930 divergences 349 first mm 4660.0 bridges 0 brakes 2 2 arm 569 shots 2
+edgein 1 white 136 bridge 136 brake 0 steer min/max 1715.0 1715.0 AI_used 0

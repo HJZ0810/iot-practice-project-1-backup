@@ -1,0 +1,5 @@
+d40592482b14 1.6.55-g2 ota_0 e36c67f62c788f8a19281e6754d9bb6ce20c8d4bbfd55be5bd7e9eccd638d2d8 age 7 pending True
+backup /var/backups/trail-car-diag/pre-1656-1797496552
+http://127.0.0.1:18765/ 200 14b5cc62f569fffe2a1144c3036d653830ace48fe8804de7ad376a83caf102ad
+https://iot.luo-jin-ai.com/trail-car/ 200 14b5cc62f569fffe2a1144c3036d653830ace48fe8804de7ad376a83caf102ad
+PASS dashboard local and public

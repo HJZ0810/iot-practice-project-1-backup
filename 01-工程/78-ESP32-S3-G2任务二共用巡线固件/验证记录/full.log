@@ -1,0 +1,18 @@
+hist10 2180 divergences 0 first mm - bridges 0 brakes 2 2 arm 742 shots 0
+hist11 2139 divergences 0 first mm - bridges 0 brakes 2 2 arm 815 shots 0
+plain 1930 divergences 0 first mm - bridges 0 brakes 2 2 arm 802 shots 0
+patch 1930 divergences 0 first mm - bridges 0 brakes 2 2 arm 566 shots 2
+blink 1930 divergences 0 first mm - bridges 0 brakes 2 2 arm 566 shots 2
+edge 1930 divergences 0 first mm - bridges 0 brakes 2 2 arm 566 shots 2
+sustained 1265 divergences 1 first mm 6320.1 bridges 0 brakes 3 2 arm 478 shots 0
+offset50_-1 1930 divergences 0 first mm - bridges 0 brakes 2 2 arm 566 shots 2
+offset50_1 1930 divergences 0 first mm - bridges 0 brakes 2 2 arm 566 shots 2
+offset80_-1 1930 divergences 0 first mm - bridges 0 brakes 2 2 arm 566 shots 2
+offset80_1 1930 divergences 0 first mm - bridges 0 brakes 2 2 arm 566 shots 2
+offset90_-1 1930 divergences 0 first mm - bridges 0 brakes 2 2 arm 566 shots 2
+offset90_1 1930 divergences 0 first mm - bridges 0 brakes 2 2 arm 566 shots 2
+offset100_-1 1930 divergences 0 first mm - bridges 0 brakes 2 2 arm 566 shots 2
+offset100_1 1930 divergences 0 first mm - bridges 0 brakes 2 2 arm 566 shots 2
+PASS sustained search 1930 ticks, no loss latch, duty [65.     48.6336]
+PASS all frames incl. A/B/C, steering, wheels, brake, AI, no map
+PASS swapped A/B, no hints, manual stop during >5 s loss, re-acquisition
