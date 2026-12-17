@@ -1,0 +1,9 @@
+active
+Backup /var/backups/trail-car-diag/pre-1640-20261217 a10a04bd6a0947838de133a0a8bc4bd45e885b1a4bf6bc19477206a032238602
+training_store.py 48af5e26fa708d80bf27a6194a6d5d11b3cc197d6295f45743ed29e72a642682
+relay.py 6bfbc942d8c9c29eaddb1ed251af423bb389340d65f6b84f0d85ce57aacf534c
+http://127.0.0.1:18765/ 200
+http://127.0.0.1:18765/api/training 403
+https://iot.luo-jin-ai.com/trail-car/ 200
+https://iot.luo-jin-ai.com/trail-car/api/training 403
+PASS service and public route

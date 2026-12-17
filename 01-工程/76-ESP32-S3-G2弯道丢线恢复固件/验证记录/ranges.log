@@ -1,0 +1,13 @@
+plain80 1930 divergences 0 first mm - bridges 0 brakes 2 2 arm 1738 shots 0
+patch80 1930 divergences 1244 first mm 2500.0 bridges 89 brakes 2 2 arm 569 shots 2
+blink80 1930 divergences 1244 first mm 2500.0 bridges 89 brakes 2 2 arm 569 shots 2
+edge80 1930 divergences 1197 first mm 2500.0 bridges 89 brakes 2 2 arm 569 shots 2
+plain90 1930 divergences 0 first mm - bridges 0 brakes 2 2 arm 1738 shots 0
+patch90 1930 divergences 1244 first mm 2500.0 bridges 89 brakes 2 2 arm 569 shots 2
+blink90 1930 divergences 1244 first mm 2500.0 bridges 89 brakes 2 2 arm 569 shots 2
+edge90 1930 divergences 1197 first mm 2500.0 bridges 89 brakes 2 2 arm 569 shots 2
+plain100 1930 divergences 0 first mm - bridges 0 brakes 2 2 arm 1738 shots 0
+patch100 1930 divergences 1244 first mm 2500.0 bridges 89 brakes 2 2 arm 569 shots 2
+blink100 1930 divergences 1244 first mm 2500.0 bridges 89 brakes 2 2 arm 569 shots 2
+edge100 1930 divergences 1197 first mm 2500.0 bridges 89 brakes 2 2 arm 569 shots 2
+PASS fixed odometry 1000 mm/s, three throttle settings, full course, no brake after launch

@@ -1,0 +1,7 @@
+PASS server OTA 1.6.46-g2 ota_0 ELF d2a92788f459db12b15a8c7c74f29085629d50b2e1db45e68716daa76451c0d8
+d40592482b14 1.6.46-g2 ota_0 age 0 d2a92788f459db12b15a8c7c74f29085629d50b2e1db45e68716daa76451c0d8
+pending False
+G2H5 probe c09b6f9a capacity=1966080 n=128 total_us=13256 peak_us=1429 invalid=0
+100c39d7-00000001 1.6.45-g2 100 preview [10935, 21080] competition_finished 199.71 []
+132d8070-0000000c 1.6.44-g2 100 preview_tail [10950, 21320] competition_finished 199.53 []
+PASS firmware and slot

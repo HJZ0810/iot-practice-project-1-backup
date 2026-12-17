@@ -1,0 +1,3 @@
+PASS 16032 task2 configurations, 1-8 laps, 0-500 cm, both count modes, completion result, steering, timer, faults
+PASS 501 painted finish cases: distance credited from leading edge, no second lap, clock frozen
+PASS extension ignores new events and stops on unrecoverable line loss

@@ -1,0 +1,6 @@
+hist10 520 divergences 40 first mm 1958.6 bridges 0 brakes 2 3 arm 0 shots 0
+hist11 1336 divergences 486 first mm 3545.1 bridges 0 brakes 2 7 arm 0 shots 0
+plain 1930 divergences 0 first mm - bridges 0 brakes 2 2 arm 1738 shots 0
+patch 1930 divergences 1249 first mm 2500.0 bridges 193 brakes 2 2 arm 569 shots 2
+blink 1930 divergences 1371 first mm 1300.0 bridges 205 brakes 2 10 arm 569 shots 2
+edge 1930 divergences 1211 first mm 2500.0 bridges 203 brakes 2 6 arm 569 shots 2

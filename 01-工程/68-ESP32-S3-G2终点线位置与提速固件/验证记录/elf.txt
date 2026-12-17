@@ -1,0 +1,4 @@
+PASS embedded off 7136 bytes d7f7c2d2fc352dad6f2c829a5ac3a805f66e0905cc7ce02ab5f1984f70268218
+PASS embedded on 7136 bytes 019c93ccd9518aa2c77effe981bc981105780e1be58b20a421f0a14a546b3a51
+PASS version 1.6.46-g2 / previous parameters and partitions / ELF d2a92788f459db12b15a8c7c74f29085629d50b2e1db45e68716daa76451c0d8
+SHA256 e0c56fc91962d4b27d6b501ec6f67ed9f1ad2657b5845ea7455dc3ba3c97d67e

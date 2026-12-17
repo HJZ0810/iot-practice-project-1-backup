@@ -1,0 +1,184 @@
+{
+  "snapshot": "2026-12-17 08:05:00 +08:00",
+  "version": "1.6.42-g2",
+  "target_double_runs": {
+    "30": 2,
+    "50": 3,
+    "70": 3,
+    "80": 4,
+    "90": 5,
+    "100": 8
+  },
+  "runs": [
+    {
+      "id": "00d141b4-00000001",
+      "saved": "07:59:57",
+      "cfg": [
+        80,
+        0,
+        3,
+        9900,
+        2,
+        "c4e5a659e8ac1e59"
+      ],
+      "laps": [
+        12274,
+        24109
+      ],
+      "hz": 200.0,
+      "late": 0,
+      "peak": 7610,
+      "miss": 0,
+      "raw": 24115,
+      "loss": 1,
+      "lost_ms": 9.42,
+      "lost_at": [
+        [
+          0,
+          0,
+          24,
+          0,
+          256,
+          0
+        ],
+        [
+          1,
+          4,
+          24,
+          0,
+          256,
+          0
+        ]
+      ],
+      "lost_frames": 2,
+      "bridge": 80,
+      "wide": 41,
+      "zones": [
+        36,
+        37,
+        38,
+        98,
+        156,
+        157,
+        217
+      ],
+      "faults": [],
+      "eligible": false,
+      "clean": 35,
+      "sha": "23f82b64996b5d4909cac4b32aebee30739a7a53caf507f834528d6d0683634a",
+      "selection": "exclude_patch",
+      "startup_brake_frames": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "00d141b4-00000002",
+      "saved": "08:02:34",
+      "cfg": [
+        80,
+        0,
+        3,
+        9900,
+        2,
+        "c4e5a659e8ac1e59"
+      ],
+      "laps": [
+        12255,
+        24210
+      ],
+      "hz": 199.92,
+      "late": 0,
+      "peak": 9966,
+      "miss": 3,
+      "raw": 24212,
+      "loss": 1,
+      "lost_ms": 9.95,
+      "lost_at": [
+        [
+          0,
+          0,
+          24,
+          0,
+          256,
+          0
+        ],
+        [
+          1,
+          5,
+          24,
+          0,
+          256,
+          0
+        ]
+      ],
+      "lost_frames": 2,
+      "bridge": 4,
+      "wide": 0,
+      "zones": [],
+      "faults": [],
+      "eligible": false,
+      "clean": 36,
+      "sha": "fc490bfe674bd6b92146ced5b4f7e94771d753cf79945e489fae574a6e73d1fd",
+      "selection": "candidate_segments",
+      "startup_brake_frames": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "00d141b4-00000003",
+      "saved": "08:02:45",
+      "cfg": [
+        80,
+        0,
+        3,
+        9900,
+        2,
+        "c4e5a659e8ac1e59"
+      ],
+      "laps": [
+        12294,
+        24224
+      ],
+      "hz": 200.0,
+      "late": 0,
+      "peak": 6615,
+      "miss": 0,
+      "raw": 24230,
+      "loss": 1,
+      "lost_ms": 9.36,
+      "lost_at": [
+        [
+          0,
+          0,
+          24,
+          0,
+          256,
+          0
+        ],
+        [
+          1,
+          4,
+          24,
+          0,
+          256,
+          0
+        ]
+      ],
+      "lost_frames": 2,
+      "bridge": 0,
+      "wide": 0,
+      "zones": [],
+      "faults": [],
+      "eligible": false,
+      "clean": 39,
+      "sha": "6cb9830a666dac16fd865012690c35c54d44230321655f86efaa1ac3c210d2b2",
+      "selection": "candidate_segments",
+      "startup_brake_frames": [
+        0,
+        1
+      ]
+    }
+  ]
+}

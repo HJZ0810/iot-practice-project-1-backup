@@ -1,0 +1,7 @@
+PASS server OTA 1.6.49-g2 ota_1 ELF 0192f7379284baee273ce6dbd7b5369823dcb187525bf3dddb321c78bbde878e
+d40592482b14 1.6.49-g2 ota_1 age 1 0192f7379284baee273ce6dbd7b5369823dcb187525bf3dddb321c78bbde878e
+pending False
+PASS 200 and dashboard hash http://127.0.0.1:18765/
+PASS 200 and dashboard hash https://iot.luo-jin-ai.com/trail-car/
+PASS live beacon refreshed; no new logs or reply rows (138527, 1034) (138527, 1034)
+PASS firmware and slot

@@ -1,0 +1,12 @@
+PASS embedded gray_w0 3328
+PASS embedded gray_b0 128
+PASS embedded gray_w1 768
+PASS embedded gray_b1 96
+PASS embedded gray_w2 840
+PASS embedded gray_b2 140
+PASS embedded gray_masks 30
+PASS embedded gray_centers 30
+PASS embedded off 7136 bytes d7f7c2d2fc352dad6f2c829a5ac3a805f66e0905cc7ce02ab5f1984f70268218
+PASS embedded on 7136 bytes 019c93ccd9518aa2c77effe981bc981105780e1be58b20a421f0a14a546b3a51
+PASS version 1.6.47-g2 / previous parameters and partitions / ELF a64ffc38acd887f30e2c2c8e362f1faed87db3059e73ae7830f8a709ac8a8e2f
+SHA256 72416f584d0e0fd42590cbde66f8494e26cf365f23333c56f3c8e56f192618e2

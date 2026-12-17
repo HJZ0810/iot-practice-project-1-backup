@@ -1,0 +1,2 @@
+d40592482b14 1.6.43-g2 ota_1 2 574f6ac66448
+PASS two fresh ready/idle beacons and previous ELF 1797468352

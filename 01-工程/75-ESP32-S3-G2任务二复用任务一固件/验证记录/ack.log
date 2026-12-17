@@ -1,0 +1,7 @@
+split=0 unrelated=0 ack=1 repeat_on_same_tick=0
+split=0 unrelated=1 ack=0 repeat_on_same_tick=1
+split=1 unrelated=0 ack=1 repeat_on_same_tick=0
+split=1 unrelated=1 ack=0 repeat_on_same_tick=1
+split=2 unrelated=0 ack=1 repeat_on_same_tick=0
+split=2 unrelated=1 ack=0 repeat_on_same_tick=1
+PASS current acknowledgement suppresses due repeat, unrelated reply remains unbound

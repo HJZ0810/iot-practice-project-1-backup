@@ -1,0 +1,2 @@
+PASS server OTA 1.6.42-g2 ota_0 ELF 5df080c9f151a77b91e842bb9f5ee9c365c9cd3aff2adba349751d82cccdbad4
+SHA256 trail_car.bin cee0d6d716be5963e696c8f1375c8e6d581fc7ffb3558e9d9eb11365b4710323

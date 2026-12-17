@@ -1,0 +1,109 @@
+from pathlib import Path
+import sys,subprocess
+d=Path(sys.argv[1]);app=Path("main/app_main.c").read_text(encoding="utf-8-sig")
+s=app[app.index('            if (mission.prepan_deferred && mission.phase'):app.index('            // Read replies before scheduling')]
+t=app[app.index('                bool narrow=status.track && !mission_track_wide'):app.index('                status.track_differential=true;',app.index('                bool narrow=status.track && !mission_track_wide'))]
+(d/'test51.c').write_text(r'''
+#include "mission.h"
+#include "ai_track.h"
+#include "race_nav.h"
+#include "prepan_control.h"
+#include "white_exit.h"
+#include "pan_servo.h"
+#include <assert.h>
+#include <stdio.h>
+#include <string.h>
+static int64_t esp_timer_get_time(void){return 0;}
+static course_profile_t profile;
+static void drive(int speed,int type,int sign,int mapped) {
+    mission_t mission;mission_reset(&mission);mission.prepan=mission.prepan_deferred=mapped;
+    car_config_t config;settings_defaults(&config);config.mode=1;config.pan_left_deg=40;config.pan_right_deg=36;
+    car_config_t competition_config=config;
+    course_run_t course={.phase=COURSE_LOCKED,.mode=mapped?TRACK_MAP:0};
+    race_nav_t navigator={.direction=1};
+    line_follower_t follower={0};blank_nav_t blank={0};ai_observer_t ai={0};
+    struct {int cruise_duty;}command={speed};
+    float pos=config.pan_center_us,integral[2]={0},dt_s=.005f,dt=5000,track_step_mm=.05f*speed,track_wheel_delta_mm=0;
+    int start=type==1?7700:type==2?2528:5028;
+    float minDuty=-1,at=-1;
+    for(int i=0;i<2500;i++){
+        float mission_distance=i*track_step_mm;
+        float d=mission_distance-3200;
+        if(d>850)break;
+        bool bend=d>=-1350 && d< -300;
+        int mask=24;
+        if(type==1 && d>=0 && d<25)mask=255;
+        if(type==2 && d>=0 && d<495)mask=d<25 || d>=470 ? 255:0;
+        if(type==3 && d>=0 && d<445)mask=0;
+        if(type==3 && d>=445 && d<510)mask=sign>0?128:1;
+        if(type==3 && d>=510 && d<540)mask=0;
+        if(type==3 && d>=540 && d<565)mask=sign>0?64:2;
+        bool fresh=true,encoder_step_valid=true,track_odometry=true;
+        float yaw=type==3 && d>=0 && d<150?sign*d*.02f:0;
+        struct {float dps;}imu={bend?35:yaw?sign*15:0};
+        navigator.position=start+d;
+        char preview=type==1?'A':type==2?'B':'C';unsigned ahead_mm=d>0?2300:(unsigned)-d;
+        course_guidance_t guidance={.curvature=bend?.15f:0};
+        mission_input_t mission_input={.track=mask,.ms=i*5,.distance_mm=mission_distance,.imu_ok=true,
+            .yaw_deg=yaw,.yaw_dps=imu.dps,.wheel_delta_mm=2.705f*yaw,.encoders_ok=true,
+            .map_bridge=mapped && type==3 && !mask && d<445,.straight_bridge=true,
+            .pan_command_us=lroundf(pos),.cruise_duty=speed};
+        '''+s+r'''
+        mission_output_t output=mission_update(&mission,&config,mission_input);
+        assert(mission.phase!=CAR_FAULT && !output.brake);
+        if(d< -1350 || type==3)assert(output.pan_us==config.pan_center_us);
+        if(d>=-800 && d<0 && type<3)assert(output.pan_us==pan_goal_us(&config,type==1?-1:1));
+        pan_slew(&pos,output.pan_us,5000,5000);
+        if(output.fire_addr){at=d;assert(type<3 && output.fire_addr==type);}
+        float steer=output.steering,left=25,right=25,shift=.18f*steer;
+        bool brake=output.brake;
+        struct {int track,track_ai,track_ai_inferred,track_ai_peak_us,track_ai_us,track_ai_used,nav_weight,map_control,bridging,measured_mm_s;}status={
+            .track=mask,.bridging=!mask && (mission.crossing_gap || mission.patch.bars || mission.patch.on_bar || mission_input.map_bridge),.measured_mm_s=10*speed};
+        unsigned skipped=0;size_t raw_count=5,captured_count=5;
+        uint8_t raw_samples[5],unfiltered[5];uint32_t sample_time_us[5];
+        for(int n=0;n<5;n++){raw_samples[n]=unfiltered[n]=mask;sample_time_us[n]=5000*i+1000*n;}
+        '''+t+r'''
+        if(d>=-190 && d<=600 && (speed==100 || type==3 || type==4)){
+            if(brake)fprintf(stderr,"brake at %f type %d speed %d\n",d,type,speed);
+            assert(!brake);
+            minDuty=fminf(minDuty<0?101:minDuty,fmaxf(left,right));
+        }
+        if(type==3 && d==100)assert(sign*steer<0);
+    }
+    if(type>=3){assert(!mission.shot_count);if(type==4 && speed==100)assert(minDuty>=99);}
+    else {
+        assert(mission.shot_count==1 && mission.frame_count==1 && pos==config.pan_center_us);
+        assert(at==(type==1?10:25));
+        if(speed==100)assert(minDuty>=99);
+    }
+    printf("PASS speed=%d type=%d sign=%d map=%d fire_mm=%.1f min_outer=%.1f\n",speed,type,sign,mapped,at,minDuty);
+}
+int main(void){setbuf(stdout,NULL);
+    profile.count=99;profile.patch_count=2;profile.patches[0].kind='A';profile.patches[0].mm=7700;profile.patches[1].kind='B';profile.patches[1].mm=2750;
+    for(int speed=50;speed<=100;speed+=50){
+        drive(speed,4,1,1);drive(speed,1,1,1);drive(speed,2,1,1);
+        for(int sign=-1;sign<=1;sign+=2)for(int map=0;map<=1;map++)drive(speed,3,sign,map);
+    }
+    for(int side=-1;side<=1;side+=2)for(unsigned ack=0;ack<=3;ack++){
+      car_config_t c;settings_defaults(&c);c.mode=1;c.pan_left_deg=c.pan_right_deg=40;
+      mission_t m;mission_reset(&m);m.phase=CAR_AIM;m.target_side=side;m.ir_repeat=m.pause_at_patch=m.prepan_deferred=m.prepan=true;
+      float pan=c.pan_center_us;
+      for(unsigned i=5;i<4500;i+=5){
+        mission_input_t in={.ms=i,.pan_command_us=lroundf(pan),.track=24,.wheels_still=i>=180};
+        if(ack && m.frame_count==ack && i-m.last_shot_ms>=90)m.ir_acked=true;
+        mission_output_t o=mission_update(&m,&c,in);
+        if(o.fire_addr){
+           int deg=34+3*m.frame_count;
+           assert(o.brake && in.wheels_still && in.pan_command_us==c.pan_center_us+lroundf((side<0?333:-333)*deg/45.f));
+        }
+        assert(m.phase!=CAR_FAULT);
+        if(m.phase==CAR_FOLLOW){assert(!o.brake && (ack || i-m.last_shot_ms>=180));break;}
+        assert(o.brake);pan_slew(&pan,o.pan_us,c.pan_slew_us_s,5000);
+      }
+      assert(m.phase==CAR_FOLLOW && m.shot_count==1 && m.frame_count==(ack?ack:3));
+    }
+    puts("PASS 37/40/43 both sides, ACK 1/2/3 or no reply");
+}
+''')
+subprocess.run(['gcc','-Wall','-Wextra','-Werror','-O2','-std=c11','-DCAR_HOST','-Imain',d/'test51.c',*['main/'+n+'.c' for n in ('mission','settings','line_follow','ai_track','gray_model')],'-lm','-o',d/'control51.exe'],check=True)
+subprocess.run([d/'control51.exe'],check=True)

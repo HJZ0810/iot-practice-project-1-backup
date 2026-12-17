@@ -1,0 +1,4 @@
+PASS v29 defaults, retained tuning, v30 persistence, 0-500 range
+PASS 4008 lap-distance cases; 8-lap cap, actual closure origin, encoder fault, timeout
+PASS G27 and G28
+{'start_frame': 4210, 'requested_cm': 80, 'travel_mm': 800, 'ms': 800.36} []

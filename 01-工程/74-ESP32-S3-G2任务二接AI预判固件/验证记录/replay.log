@@ -1,0 +1,4 @@
+PASS 70% visible=11484 synthetic_zone=1820 preview_calls=0 corrections=0 any_ai_used=20 differential=8838
+PASS 80% visible=29064 synthetic_zone=4550 preview_calls=22653 corrections=14705 any_ai_used=14706 differential=22118
+PASS 90% visible=9000 synthetic_zone=1400 preview_calls=6903 corrections=4300 any_ai_used=4300 differential=6482
+PASS 100% visible=8179 synthetic_zone=1330 preview_calls=6110 corrections=3842 any_ai_used=3842 differential=6351

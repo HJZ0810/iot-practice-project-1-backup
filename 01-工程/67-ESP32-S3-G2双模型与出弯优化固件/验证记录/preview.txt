@@ -1,0 +1,14 @@
+run=2 tail=0 calls=0 assisted=0
+run=3 tail=0 calls=0 assisted=0
+run=4 tail=0 calls=0 assisted=0
+run=5 tail=0 calls=0 assisted=0
+run=6 tail=0 calls=0 assisted=0
+run=7 tail=0 calls=0 assisted=0
+run=9 tail=0 calls=0 assisted=0
+run=10 tail=0 calls=0 assisted=0
+run=11 tail=0 calls=0 assisted=0
+run=12 tail=0 calls=3269 assisted=2274
+run=13 tail=0 calls=3615 assisted=2407
+run=14 tail=0 calls=6582 assisted=4670
+run=16 tail=1 calls=6953 assisted=4672
+PASS 1616 switch combinations, 128 idle checks, deadline fallback, 13 runs, maximum correction steer 0.02400 diff 1.2000

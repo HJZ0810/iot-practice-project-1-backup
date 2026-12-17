@@ -1,0 +1,6 @@
+d40592482b14 1.6.54-g2 ota_1 7eb63992318b0b5916cd0a96344abc392c7dc4e454ca4dd0ad01e895278bb71c age 7 pending False
+active
+/var/backups/trail-car-diag/pre-1655-1797493108
+PASS dashboard 200 SHA256 http://127.0.0.1:18765/
+PASS dashboard 200 SHA256 https://iot.luo-jin-ai.com/trail-car/
+d40592482b14 1.6.54-g2 ota_1 7eb63992318b0b5916cd0a96344abc392c7dc4e454ca4dd0ad01e895278bb71c age 8 pending False

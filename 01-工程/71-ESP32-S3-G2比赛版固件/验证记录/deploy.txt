@@ -1,0 +1,8 @@
+active
+d40592482b14 1.6.48-g2 ota_0 age 6 40061f1313a2bd92e2da95c24eaf48b933f8f367c18ae3f6d9dd2360dde25070
+PASS two new idle beacons, training drained 1797476502
+existing logs 48000
+/var/backups/trail-car-diag/pre-1649-20261217
+PASS 200 html sha http://127.0.0.1:18765/
+PASS 200 html sha https://iot.luo-jin-ai.com/trail-car/
+PASS server deployment e60eddf0c80af43f188c3b571cb5736fe412b86a9e60c9535bedde0150fa3e60

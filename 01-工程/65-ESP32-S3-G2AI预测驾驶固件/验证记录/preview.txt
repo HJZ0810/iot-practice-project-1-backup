@@ -1,0 +1,2 @@
+{"idle_n": 128, "idle_sum_us": 9051, "idle_peak_us": 885, "idle_invalid": 0, "calls": 0, "applied": 0, "peak_us": 0, "budget_skip": 0, "tail": 0}
+mean inference 70.7109375 us heap 2154744

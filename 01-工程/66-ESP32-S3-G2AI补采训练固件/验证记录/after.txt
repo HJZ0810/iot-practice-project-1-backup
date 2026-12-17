@@ -1,0 +1,4 @@
+d40592482b14 1.6.44-g2 ota_0 4 af6d80f10fd2
+package_pending False
+G2H4 probe 132d8070 capacity=1966080
+last status 16 cloud_connected  [0, 0] [0.0, 0.0]

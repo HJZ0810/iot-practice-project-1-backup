@@ -1,0 +1,4 @@
+stage 1265984 {'.iram0.text': 90279, '.dram0.data': 21895, '.noinit': 1, '.dram0.bss': 94416}
+stage36 1278560 {'.iram0.text': 90455, '.dram0.data': 21895, '.noinit': 1, '.dram0.bss': 94464}
+1.6.36-g2 ota_0 trial False unchanged 88
+idle [0, 0] IMU 2 encoders 3 12/12 status reads, median ms 73.8

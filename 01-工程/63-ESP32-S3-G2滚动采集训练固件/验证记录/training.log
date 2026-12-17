@@ -1,0 +1,6 @@
+{"boot":4660,"capacity_bytes":1310720,"free_bytes":1310720,"used_bytes":0,"server_ready":1,"recording":0,"pending":0,"sent_frames":0,"last_saved":4,"skipped_runs":1,"last_frames":77455,"overflow":12545,"last_bytes":1310705,"acked_frames":86377,"overflow_runs":1,"http":200}
+PASS C queue, active gate, CRC packets, wrong ACK, timer and ring wrap, overflow, no overwrite
+Exported 3 groups and 78 segment references
+PASS HTTP auth, CRC, duplicate conflict, resume after reopen, durable ACK, private summaries
+PASS synthetic 200 Hz x 2 laps, 19805 optical samples, 40 segments, 50 ms loss, bridge, incomplete, overflow
+PASS separate 30 and 100 percent groups, manual map ID and no-map

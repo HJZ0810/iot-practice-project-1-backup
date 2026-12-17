@@ -1,0 +1,9 @@
+side -1 map 0 first 9 last 45 active 37 peak 0.160
+side -1 map 1 first 13 last 39 active 27 peak 0.190
+side -1 map 2 first 4 last 40 active 37 peak 0.160
+side -1 return steer -0.204 vs -0.021, high -0.001
+side +1 map 0 first 9 last 45 active 37 peak 0.120
+side +1 map 1 first 13 last 39 active 27 peak 0.167
+side +1 map 2 first 4 last 40 active 37 peak 0.120
+side +1 return steer 0.215 vs 0.022, high 0.001
+PASS timed differential on both sides, locked and blended maps, cooldown, return, dropout and gyro fallback

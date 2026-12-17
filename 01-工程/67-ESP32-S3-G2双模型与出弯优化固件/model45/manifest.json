@@ -1,0 +1,212 @@
+[
+  {
+    "id": "00d141b4-00000001",
+    "serial": 1,
+    "throttle": 80,
+    "tail": false,
+    "frames": 4823,
+    "ms": [
+      12274,
+      24109
+    ],
+    "sha256": "23f82b64996b5d4909cac4b32aebee30739a7a53caf507f834528d6d0683634a",
+    "exclude": "patch"
+  },
+  {
+    "id": "00d141b4-00000002",
+    "serial": 2,
+    "throttle": 80,
+    "tail": false,
+    "frames": 4841,
+    "ms": [
+      12255,
+      24210
+    ],
+    "sha256": "fc490bfe674bd6b92146ced5b4f7e94771d753cf79945e489fae574a6e73d1fd",
+    "train": 4662
+  },
+  {
+    "id": "00d141b4-00000003",
+    "serial": 3,
+    "throttle": 80,
+    "tail": false,
+    "frames": 4846,
+    "ms": [
+      12294,
+      24224
+    ],
+    "sha256": "6cb9830a666dac16fd865012690c35c54d44230321655f86efaa1ac3c210d2b2",
+    "train": 4770
+  },
+  {
+    "id": "00d141b4-00000004",
+    "serial": 4,
+    "throttle": 30,
+    "tail": false,
+    "frames": 13184,
+    "ms": [
+      33244,
+      65950
+    ],
+    "sha256": "348568014314953db7b76194fd6c36e99a9208021d58b4945a9ea77d869610f3",
+    "train": 12813
+  },
+  {
+    "id": "00d141b4-00000005",
+    "serial": 5,
+    "throttle": 30,
+    "tail": false,
+    "frames": 13236,
+    "ms": [
+      33339,
+      66185
+    ],
+    "sha256": "1e997ba60f58326411509256d86604beb71e29d618ac6adda46308aa1db0882a",
+    "test": 12993
+  },
+  {
+    "id": "00d141b4-00000006",
+    "serial": 6,
+    "throttle": 50,
+    "tail": false,
+    "frames": 7722,
+    "ms": [
+      19720,
+      38610
+    ],
+    "sha256": "f58c4d2178cea9345a053bc611fe3c18d38fc32a5b9f2753abaedf4ef22ab336",
+    "train": 7549
+  },
+  {
+    "id": "00d141b4-00000007",
+    "serial": 7,
+    "throttle": 70,
+    "tail": false,
+    "frames": 5710,
+    "ms": [
+      14769,
+      28544
+    ],
+    "sha256": "4eea98ff5b0f21ffabf24dfddf2df114cf84b197ae9c547935a986507ae89a3a",
+    "train": 5496
+  },
+  {
+    "id": "00d141b4-00000008",
+    "serial": 8,
+    "throttle": 70,
+    "tail": false,
+    "frames": 4052,
+    "ms": [
+      14643,
+      28363
+    ],
+    "sha256": "b2cc58465f8e74aab51c67c79ccbf7c2242c21142ca1a6da8e29f8024508b22b",
+    "exclude": "overflow"
+  },
+  {
+    "id": "00d141b4-00000009",
+    "serial": 9,
+    "throttle": 80,
+    "tail": false,
+    "frames": 4901,
+    "ms": [
+      12329,
+      24499
+    ],
+    "sha256": "48fc852889ea82c10a90a259bceccf43ceee24ac6d3101042c6d2ca9bf2d5bd8",
+    "dev": 4653
+  },
+  {
+    "id": "00d141b4-0000000a",
+    "serial": 10,
+    "throttle": 80,
+    "tail": false,
+    "frames": 4860,
+    "ms": [
+      12284,
+      24299
+    ],
+    "sha256": "8b73571fe2d699c617746a5394f442f4544de1a937736f5294ef88c9ed3c13eb",
+    "dev": 4750
+  },
+  {
+    "id": "00d141b4-0000000b",
+    "serial": 11,
+    "throttle": 80,
+    "tail": false,
+    "frames": 4906,
+    "ms": [
+      12474,
+      24524
+    ],
+    "sha256": "f7a61eb1bd76aa44e847deb6838882269223c71d78337dcdde2bfeab5e99981c",
+    "test": 4793
+  },
+  {
+    "id": "00d141b4-0000000c",
+    "serial": 12,
+    "throttle": 100,
+    "tail": false,
+    "frames": 4312,
+    "ms": [
+      11030,
+      21565
+    ],
+    "sha256": "197654137a99f05445e31fb2cae34cfa6c321553fc37e29f8f46a800c6bf2997",
+    "train": 3188
+  },
+  {
+    "id": "00d141b4-0000000d",
+    "serial": 13,
+    "throttle": 100,
+    "tail": false,
+    "frames": 4150,
+    "ms": [
+      10984,
+      20759
+    ],
+    "sha256": "11da20377161df614682ae19df5f0e366f11130abf60311532374ac6ad595734",
+    "test": 3556
+  },
+  {
+    "id": "00d141b4-0000000e",
+    "serial": 14,
+    "throttle": 100,
+    "tail": false,
+    "frames": 8611,
+    "ms": [
+      10885,
+      21394,
+      31925,
+      43069
+    ],
+    "sha256": "526213dd5dd3ddf0209f5c50f8878275f90e5331eaab41bca4450e6c03b06b4e",
+    "test": 6400
+  },
+  {
+    "id": "00d141b4-0000000f",
+    "serial": 15,
+    "throttle": 100,
+    "tail": false,
+    "frames": 294,
+    "ms": [],
+    "sha256": "34978f55cf7a1ee9210842daa47a54a572fb929f5db358a712f9682b5c9f7fa4",
+    "exclude": "unfinished"
+  },
+  {
+    "id": "00d141b4-00000010",
+    "serial": 16,
+    "throttle": 100,
+    "tail": true,
+    "frames": 8327,
+    "ms": [
+      11094,
+      21654,
+      31365,
+      41680
+    ],
+    "sha256": "b0fa5f1a55bec39b5493c9e9f853aa41155674d149fc61c5bf5d2f356233e8de",
+    "tail_adapt": 3137,
+    "tail_test": 3600
+  }
+]

@@ -1,0 +1,2 @@
+last_saved 16 queue empty
+ELF verified [('g2_on', 7136), ('g2_off', 7136), ('race_preview_apply', 1452)]

@@ -1,0 +1,1 @@
+PASS synthetic clock both tasks: 1ms samples, 5ms control, delayed/empty ticks, overflow and 32-bit wrap. No hardware measurements.

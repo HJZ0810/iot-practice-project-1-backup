@@ -1,0 +1,6 @@
+PASS server OTA 1.6.47-g2 ota_1 ELF a64ffc38acd887f30e2c2c8e362f1faed87db3059e73ae7830f8a709ac8a8e2f
+d40592482b14 1.6.47-g2 ota_1 age 3 a64ffc38acd887f30e2c2c8e362f1faed87db3059e73ae7830f8a709ac8a8e2f
+pending False
+G2H5 probe 2b8007b2 capacity=1966080 n=128 total_us=10393 peak_us=765 invalid=0
+PASS 200 HTTPS and dashboard hash
+PASS firmware and slot

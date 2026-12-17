@@ -1,0 +1,2 @@
+PASS same weights, PD, preview, partitions. Training active. ELF af6d80f10fd215b2886d90d7935850c38a2877d24f99120b76dfc0223d85d8f5
+previous ELF 574f6ac664487dd81fe1c83946f014f06ae15a4c07f9544b8f145b89b430fd62

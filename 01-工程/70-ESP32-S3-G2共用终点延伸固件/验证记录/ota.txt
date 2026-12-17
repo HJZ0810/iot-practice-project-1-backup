@@ -1,0 +1,6 @@
+PASS server OTA 1.6.48-g2 ota_0 ELF 40061f1313a2bd92e2da95c24eaf48b933f8f367c18ae3f6d9dd2360dde25070
+d40592482b14 1.6.48-g2 ota_0 age 3 40061f1313a2bd92e2da95c24eaf48b933f8f367c18ae3f6d9dd2360dde25070
+pending False
+G2H5 probe 3b9f060d capacity=1966080 n=128 total_us=10507 peak_us=810 invalid=0
+PASS 200 HTTPS and dashboard hash
+PASS firmware and slot

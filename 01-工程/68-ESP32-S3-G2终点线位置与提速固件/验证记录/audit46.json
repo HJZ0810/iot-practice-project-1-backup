@@ -1,0 +1,433 @@
+[
+  {
+    "id": "132d8070-0000000a",
+    "serial": 10,
+    "req": 100,
+    "tail": false,
+    "params": "c4e5a659e8ac1e59",
+    "sha256": "c73d810a6eedf6b489ca108eec6b603921c76d9eeab3607c12d634daa029100f",
+    "policy": "preview",
+    "laps": [
+      11174,
+      22229
+    ],
+    "frames": 4440,
+    "clean_segments": 19,
+    "hz": 199.69,
+    "raw": 22221,
+    "miss": 12,
+    "late": 3,
+    "loss_ms": 1934.5,
+    "preview_applied": 1785,
+    "label_candidates": 650,
+    "preview_in_candidates": 433,
+    "candidate_ranges": [
+      [
+        216,
+        286
+      ],
+      [
+        1576,
+        1614
+      ],
+      [
+        1692,
+        1744
+      ],
+      [
+        1875,
+        1959
+      ],
+      [
+        2036,
+        2073
+      ],
+      [
+        2628,
+        2653
+      ],
+      [
+        2864,
+        3052
+      ],
+      [
+        3128,
+        3161
+      ],
+      [
+        3217,
+        3244
+      ],
+      [
+        3634,
+        3659
+      ],
+      [
+        3813,
+        3847
+      ],
+      [
+        3902,
+        3939
+      ]
+    ],
+    "quarantine_ranges": [
+      [
+        468,
+        542
+      ],
+      [
+        1082,
+        1449
+      ],
+      [
+        2227,
+        2608
+      ],
+      [
+        2689,
+        2697
+      ],
+      [
+        3263,
+        3613
+      ],
+      [
+        4096,
+        4242
+      ]
+    ],
+    "exits": [
+      {
+        "lap": 1,
+        "start": 1132,
+        "time_ms": 5679.82,
+        "pos": 4839,
+        "speed": 999,
+        "start_yaw": 83.1,
+        "min_yaw": -94.9,
+        "max_yaw": 83.1,
+        "span": 178.0,
+        "min_pulse": 1313,
+        "max_pulse": 2540,
+        "min_diff": -25,
+        "max_diff": 20,
+        "applied": 0,
+        "loss_ms": 299.47,
+        "severe": true,
+        "late": 0,
+        "missed": 0,
+        "first_reverse_ms": 70.2,
+        "first_reverse_ai": false
+      },
+      {
+        "lap": 2,
+        "start": 3313,
+        "time_ms": 16589.98,
+        "pos": 4925,
+        "speed": 999,
+        "start_yaw": 81.7,
+        "min_yaw": -89.8,
+        "max_yaw": 81.7,
+        "span": 171.5,
+        "min_pulse": 1317,
+        "max_pulse": 2515,
+        "min_diff": -26,
+        "max_diff": 21,
+        "applied": 36,
+        "loss_ms": 114.92,
+        "severe": true,
+        "late": 0,
+        "missed": 0,
+        "first_reverse_ms": 65.0,
+        "first_reverse_ai": false
+      }
+    ]
+  },
+  {
+    "id": "132d8070-0000000b",
+    "serial": 11,
+    "req": 100,
+    "tail": false,
+    "params": "c4e5a659e8ac1e59",
+    "sha256": "cb6b37683c2bb7cd4954b203b3b08872edf59591dc224a64bfaec729959a12e6",
+    "policy": "preview",
+    "laps": [
+      10964,
+      21984
+    ],
+    "frames": 4395,
+    "clean_segments": 25,
+    "hz": 199.86,
+    "raw": 21986,
+    "miss": 5,
+    "late": 1,
+    "loss_ms": 1764.3,
+    "preview_applied": 1633,
+    "label_candidates": 989,
+    "preview_in_candidates": 498,
+    "candidate_ranges": [
+      [
+        193,
+        353
+      ],
+      [
+        600,
+        634
+      ],
+      [
+        1530,
+        1578
+      ],
+      [
+        1643,
+        1672
+      ],
+      [
+        1752,
+        1922
+      ],
+      [
+        2063,
+        2118
+      ],
+      [
+        2581,
+        2636
+      ],
+      [
+        2945,
+        3070
+      ],
+      [
+        3232,
+        3259
+      ],
+      [
+        3725,
+        3803
+      ],
+      [
+        3881,
+        3964
+      ],
+      [
+        4026,
+        4151
+      ]
+    ],
+    "quarantine_ranges": [
+      [
+        445,
+        453
+      ],
+      [
+        800,
+        851
+      ],
+      [
+        1085,
+        1433
+      ],
+      [
+        2189,
+        2495
+      ],
+      [
+        2672,
+        2680
+      ],
+      [
+        2683,
+        2741
+      ],
+      [
+        3275,
+        3625
+      ]
+    ],
+    "exits": [
+      {
+        "lap": 1,
+        "start": 1134,
+        "time_ms": 5675.0,
+        "pos": 4833,
+        "speed": 956,
+        "start_yaw": 77.0,
+        "min_yaw": -95.9,
+        "max_yaw": 83.5,
+        "span": 179.4,
+        "min_pulse": 1311,
+        "max_pulse": 2524,
+        "min_diff": -25,
+        "max_diff": 30,
+        "applied": 72,
+        "loss_ms": 330.0,
+        "severe": true,
+        "late": 1,
+        "missed": 4,
+        "first_reverse_ms": 135.2,
+        "first_reverse_ai": true
+      },
+      {
+        "lap": 2,
+        "start": 3324,
+        "time_ms": 16635.0,
+        "pos": 4953,
+        "speed": 988,
+        "start_yaw": 82.8,
+        "min_yaw": -104.3,
+        "max_yaw": 91.2,
+        "span": 195.5,
+        "min_pulse": 1314,
+        "max_pulse": 2600,
+        "min_diff": -25,
+        "max_diff": 29,
+        "applied": 27,
+        "loss_ms": 374.72,
+        "severe": true,
+        "late": 0,
+        "missed": 0,
+        "first_reverse_ms": 110.0,
+        "first_reverse_ai": false
+      }
+    ]
+  },
+  {
+    "id": "100c39d7-00000001",
+    "serial": 1,
+    "req": 100,
+    "tail": false,
+    "params": "c4e5a659e8ac1e59",
+    "sha256": "9bc139af27427e3940b2c4ec924af855c248713ff21061d86b1bfd84a1d4c860",
+    "policy": "preview",
+    "laps": [
+      10935,
+      21080
+    ],
+    "frames": 4211,
+    "clean_segments": 25,
+    "hz": 199.71,
+    "raw": 21077,
+    "miss": 8,
+    "late": 1,
+    "loss_ms": 1225.1,
+    "preview_applied": 1572,
+    "label_candidates": 1771,
+    "preview_in_candidates": 853,
+    "candidate_ranges": [
+      [
+        570,
+        647
+      ],
+      [
+        892,
+        946
+      ],
+      [
+        1076,
+        1233
+      ],
+      [
+        1628,
+        1709
+      ],
+      [
+        1773,
+        2171
+      ],
+      [
+        2205,
+        2352
+      ],
+      [
+        2656,
+        2766
+      ],
+      [
+        2841,
+        2929
+      ],
+      [
+        3067,
+        3228
+      ],
+      [
+        3356,
+        3408
+      ],
+      [
+        3546,
+        3624
+      ],
+      [
+        3829,
+        4197
+      ]
+    ],
+    "quarantine_ranges": [
+      [
+        268,
+        292
+      ],
+      [
+        314,
+        387
+      ],
+      [
+        1340,
+        1404
+      ],
+      [
+        2389,
+        2473
+      ]
+    ],
+    "exits": [
+      {
+        "lap": 1,
+        "start": 939,
+        "time_ms": 4705.32,
+        "pos": 3901,
+        "speed": 1045,
+        "start_yaw": 22.8,
+        "min_yaw": -44.4,
+        "max_yaw": 22.8,
+        "span": 67.2,
+        "min_pulse": 1530,
+        "max_pulse": 1802,
+        "min_diff": -25,
+        "max_diff": 1,
+        "applied": 91,
+        "loss_ms": 0.0,
+        "severe": false,
+        "late": 0,
+        "missed": 1,
+        "first_reverse_ms": null,
+        "first_reverse_ai": null
+      },
+      {
+        "lap": 2,
+        "start": 3027,
+        "time_ms": 15155.45,
+        "pos": 3901,
+        "speed": 1039,
+        "start_yaw": 37.5,
+        "min_yaw": -43.5,
+        "max_yaw": 37.5,
+        "span": 81.0,
+        "min_pulse": 1534,
+        "max_pulse": 1843,
+        "min_diff": -26,
+        "max_diff": 0,
+        "applied": 102,
+        "loss_ms": 0.0,
+        "severe": false,
+        "late": 0,
+        "missed": 0,
+        "first_reverse_ms": null,
+        "first_reverse_ai": null
+      }
+    ]
+  }
+]

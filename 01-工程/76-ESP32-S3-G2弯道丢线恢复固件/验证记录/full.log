@@ -1,0 +1,8 @@
+hist10 2180 divergences 0 first mm - bridges 0 brakes 2 2 arm 0 shots 0
+hist11 2139 divergences 0 first mm - bridges 0 brakes 2 2 arm 0 shots 0
+plain 1930 divergences 0 first mm - bridges 0 brakes 2 2 arm 1738 shots 0
+patch 1930 divergences 1244 first mm 2500.0 bridges 89 brakes 2 2 arm 569 shots 2
+blink 1930 divergences 1244 first mm 2500.0 bridges 89 brakes 2 2 arm 569 shots 2
+edge 1930 divergences 1197 first mm 2500.0 bridges 89 brakes 2 2 arm 569 shots 2
+sustained 342 divergences 1 first mm 1705.0 bridges 0 brakes 2 3 arm 150 shots 0
+PASS matching ordinary steering/wheels, all loss frames, no false blank, B exit relock, 2 shots, C memory, sustained loss abort at 1705.0

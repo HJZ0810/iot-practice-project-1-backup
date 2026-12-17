@@ -1,0 +1,932 @@
+[
+  {
+    "id": "00d141b4-00000001",
+    "reason": "competition_finished",
+    "movingloss": 0,
+    "saved": "07:59:57",
+    "cfg": [
+      80,
+      0,
+      3,
+      9900,
+      2,
+      "c4e5a659e8ac1e59"
+    ],
+    "laps": [
+      12274,
+      24109
+    ],
+    "hz": 200.0,
+    "late": 0,
+    "peak": 7610,
+    "miss": 0,
+    "raw": 24115,
+    "loss": 1,
+    "lost_ms": 9.42,
+    "lost_at": [
+      [
+        0,
+        0,
+        24,
+        0,
+        256,
+        0
+      ],
+      [
+        1,
+        4,
+        24,
+        0,
+        256,
+        0
+      ]
+    ],
+    "lost_frames": 2,
+    "bridge": 80,
+    "wide": 41,
+    "zones": [
+      36,
+      37,
+      38,
+      98,
+      156,
+      157,
+      217
+    ],
+    "faults": [],
+    "eligible": false,
+    "clean": 35,
+    "sha": "23f82b64996b5d4909cac4b32aebee30739a7a53caf507f834528d6d0683634a",
+    "label": "patch"
+  },
+  {
+    "id": "00d141b4-00000002",
+    "reason": "competition_finished",
+    "movingloss": 0,
+    "saved": "08:02:34",
+    "cfg": [
+      80,
+      0,
+      3,
+      9900,
+      2,
+      "c4e5a659e8ac1e59"
+    ],
+    "laps": [
+      12255,
+      24210
+    ],
+    "hz": 199.92,
+    "late": 0,
+    "peak": 9966,
+    "miss": 3,
+    "raw": 24212,
+    "loss": 1,
+    "lost_ms": 9.95,
+    "lost_at": [
+      [
+        0,
+        0,
+        24,
+        0,
+        256,
+        0
+      ],
+      [
+        1,
+        5,
+        24,
+        0,
+        256,
+        0
+      ]
+    ],
+    "lost_frames": 2,
+    "bridge": 4,
+    "wide": 0,
+    "zones": [],
+    "faults": [],
+    "eligible": false,
+    "clean": 36,
+    "sha": "fc490bfe674bd6b92146ced5b4f7e94771d753cf79945e489fae574a6e73d1fd",
+    "label": "review_segments"
+  },
+  {
+    "id": "00d141b4-00000003",
+    "reason": "competition_finished",
+    "movingloss": 0,
+    "saved": "08:02:45",
+    "cfg": [
+      80,
+      0,
+      3,
+      9900,
+      2,
+      "c4e5a659e8ac1e59"
+    ],
+    "laps": [
+      12294,
+      24224
+    ],
+    "hz": 200.0,
+    "late": 0,
+    "peak": 6615,
+    "miss": 0,
+    "raw": 24230,
+    "loss": 1,
+    "lost_ms": 9.36,
+    "lost_at": [
+      [
+        0,
+        0,
+        24,
+        0,
+        256,
+        0
+      ],
+      [
+        1,
+        4,
+        24,
+        0,
+        256,
+        0
+      ]
+    ],
+    "lost_frames": 2,
+    "bridge": 0,
+    "wide": 0,
+    "zones": [],
+    "faults": [],
+    "eligible": false,
+    "clean": 39,
+    "sha": "6cb9830a666dac16fd865012690c35c54d44230321655f86efaa1ac3c210d2b2",
+    "label": "review_segments"
+  },
+  {
+    "id": "00d141b4-00000004",
+    "reason": "competition_finished",
+    "movingloss": 0,
+    "saved": "08:07:53",
+    "cfg": [
+      30,
+      0,
+      3,
+      9900,
+      2,
+      "c4e5a659e8ac1e59"
+    ],
+    "laps": [
+      33244,
+      65950
+    ],
+    "hz": 199.89,
+    "late": 3,
+    "peak": 10301,
+    "miss": 11,
+    "raw": 65944,
+    "loss": 1,
+    "lost_ms": 10.1,
+    "lost_at": [
+      [
+        0,
+        0,
+        24,
+        0,
+        256,
+        0
+      ],
+      [
+        1,
+        5,
+        24,
+        0,
+        256,
+        0
+      ]
+    ],
+    "lost_frames": 2,
+    "bridge": 0,
+    "wide": 0,
+    "zones": [],
+    "faults": [],
+    "eligible": false,
+    "clean": 33,
+    "sha": "348568014314953db7b76194fd6c36e99a9208021d58b4945a9ea77d869610f3",
+    "label": "review_segments"
+  },
+  {
+    "id": "00d141b4-00000005",
+    "reason": "competition_finished",
+    "movingloss": 0,
+    "saved": "08:09:10",
+    "cfg": [
+      30,
+      0,
+      3,
+      9900,
+      2,
+      "c4e5a659e8ac1e59"
+    ],
+    "laps": [
+      33339,
+      66185
+    ],
+    "hz": 199.97,
+    "late": 0,
+    "peak": 9398,
+    "miss": 2,
+    "raw": 66188,
+    "loss": 1,
+    "lost_ms": 9.83,
+    "lost_at": [
+      [
+        0,
+        0,
+        12,
+        0,
+        256,
+        0
+      ],
+      [
+        1,
+        5,
+        12,
+        0,
+        256,
+        0
+      ]
+    ],
+    "lost_frames": 2,
+    "bridge": 5,
+    "wide": 0,
+    "zones": [],
+    "faults": [],
+    "eligible": false,
+    "clean": 36,
+    "sha": "1e997ba60f58326411509256d86604beb71e29d618ac6adda46308aa1db0882a",
+    "label": "review_segments"
+  },
+  {
+    "id": "00d141b4-00000006",
+    "reason": "competition_finished",
+    "movingloss": 0,
+    "saved": "08:09:50",
+    "cfg": [
+      50,
+      0,
+      3,
+      9900,
+      2,
+      "c4e5a659e8ac1e59"
+    ],
+    "laps": [
+      19720,
+      38610
+    ],
+    "hz": 199.97,
+    "late": 0,
+    "peak": 9524,
+    "miss": 1,
+    "raw": 38613,
+    "loss": 1,
+    "lost_ms": 10.45,
+    "lost_at": [
+      [
+        0,
+        0,
+        12,
+        0,
+        256,
+        0
+      ],
+      [
+        1,
+        5,
+        12,
+        0,
+        256,
+        0
+      ]
+    ],
+    "lost_frames": 2,
+    "bridge": 0,
+    "wide": 0,
+    "zones": [],
+    "faults": [],
+    "eligible": false,
+    "clean": 38,
+    "sha": "f58c4d2178cea9345a053bc611fe3c18d38fc32a5b9f2753abaedf4ef22ab336",
+    "label": "review_segments"
+  },
+  {
+    "id": "00d141b4-00000007",
+    "reason": "competition_finished",
+    "movingloss": 0,
+    "saved": "08:10:00",
+    "cfg": [
+      70,
+      0,
+      3,
+      9900,
+      2,
+      "c4e5a659e8ac1e59"
+    ],
+    "laps": [
+      14769,
+      28544
+    ],
+    "hz": 200.0,
+    "late": 0,
+    "peak": 6875,
+    "miss": 0,
+    "raw": 28549,
+    "loss": 1,
+    "lost_ms": 9.92,
+    "lost_at": [
+      [
+        0,
+        0,
+        6,
+        0,
+        256,
+        0
+      ],
+      [
+        1,
+        4,
+        6,
+        0,
+        256,
+        0
+      ]
+    ],
+    "lost_frames": 2,
+    "bridge": 8,
+    "wide": 0,
+    "zones": [],
+    "faults": [],
+    "eligible": false,
+    "clean": 37,
+    "sha": "4eea98ff5b0f21ffabf24dfddf2df114cf84b197ae9c547935a986507ae89a3a",
+    "label": "review_segments"
+  },
+  {
+    "id": "00d141b4-00000008",
+    "reason": "competition_finished",
+    "movingloss": 0,
+    "saved": "08:10:08",
+    "cfg": [
+      70,
+      0,
+      3,
+      9900,
+      2,
+      "c4e5a659e8ac1e59"
+    ],
+    "laps": [
+      14643,
+      28363
+    ],
+    "hz": 199.91,
+    "late": 0,
+    "peak": 9364,
+    "miss": 2,
+    "raw": 20268,
+    "loss": 1,
+    "lost_ms": 9.01,
+    "lost_at": [
+      [
+        0,
+        0,
+        6,
+        0,
+        256,
+        0
+      ],
+      [
+        1,
+        3,
+        6,
+        0,
+        256,
+        0
+      ]
+    ],
+    "lost_frames": 2,
+    "bridge": 0,
+    "wide": 0,
+    "zones": [],
+    "faults": [
+      "buffer_full",
+      "lap_clock"
+    ],
+    "eligible": false,
+    "clean": 0,
+    "sha": "b2cc58465f8e74aab51c67c79ccbf7c2242c21142ca1a6da8e29f8024508b22b",
+    "label": "incomplete"
+  },
+  {
+    "id": "00d141b4-00000009",
+    "reason": "competition_finished",
+    "movingloss": 41,
+    "saved": "08:10:42",
+    "cfg": [
+      80,
+      0,
+      3,
+      9900,
+      2,
+      "c4e5a659e8ac1e59"
+    ],
+    "laps": [
+      12329,
+      24499
+    ],
+    "hz": 200.0,
+    "late": 0,
+    "peak": 6700,
+    "miss": 0,
+    "raw": 24505,
+    "loss": 2,
+    "lost_ms": 214.11,
+    "lost_at": [
+      [
+        0,
+        0,
+        24,
+        0,
+        256,
+        0
+      ],
+      [
+        1,
+        4,
+        24,
+        0,
+        256,
+        0
+      ],
+      [
+        3797,
+        18984,
+        0,
+        15398,
+        0,
+        128
+      ],
+      [
+        3798,
+        18989,
+        0,
+        15402,
+        0,
+        128
+      ]
+    ],
+    "lost_frames": 43,
+    "bridge": 4,
+    "wide": 0,
+    "zones": [],
+    "faults": [],
+    "eligible": false,
+    "clean": 36,
+    "sha": "48fc852889ea82c10a90a259bceccf43ceee24ac6d3101042c6d2ca9bf2d5bd8",
+    "label": "review_segments"
+  },
+  {
+    "id": "00d141b4-0000000a",
+    "reason": "competition_finished",
+    "movingloss": 0,
+    "saved": "08:10:51",
+    "cfg": [
+      80,
+      0,
+      3,
+      9900,
+      2,
+      "c4e5a659e8ac1e59"
+    ],
+    "laps": [
+      12284,
+      24299
+    ],
+    "hz": 199.96,
+    "late": 0,
+    "peak": 9337,
+    "miss": 1,
+    "raw": 24304,
+    "loss": 1,
+    "lost_ms": 9.27,
+    "lost_at": [
+      [
+        0,
+        0,
+        24,
+        0,
+        256,
+        0
+      ],
+      [
+        1,
+        4,
+        24,
+        0,
+        256,
+        0
+      ]
+    ],
+    "lost_frames": 2,
+    "bridge": 0,
+    "wide": 0,
+    "zones": [],
+    "faults": [],
+    "eligible": false,
+    "clean": 38,
+    "sha": "8b73571fe2d699c617746a5394f442f4544de1a937736f5294ef88c9ed3c13eb",
+    "label": "review_segments"
+  },
+  {
+    "id": "00d141b4-0000000b",
+    "reason": "competition_finished",
+    "movingloss": 0,
+    "saved": "08:11:01",
+    "cfg": [
+      80,
+      0,
+      3,
+      9900,
+      2,
+      "c4e5a659e8ac1e59"
+    ],
+    "laps": [
+      12474,
+      24524
+    ],
+    "hz": 200.01,
+    "late": 0,
+    "peak": 6823,
+    "miss": 0,
+    "raw": 24530,
+    "loss": 1,
+    "lost_ms": 9.21,
+    "lost_at": [
+      [
+        0,
+        0,
+        24,
+        0,
+        256,
+        0
+      ],
+      [
+        1,
+        3,
+        24,
+        0,
+        256,
+        0
+      ]
+    ],
+    "lost_frames": 2,
+    "bridge": 4,
+    "wide": 0,
+    "zones": [],
+    "faults": [],
+    "eligible": false,
+    "clean": 38,
+    "sha": "f7a61eb1bd76aa44e847deb6838882269223c71d78337dcdde2bfeab5e99981c",
+    "label": "review_segments"
+  },
+  {
+    "id": "00d141b4-0000000c",
+    "reason": "competition_finished",
+    "movingloss": 356,
+    "saved": "08:11:44",
+    "cfg": [
+      100,
+      0,
+      3,
+      9900,
+      2,
+      "c4e5a659e8ac1e59"
+    ],
+    "laps": [
+      11030,
+      21565
+    ],
+    "hz": 199.91,
+    "late": 0,
+    "peak": 9494,
+    "miss": 3,
+    "raw": 21567,
+    "loss": 7,
+    "lost_ms": 1789.85,
+    "lost_at": [
+      [
+        0,
+        0,
+        24,
+        0,
+        256,
+        0
+      ],
+      [
+        1,
+        4,
+        24,
+        0,
+        256,
+        0
+      ],
+      [
+        1144,
+        5720,
+        0,
+        5264,
+        0,
+        128
+      ],
+      [
+        1145,
+        5725,
+        0,
+        5268,
+        0,
+        128
+      ]
+    ],
+    "lost_frames": 358,
+    "bridge": 0,
+    "wide": 0,
+    "zones": [],
+    "faults": [],
+    "eligible": false,
+    "clean": 27,
+    "sha": "197654137a99f05445e31fb2cae34cfa6c321553fc37e29f8f46a800c6bf2997",
+    "label": "review_segments"
+  },
+  {
+    "id": "00d141b4-0000000d",
+    "reason": "competition_finished",
+    "movingloss": 184,
+    "saved": "08:12:47",
+    "cfg": [
+      100,
+      0,
+      3,
+      9900,
+      2,
+      "c4e5a659e8ac1e59"
+    ],
+    "laps": [
+      10984,
+      20759
+    ],
+    "hz": 199.86,
+    "late": 2,
+    "peak": 10398,
+    "miss": 4,
+    "raw": 20761,
+    "loss": 4,
+    "lost_ms": 925.16,
+    "lost_at": [
+      [
+        0,
+        0,
+        24,
+        0,
+        256,
+        0
+      ],
+      [
+        1,
+        4,
+        24,
+        0,
+        256,
+        0
+      ],
+      [
+        781,
+        3919,
+        0,
+        3507,
+        0,
+        128
+      ],
+      [
+        782,
+        3924,
+        0,
+        3512,
+        0,
+        128
+      ]
+    ],
+    "lost_frames": 186,
+    "bridge": 0,
+    "wide": 0,
+    "zones": [],
+    "faults": [],
+    "eligible": false,
+    "clean": 32,
+    "sha": "11da20377161df614682ae19df5f0e366f11130abf60311532374ac6ad595734",
+    "label": "review_segments"
+  },
+  {
+    "id": "00d141b4-0000000e",
+    "reason": "competition_finished",
+    "movingloss": 656,
+    "saved": "08:13:54",
+    "cfg": [
+      100,
+      0,
+      3,
+      9900,
+      4,
+      "c4e5a659e8ac1e59"
+    ],
+    "laps": [
+      10885,
+      21394,
+      31925,
+      43069
+    ],
+    "hz": 199.91,
+    "late": 1,
+    "peak": 10452,
+    "miss": 7,
+    "raw": 43068,
+    "loss": 12,
+    "lost_ms": 3290.43,
+    "lost_at": [
+      [
+        0,
+        0,
+        48,
+        0,
+        256,
+        0
+      ],
+      [
+        1,
+        5,
+        48,
+        0,
+        256,
+        0
+      ],
+      [
+        3107,
+        15539,
+        0,
+        14652,
+        0,
+        128
+      ],
+      [
+        3108,
+        15545,
+        0,
+        14657,
+        0,
+        128
+      ]
+    ],
+    "lost_frames": 658,
+    "bridge": 4,
+    "wide": 1,
+    "zones": [
+      70
+    ],
+    "faults": [],
+    "eligible": false,
+    "clean": 53,
+    "sha": "526213dd5dd3ddf0209f5c50f8878275f90e5331eaab41bca4450e6c03b06b4e",
+    "label": "review_segments"
+  },
+  {
+    "id": "00d141b4-0000000f",
+    "reason": "stopped",
+    "movingloss": 0,
+    "saved": "08:13:55",
+    "cfg": [
+      100,
+      0,
+      3,
+      9900,
+      4,
+      "c4e5a659e8ac1e59"
+    ],
+    "laps": [],
+    "hz": 199.93,
+    "late": 0,
+    "peak": 6171,
+    "miss": 0,
+    "raw": 1470,
+    "loss": 1,
+    "lost_ms": 10.0,
+    "lost_at": [
+      [
+        0,
+        0,
+        24,
+        0,
+        256,
+        0
+      ],
+      [
+        1,
+        5,
+        24,
+        0,
+        256,
+        0
+      ]
+    ],
+    "lost_frames": 2,
+    "bridge": 0,
+    "wide": 0,
+    "zones": [],
+    "faults": [
+      "unfinished"
+    ],
+    "eligible": false,
+    "clean": 0,
+    "sha": "34978f55cf7a1ee9210842daa47a54a572fb929f5db358a712f9682b5c9f7fa4",
+    "label": "incomplete"
+  },
+  {
+    "id": "00d141b4-00000010",
+    "reason": "competition_finished",
+    "movingloss": 366,
+    "saved": "08:14:53",
+    "cfg": [
+      100,
+      0,
+      67,
+      9900,
+      4,
+      "c4e5a659e8ac1e59"
+    ],
+    "laps": [
+      11094,
+      21654,
+      31365,
+      41680
+    ],
+    "hz": 199.76,
+    "late": 2,
+    "peak": 10425,
+    "miss": 12,
+    "raw": 41673,
+    "loss": 8,
+    "lost_ms": 1844.81,
+    "lost_at": [
+      [
+        0,
+        0,
+        28,
+        0,
+        256,
+        0
+      ],
+      [
+        1,
+        5,
+        28,
+        0,
+        256,
+        0
+      ],
+      [
+        1812,
+        9074,
+        0,
+        8251,
+        0,
+        128
+      ],
+      [
+        1813,
+        9080,
+        0,
+        8256,
+        0,
+        128
+      ]
+    ],
+    "lost_frames": 368,
+    "bridge": 4,
+    "wide": 1,
+    "zones": [
+      69
+    ],
+    "faults": [],
+    "eligible": false,
+    "clean": 58,
+    "sha": "b0fa5f1a55bec39b5493c9e9f853aa41155674d149fc61c5bf5d2f356233e8de",
+    "label": "tail_on"
+  }
+]

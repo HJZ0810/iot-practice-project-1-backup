@@ -1,0 +1,4 @@
+Synthetic 445 mm white + 100 mm sensor, +/-2..8 deg, 590..1140 mm/s, 50..100 ms lag, +/-6 mm, 60 ms gyro gaps
+entry hold 1296 mean/p95/max mm 47.64611111111111 81.92 82.59
+launch +180 1296 mean/p95/max mm 12.309938271604938 25.54 32.05
+improved 1296 equal 0 worse 0

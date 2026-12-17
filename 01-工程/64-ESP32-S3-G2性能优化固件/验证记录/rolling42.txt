@@ -1,0 +1,4 @@
+Two simulated runs, no idle uploads: 13110 frames, 839040 bytes of 1966080, 64.000 bytes/frame
+First partial ACK released 61440 bytes, 2 runs still queued
+PASS byte and slot wrap, exact release, bad and duplicate ACK, race restart, 235715 frames in 284 packets
+PASS lossless comparison across all frames and 24 runs dc5543096429ec094b880e5046dc154bd858b87f4adcffbd5348b27f4631c094

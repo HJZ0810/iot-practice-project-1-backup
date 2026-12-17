@@ -1,0 +1,2 @@
+d40592482b14 1.6.47-g2 ota_1 age 8 a64ffc38acd887f30e2c2c8e362f1faed87db3059e73ae7830f8a709ac8a8e2f
+PASS two new idle beacons, training drained 1797475966

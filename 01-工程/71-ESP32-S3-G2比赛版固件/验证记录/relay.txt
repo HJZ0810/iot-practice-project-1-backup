@@ -1,0 +1,2 @@
+PASS 5000 current snapshots, 0 stored events, 0 stored replies, 0 trajectory points, older history retained
+PASS prior firmware control case still stores events

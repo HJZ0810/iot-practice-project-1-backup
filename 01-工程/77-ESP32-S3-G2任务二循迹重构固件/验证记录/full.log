@@ -1,0 +1,19 @@
+hist10 2180 divergences 64 first mm 4505.7 bridges 0 brakes 2 2 arm 742 shots 0
+hist11 2139 divergences 169 first mm 2485.2 bridges 0 brakes 2 2 arm 815 shots 0
+plain 1930 divergences 38 first mm 2765.0 bridges 0 brakes 2 2 arm 802 shots 0
+patch 1930 divergences 389 first mm 2500.0 bridges 0 brakes 2 2 arm 566 shots 2
+blink 1930 divergences 381 first mm 2500.0 bridges 0 brakes 2 2 arm 566 shots 2
+edge 1930 divergences 401 first mm 2500.0 bridges 0 brakes 2 2 arm 566 shots 2
+sustained 342 divergences 1 first mm 1705.0 bridges 0 brakes 2 3 arm 149 shots 0
+PASS identical unmarked outputs hist10 1421 of 2180
+PASS identical unmarked outputs hist11 1436 of 2139
+PASS identical unmarked outputs plain 1278 of 1930
+offset50_-1 1930 divergences 321 first mm 2500.0 bridges 0 brakes 2 2 arm 566 shots 2
+offset50_1 1930 divergences 321 first mm 2500.0 bridges 0 brakes 2 2 arm 566 shots 2
+offset80_-1 1930 divergences 416 first mm 2500.0 bridges 0 brakes 2 2 arm 566 shots 2
+offset80_1 1930 divergences 410 first mm 2500.0 bridges 0 brakes 2 2 arm 566 shots 2
+offset90_-1 1930 divergences 412 first mm 2500.0 bridges 0 brakes 2 2 arm 566 shots 2
+offset90_1 1930 divergences 413 first mm 2500.0 bridges 0 brakes 2 2 arm 566 shots 2
+offset100_-1 1930 divergences 449 first mm 2500.0 bridges 0 brakes 2 2 arm 566 shots 2
+offset100_1 1930 divergences 445 first mm 2500.0 bridges 0 brakes 2 2 arm 566 shots 2
+PASS matching ordinary steering/wheels, all loss frames, no false blank, no map, 2 shots, C memory, sustained loss abort at 1705.0

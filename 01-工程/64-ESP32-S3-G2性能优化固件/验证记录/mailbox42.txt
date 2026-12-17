@@ -1,0 +1,1 @@
+PASS idle notice, no offer during run, authenticated pull, challenge, expiry, 1277000 byte transfer

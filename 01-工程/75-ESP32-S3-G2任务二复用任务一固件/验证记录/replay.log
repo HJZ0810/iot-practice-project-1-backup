@@ -1,0 +1,12 @@
+PASS 70% visible=11484 synthetic_zone=1820 preview_calls=0 corrections=0 any_ai_used=16 differential=9409
+optical_inferred=3060
+PASS identical ordinary outputs=9664 pace_lock=0 reference_votes=16
+PASS 80% visible=29064 synthetic_zone=4550 preview_calls=0 corrections=0 any_ai_used=0 differential=22520
+optical_inferred=10297
+PASS identical ordinary outputs=24514 pace_lock=8539 reference_votes=0
+PASS 90% visible=9000 synthetic_zone=1400 preview_calls=0 corrections=0 any_ai_used=2 differential=6729
+optical_inferred=3146
+PASS identical ordinary outputs=7600 pace_lock=2661 reference_votes=2
+PASS 100% visible=8179 synthetic_zone=1330 preview_calls=0 corrections=0 any_ai_used=1 differential=6477
+optical_inferred=3239
+PASS identical ordinary outputs=6849 pace_lock=1565 reference_votes=1

@@ -1,0 +1,7 @@
+{"boot":4660,"capacity_bytes":1966080,"free_bytes":1966080,"used_bytes":0,"server_ready":1,"recording":0,"pending":0,"sent_frames":0,"last_saved":4,"skipped_runs":1,"last_frames":30720,"overflow":59280,"last_bytes":1966080,"acked_frames":39642,"overflow_runs":1,"peak_us":[0,0,0,0],"over10ms":0,"free_ms":153600,"http":200}
+PASS C queue, active gate, CRC packets, wrong ACK, timer and ring wrap, overflow, no overwrite
+G2H4 probe 00001234 capacity=1966080
+Exported 3 groups and 78 segment references
+PASS HTTP auth, CRC, duplicate conflict, resume after reopen, durable ACK, private summaries
+PASS synthetic 200 Hz x 2 laps, 19805 optical samples, 40 segments, 50 ms loss, bridge, incomplete, overflow
+PASS separate 30 and 100 percent groups, manual map ID and no-map

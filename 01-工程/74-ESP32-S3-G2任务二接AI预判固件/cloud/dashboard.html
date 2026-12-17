@@ -1,0 +1,3475 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6faff">
+<meta name="trail-lan-address" content="">
+<meta name="trail-access" content="guest">
+<meta name="trail-ui" content="1.5.0">
+<title>靶道巡礼 · 小车控制台</title>
+<style>
+
+:root {
+  color-scheme:light;
+  --ink:#112344;--blue:#205cf5;--soft:#edf4ff;--muted:#61718e;--line:#e1eaf6;
+  --green:#008866;--mint:#09c69a;--red:#e73349;
+  --gap:20px;--pad:24px;--max:1264px;
+  --num:"Bahnschrift","Arial",sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{min-height:100%;scroll-padding:106px 0 90px}
+body{margin:0;color:var(--ink);font:500 15px/1.5 "Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;background:#f2f7ff}
+body:before,body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none}
+body:before{background:radial-gradient(ellipse at 105% 70%,#c9ffef 0,transparent 42%),radial-gradient(ellipse at -5% 3%,#cde5ff,transparent 43%),linear-gradient(127deg,#e2edff,#f6faff 46%,#e4eeff)}
+body:after{background:repeating-radial-gradient(ellipse 86% 76% at -5% 136%,transparent 0 12px,#78aafa38 13px,transparent 14px 19px);mask-image:linear-gradient(38deg,black,transparent 48%);z-index:-1}
+h1,h2,h3,p,dl,dd,ol,ul{margin:0}
+h1{font-size:30px;letter-spacing:-1px;font-weight:800}
+h2,h2 label,.row,.title,.actions,.brand,button,nav,.header,.top-actions,.link-status,.map-tools,.check,.check span,.race-metrics,.race-metrics div,.race-metrics dt,.inline-link,.feed{display:flex;align-items:center;gap:9px}
+h2,h2 label{font-size:18px;line-height:1.45;font-weight:700}
+h3{font-size:14px;color:var(--muted);margin:22px 0 10px}
+svg{display:block;flex:none;pointer-events:none}
+.icon{width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linejoin:round;stroke-linecap:round}
+h2 .icon,.check .icon{color:var(--blue);width:22px;height:22px}
+a{text-decoration:none;color:inherit}
+input,select,button{font:inherit;color:inherit;max-width:100%;min-width:0}
+button,summary,nav,.brand,.check,.pad,.inline-link,.hero,.map-body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button,summary,.check,.inline-link,select{cursor:pointer;touch-action:manipulation}
+button,.inline-link{
+  justify-content:center;min-height:44px;padding:0 17px;border:1px solid #dce6f5;border-radius:13px;
+  background:white;font-weight:650;transition:background .16s,box-shadow .16s,transform .16s,color .16s,border-color .16s
+}
+button:enabled:active{transform:scale(.975)}
+button:disabled,select:disabled,input:disabled{cursor:default}
+button:disabled{color:#788aa6;background:#eff4fa;border-color:#e8eef6;box-shadow:none}
+:focus-visible{outline:3px solid #3c91ff;outline-offset:3px}
+[aria-pressed=true]:not(.expand),.primary:enabled,.pad button.held{
+ color:white;border-color:transparent;background:linear-gradient(112deg,#297aff,#1d51f1 88%);box-shadow:0 6px 15px #1a5eff30
+}
+@media(hover:hover){
+  button:enabled:hover:not(.primary,.stop,[aria-pressed=true],.held),select:enabled:hover,summary:hover,.inline-link:hover{color:var(--blue);background-color:var(--soft);border-color:#bfd6ff}
+  .primary:enabled:hover,.stop:hover{filter:brightness(1.07);transform:translateY(-1px)}
+}
+header{position:sticky;top:0;background:#ffffffee;backdrop-filter:blur(22px);z-index:8;box-shadow:0 3px 20px #3760a009;border-bottom:1px solid #fff}
+.header,main{max-width:var(--max);width:92%;margin:auto}
+.header{height:82px;justify-content:space-between}
+.brand{gap:10px;flex:none}
+.brand svg{width:47px}
+.brand b{font-size:23px;font-weight:900;letter-spacing:-.8px;transform:skewX(-9deg)}
+nav{gap:5px}
+nav button{background:none;border:0;color:#51607b;height:45px;padding:0 20px}
+nav button[aria-current]{background:#e9f1ff;color:#1456ee}
+.top-actions{gap:21px}
+.link-status{font-size:14px;gap:7px;color:#657491}
+.link-status:has([data-online=true]){color:#008564}
+.stop{background:#fff1f2;border:1px solid #ffcdd4;color:var(--red);gap:8px;min-width:104px;font-size:16px}
+.stop:before{content:"";width:13px;height:13px;border-radius:3px;background:currentColor}
+body[data-moving=true] .stop{background:#ec3548;color:white;border-color:transparent;box-shadow:0 5px 14px #ec354830}
+main{padding:0 0 36px}
+.title{min-height:96px;gap:16px}
+.title>span,.map-tools span,.feed{color:var(--muted);font-size:13px;font-weight:600}
+.title>span,.map-tools span:not(:empty){background:#f4f8ff;padding:5px 11px;border-radius:20px;display:inline-flex;align-items:center;gap:7px}
+.title>span{background:#ffffffbf}
+.title>span:before,.feed:before{content:"";width:7px;height:7px;display:inline-block;border-radius:50%;background:#91a2ba}
+[data-moving=true] .title>span,.map-tools span[data-live=true]{color:var(--green);background:#ddfaf0}
+[data-moving=true] .title>span:before,.feed[data-live=true]:before{background:var(--mint);box-shadow:0 0 0 4px #19cf9c17}
+.race-metrics{margin-left:auto;gap:0}
+.race-metrics div{padding:0 24px;gap:15px}
+.race-metrics div+div{border-left:1px solid #cfddee}
+.race-metrics div:last-child{padding-right:0;min-width:199px}
+.race-metrics dt{gap:6px;font-size:14px;color:#506482}
+.race-metrics dd{font:600 21px var(--num);font-variant-numeric:tabular-nums;min-width:52px}
+.grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5.5fr);gap:var(--gap);align-items:start}
+.stack{display:grid;gap:var(--gap);min-width:0}
+.card{background:#fffffffa;border-radius:24px;box-shadow:0 12px 32px #3d639410,0 1px 4px #4f648408;border:1px solid #fff;padding:var(--pad);min-width:0}
+.row{flex-wrap:wrap;gap:12px}.spread{justify-content:space-between}
+.hint{color:var(--muted);font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+p:not(:empty){margin-top:13px}
+.banner{position:fixed;top:92px;z-index:11;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;padding:12px 21px;border-radius:16px;color:white;background:#0e906d;box-shadow:0 8px 24px #344c9130;pointer-events:none}
+.banner[data-error=true]{background:#b32a42}
+.throttle{position:relative;overflow:hidden;background:linear-gradient(173deg,#eff7ff 0%,white 72%)}
+.hero{position:relative;isolation:isolate;height:143px}
+.hero:before{content:"";position:absolute;z-index:-2;inset:-40px calc(0px - var(--pad)) 0 19%;background:linear-gradient(104deg,transparent 5%,#cee4ff9c 80%,#a2f6e485);mask-image:linear-gradient(#000 45%,transparent)}
+.hero:after{content:"";position:absolute;inset:-26px calc(0px - var(--pad)) 0 12%;z-index:-1;background:repeating-linear-gradient(14deg,#fff0 0 4px,#ffffff9e 4px 5px,#fff0 5px 10px);mask-image:linear-gradient(125deg,transparent,#000)}
+.vehicle{position:absolute;width:69%;right:-4%;top:43%;transform:translateY(-50%);overflow:visible;z-index:-1}
+.value{color:#1758ee;display:block;font:800 italic 86px/1.13 Arial,sans-serif;letter-spacing:-5px;margin:6px 0 0 -3px}
+.value small{font-size:.41em;margin-left:7px;letter-spacing:-1px;font-weight:700}
+input[type=range]{display:block;width:100%;height:44px;margin:0;padding:0 1px;appearance:none;background:transparent;cursor:pointer;--fill:66%;--rail:linear-gradient(90deg,#4089ff,#1855fa var(--fill),#e6edf8 var(--fill));touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:10px;background:var(--rail)}
+input[type=range]::-moz-range-track{height:10px;border-radius:10px;background:var(--rail)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:28px;height:28px;margin-top:-9px;background:#2463fc;border-radius:50%;border:5px solid white;box-shadow:0 3px 12px #2149a949,0 0 0 1px #b4cbfa}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;background:#2463fc;border-radius:50%;border:5px solid white;box-shadow:0 3px 12px #2149a949}
+input[type=range]:disabled{opacity:.55}
+.quick-speed,.target-layout,.dimensions,.form-grid,.direction,.metrics,.meters,.sensor-strip,#liveEyes{display:grid;gap:10px}
+.quick-speed{grid-template-columns:repeat(4,1fr);margin-top:9px}
+.quick-speed button{font:700 17px var(--num);background:#f3f7fd;color:#466184;border-color:transparent}
+.quick-speed [aria-pressed=true]{background:#e6efff;border:1.5px solid #3e7bff;color:#1456f5;box-shadow:none}
+.course-choice{display:grid;grid-template-columns:max-content 1fr;gap:24px;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.switches{padding:8px 0 15px}
+.check{min-height:50px;justify-content:space-between;gap:12px;font-size:15px;font-weight:600;position:relative}
+.check span{gap:12px}
+.check .i-diff{color:#00ad85}.check .i-tail{color:#8259e8}
+.check input{order:1;flex:none;appearance:none;width:46px;height:27px;padding:3px;background:#ccd7e7;margin:0;border-radius:22px;transition:background .18s;cursor:pointer}
+.check input:before{content:"";display:block;width:21px;height:21px;border-radius:50%;background:white;box-shadow:0 1px 4px #33466836;transition:transform .2s cubic-bezier(.22,.8,.2,1)}
+.check input:checked{background:var(--blue)}
+.check input:checked:before{transform:translateX(19px)}
+.check:has(:disabled){cursor:default;color:#636f88}.check input:disabled{opacity:.74}
+.actions{gap:12px;margin-top:18px}
+.actions button{flex:1;min-height:51px;font-size:16px;border-radius:15px}
+.launch{margin:0}.launch button{min-height:56px}
+.launch #startRace{flex:1.36}
+.launch #startTrack:enabled,.inline-link,#lan:enabled,#loadConfig:enabled{color:var(--blue);background:var(--soft);border-color:transparent}
+.map-tools{margin-left:auto}
+#observedList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:12px;font-size:12px;color:#3c587d;font-variant-numeric:tabular-nums}
+#observedList div{border-left:3px solid var(--marker);padding-left:6px}
+#observedList strong{display:block;color:var(--marker);margin-bottom:3px}
+.map-tools .rotate-map{min-height:38px;width:38px;padding:0;border-radius:11px;color:#31598c;flex:none}
+.map-tools .rotate-map:active{background:#e6f1ff}
+.map-tools #positionState[data-estimate=true]{background:#fff4d8;color:#965500}
+.expand{width:38px;min-height:38px;padding:0;color:#49618a;border-radius:11px}
+.expand[aria-pressed=false] .i-fold,.expand[aria-pressed=true] .i-expand{display:none}
+.map-body{position:relative;height:clamp(292px,34vh,395px);border-radius:17px;overflow:hidden;margin-top:16px;
+ background:radial-gradient(circle,#aac9ef85 .95px,transparent 1.1px) center/17px 17px,radial-gradient(ellipse at bottom right,#dcfaf5,transparent 65%),linear-gradient(123deg,#e6f1ff,#f5faff);border:1px solid #deecfb}
+.map-body:before,.map-body:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-radial-gradient(ellipse 45% 80% at 110% 115%, transparent 0 7px,#75c8d637 8px,transparent 9px 12px);mask-image:linear-gradient(-38deg,#000,transparent 35%)}
+.map-body:after{transform:rotate(180deg)}
+canvas{position:relative;z-index:1;display:block;width:100%;height:100%}
+canvas.editing{touch-action:none;cursor:crosshair}
+.map-empty{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;pointer-events:none;color:#597294;font-size:14px}
+.empty-icon{border:1px solid white;background:#ffffffc9;box-shadow:0 8px 25px #5985bb20;transform:rotate(-8deg);padding:16px;border-radius:21px;color:#568dff;font-size:29px}
+.map-info{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;color:#465e80;font-size:14px;font-weight:550;gap:6px;margin-top:15px;font-variant-numeric:tabular-nums}
+.map-info:empty{display:none}.map-info strong{color:var(--ink)}
+.editor{border-top:1px solid var(--line);margin-top:16px;padding-top:10px}
+summary{display:flex;align-items:center;justify-content:space-between;min-height:40px;color:#245cef;list-style:none;font-size:14px;font-weight:600}
+summary:after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 7px 4px}
+details[open]>summary:after{transform:rotate(225deg);margin-top:6px}
+summary::-webkit-details-marker{display:none}
+.editor .row,.patch-row{margin-top:12px;gap:7px}
+.editor button{padding:0 13px;font-size:14px}
+.patch-row{display:grid;grid-template-columns:minmax(96px,1fr) 1.2fr auto;align-items:center}
+.map-detail ol,.result-list{list-style:none;display:grid;gap:8px;grid-template-columns:repeat(2,1fr);padding:14px 0 0}
+.map-detail li,.result-list li{background:#f3f7fd;border-radius:10px;padding:10px 12px;font-size:13px;color:#516484}
+.result-list{padding:0;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.result-list li{background:white;font-weight:650}
+.grid.zoom{display:block}
+.zoom .map-body{height:clamp(280px,62dvh,820px)}
+.zoom>*:not(:has(.expanded),.expanded),.zoom .overview>*:not(.expanded){display:none}
+.feed{font-size:12px;gap:7px}
+.feed[data-live=true]{color:var(--green)}
+.meters{grid-template-columns:1.5fr 1fr 1fr 1fr;gap:24px;margin-top:17px;color:#5a6f8e;font-size:13px}
+.meters>div{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.meters b{color:var(--ink);font:600 15px var(--num)}
+#liveEyes,.bar i{width:100%}
+#liveEyes{grid-template-columns:repeat(8,1fr);gap:4px}
+#liveEyes i{height:15px;background:#e4ebf6;border-radius:4px}
+#liveEyes .on,.sensor.active{background:var(--mint);color:#fff}
+.bar i{background:#e6eef9;border-radius:8px;height:8px;display:block;position:relative}
+.bar i:before{content:"";position:absolute;left:var(--left,0);height:100%;width:var(--v,0);border-radius:8px;background:linear-gradient(90deg,#4b99ff,#1957fa);transition:width .21s,left .21s}
+#steering i:after{position:absolute;left:50%;content:"";width:2px;background:#6583af;height:14px;top:-3px}
+#steering i:before{background:var(--mint)}
+
+
+.field{display:flex;flex-direction:column;gap:7px;font-size:14px;color:#435b7c;font-weight:600;min-width:0}
+.field,.target-layout,.dimensions,.metrics,.direction,.sensor-strip,.stages,.calibration{margin-top:17px}
+.card>.field:first-child{margin-top:0}
+.field+h2{margin-top:22px}
+select,input:not([type=range],[type=checkbox]){background:#f6f9ff;color:var(--ink);border:1px solid #dce7f6;min-height:46px;border-radius:12px;padding:0 13px;width:100%;font-size:16px}
+select{appearance:none;padding-right:34px;text-overflow:ellipsis;background-image:linear-gradient(45deg,transparent 50%,#5e7595 50%),linear-gradient(-45deg,transparent 50%,#5e7595 50%);background-position:calc(100% - 19px) 51%,calc(100% - 14px) 51%;background-size:5px 5px;background-repeat:no-repeat}
+.target-layout,.form-grid,.chassis-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dimensions,.metrics:not(.chassis-metrics),.direction{grid-template-columns:repeat(3,minmax(0,1fr))}
+.target-layout .field,.dimensions .field{margin-top:0}
+.format-code{margin-left:12px;font:600 14px Consolas,monospace;overflow-wrap:anywhere}
+.metrics>div,.stages li{background:#f4f8ff;border-radius:13px;padding:14px}
+.metrics dt{font-size:13px;color:var(--muted)}
+.metrics dd{font-size:17px;font-weight:700;margin-top:5px;overflow-wrap:anywhere}
+.stages{list-style:none;padding:0;display:grid;gap:8px}
+.stages li{display:flex;justify-content:space-between;gap:10px;color:#415675}
+.stages li strong{color:var(--green);font-variant-numeric:tabular-nums}
+#captureProgress{margin:14px 0 0;padding:12px 14px;border-radius:12px;color:#1658ac;background:#edf5ff;font-size:14px;font-weight:600;line-height:1.7}
+#pulseCount{font-size:12px;font-weight:600;color:var(--green);font-variant-numeric:tabular-nums}
+#newCourse button,#save{width:100%;margin-top:18px;color:var(--blue);background:#ebf3ff;border:0;min-height:48px}
+#save:enabled{background:var(--blue);color:white}
+#manual .value{font-size:40px;letter-spacing:-1px}
+.direction button{min-height:55px}
+.pad{max-width:380px;margin:14px auto 0;gap:12px;grid-template-areas:". up ." "left hub right" ". down .";align-items:center;justify-items:center;background:radial-gradient(closest-side,#d5e6ffb0,#eff6ff 80%,transparent)}
+.pad button,.hub{display:flex;justify-content:center;align-items:center;aspect-ratio:1;width:100%;border-radius:24px;font-size:14px;touch-action:none;flex-direction:column;gap:6px;box-shadow:0 4px 10px #3760a012}
+.pad button:enabled:not(.held){color:var(--blue)}.pad .icon{width:29px;height:29px}
+.hub{grid-area:hub;border-radius:50%;width:70%;background:#dbe9ff;color:#587fb9;box-shadow:inset 0 3px 6px #3760a021}
+#forward{grid-area:up}#reverse{grid-area:down}#left{grid-area:left}#right{grid-area:right}
+#left .icon{transform:rotate(-90deg)}#right .icon{transform:rotate(90deg)}#reverse .icon{transform:rotate(180deg)}
+[data-servo][aria-pressed=true]{background:#e7f1ff;color:var(--blue);box-shadow:none}
+.sensor-strip{grid-template-columns:repeat(8,1fr);gap:6px}
+.sensor{background:#eef3fb;color:#6a7f9c;text-align:center;border-radius:10px;font:bold 15px/38px var(--num)}
+.param-group{border-top:1px solid var(--line);padding:6px 0}.param-group summary{font-size:16px;color:var(--ink)}
+.form-grid{margin:0 0 14px}.form-grid label{justify-content:space-between}
+#settings .check{margin:9px 0}
+#settings .row{gap:10px}
+#settings .card>h2+.row{margin-top:14px}
+#settings .stack .card:last-child .row>*{font-size:14px;padding:0 10px}
+@media (min-width:1001px){
+  .race-grid{align-items:stretch}
+  .drive,.overview{display:flex;flex-direction:column}
+  .modes,.map-card{flex:1}
+  .overview .map-card{display:flex;flex-direction:column}
+  .overview .map-body{flex:auto;min-height:264px;height:auto}
+  .overview .map-body canvas{position:absolute;inset:0}
+  .overview .map-card:has(details[open]) .map-body{min-height:314px}
+  .race-grid.zoom .overview .map-body{height:60dvh}
+  .modes{display:flex;flex-direction:column;justify-content:space-between}
+  #target .map-body,#courses .map-body{height:clamp(350px,46vh,630px)}
+  #settings>.grid>.card{position:sticky;top:105px}
+}
+@media(max-width:1180px){
+  :root{--gap:16px;--pad:20px}
+  .header,main{width:94%}
+  nav button{padding:0 13px}
+  .top-actions{gap:12px}
+  .meters{gap:13px}
+  .hero{height:125px}.value{font-size:73px}.brand b{font-size:21px}
+  .course-choice{gap:14px}
+}
+@media(max-width:1000px){
+  .header{height:70px}.brand{gap:6px}.brand svg{width:39px}.brand b{font-size:19px}
+  nav{gap:2px}nav button{font-size:14px;padding:0 10px;gap:6px}
+  .top-actions{gap:10px}.link-status{font-size:12px}.stop{min-width:84px;padding:0 11px}
+  .grid{grid-template-columns:1fr 1.15fr}.title{min-height:80px}h1{font-size:25px}
+  .race-metrics div{padding:0 12px;gap:7px}.race-metrics div:last-child{min-width:157px}
+  .race-metrics dt{font-size:13px}.race-metrics dd{font-size:18px;min-width:40px}
+  .meters{grid-template-columns:repeat(2,1fr);gap:17px 24px}
+  .map-info{font-size:12px}.quick-speed button{padding:0 7px;font-size:15px}
+  .map-detail ol{grid-template-columns:1fr}
+  .actions button{font-size:15px;padding:0 10px}
+  .title>span,.map-tools span:not(:empty){font-size:12px;padding:4px 8px}
+  .hero{height:105px}.value{font-size:62px}
+  .course-choice h2 label{font-size:15px;gap:5px}
+  .vehicle{width:64%}
+  .metrics>div{padding:10px}.metrics dd{font-size:15px}
+}
+@media(max-width:900px){
+  .header{height:62px}.header,main{width:calc(100% - 32px)}
+  nav{position:fixed;bottom:0;left:0;right:0;justify-content:space-around;background:#fffffff7;box-shadow:0 -6px 24px #244d9110;border-top:1px solid #e6eef9;padding:6px 6px calc(6px + env(safe-area-inset-bottom));backdrop-filter:blur(24px)}
+  header{backdrop-filter:none;background:#fffffffa}
+  nav button{gap:3px;flex-direction:column;flex:1;padding:5px 0 4px;min-height:53px;font-size:12px;border-radius:14px}
+  nav .icon{width:22px;height:22px}
+  .top-actions{gap:16px}.stop{min-width:82px;min-height:40px;font-size:15px}
+  main{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+  .banner{top:70px;font-size:14px}
+  .race-metrics dt svg{display:none}
+  .race-metrics div:last-child{min-width:138px}
+}
+@media(max-width:760px){
+  :root{--gap:14px;--pad:17px}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  main{max-width:580px}.header,main{width:calc(100% - 26px)}
+  .title{min-height:68px;gap:10px}
+  h1{font-size:23px}
+  h2,h2 label{font-size:16px}
+  .card{border-radius:20px}
+  #race .title{flex-wrap:wrap;justify-content:space-between;min-height:0;margin:17px 3px 13px;gap:11px}
+  .race-metrics{width:100%;justify-content:space-between}
+  .race-metrics div{padding:0;gap:6px;flex:1}
+  .race-metrics div+div{justify-content:center;border:0}
+  .race-metrics div:last-child{justify-content:flex-end;min-width:110px}
+  .race-metrics dt{font-size:12px}.race-metrics dd{font-size:16px;min-width:0}
+  .hero{height:clamp(86px,23vw,124px)}
+  .value{font-size:clamp(54px,15.2vw,75px);letter-spacing:-3px;line-height:1;margin-top:5px}
+  .value small{margin-left:4px}
+  .vehicle{width:65%;right:-3%;top:46%}
+  input[type=range]::-webkit-slider-runnable-track{height:8px}
+  input[type=range]::-webkit-slider-thumb{margin-top:-10px}
+  .quick-speed{gap:8px;margin-top:2px}.quick-speed button{border-radius:12px}
+  .course-choice{padding-bottom:14px}.course-choice h2 label{gap:6px}
+  .switches{display:grid;grid-template-columns:repeat(3,1fr);padding:12px 0 15px}
+  .switches .check{flex-direction:column;gap:8px;font-size:13px;justify-content:center;padding:2px 0}
+  .switches .check+.check{border-left:1px solid var(--line)}
+  .switches .check span{gap:3px}
+  .switches .icon{width:17px;height:17px}
+  .launch button{min-height:50px}
+  #race[data-running=true] .modes,#target[data-running=true] .target-setup{display:none}
+  #target[data-running=true] .map-card{order:-1}
+  .map-body{height:264px;margin-top:12px}
+  .map-tools{gap:6px}
+  .map-tools span:not(:empty){font-size:11px}
+  .editor button{padding:0 9px;font-size:13px}
+  .editor .row{gap:5px}
+  .patch-row select{padding-left:7px;font-size:14px}
+  .direction button{padding:0 6px}
+  .pad{max-width:301px}
+  #settings>.grid>.card{order:-1}
+  input,select,button,summary{scroll-margin:8px 0}
+}
+@media(max-width:374px){
+  :root{--pad:13px;--gap:11px}
+  .brand b{font-size:17px}.brand svg{width:32px}
+  .top-actions{gap:8px}.link-status{font-size:11px;gap:3px}.stop{min-width:70px}
+  .title{gap:6px}.title>span{font-size:11px}
+  .quick-speed button{font-size:14px}
+  .switches .check{font-size:12px}.switches .icon{display:none}
+  .race-metrics div{flex-direction:column;gap:3px;align-items:flex-start}
+  .race-metrics div+div{align-items:center}
+  .race-metrics div:last-child{min-width:0;align-items:flex-end}
+  .map-tools span:not(:empty){padding:3px;font-size:10px}
+  .map-info{font-size:11px}
+  .actions button{font-size:14px;padding:0 4px}
+  .map-card h2{font-size:15px;gap:5px}
+  .sensor-strip{gap:3px}
+  .check{font-size:13px}.dimensions{gap:5px}.dimensions label{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+
+/* Controls stay aligned as values change and the page enters a run. */
+.vehicle{top:49%;width:65%;right:-3%}
+.value[data-value="100"]{font-size:76px;line-height:1.27}
+body[data-moving=true] .title>span{color:#496280;background:#f2f6fc}
+body[data-moving=true] .title>span:before{background:#92a6c3;box-shadow:none}
+body[data-moving=true] [data-running=true] .title>span{color:var(--green);background:#dbf9ef}
+body[data-moving=true] [data-running=true] .title>span:before{background:#0ac699;box-shadow:0 0 0 3px #0ac69918}
+#race[data-running=true] .launch{display:none}
+#race[data-running=false] .run-info{display:none}
+.run-info{min-height:56px;display:flex;align-items:center;gap:12px;background:#eef5ff;border-radius:15px;padding:10px 16px;color:#2564e7;font-weight:650}
+.run-info b{margin-left:auto;font-variant-numeric:tabular-nums}
+.rhythm{display:flex;flex:1;height:10px;position:relative;overflow:hidden;border-radius:10px;background:#d5e5ff}
+.rhythm i{border-radius:inherit;background:linear-gradient(90deg,#4685ff,#1259fc);transition:width .26s}
+.rhythm i.reset{transition:none}
+.meters b{font-size:14px}
+.distance{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;font:600 14px var(--num);color:#245fee}
+.distance .rhythm{height:6px}
+.distance b{font-weight:600;min-width:4ch;text-align:right}
+#targetPanel .map-tools span:empty{display:none}
+.target-layout{position:relative;gap:14px}
+.target-layout .field{border-radius:16px;background:linear-gradient(145deg,#eff6ff,#e3edff);padding:14px;color:#245ee3}
+.target-layout .field+label{background:linear-gradient(145deg,#eefbf7,#dbf7ee);color:#007b60}
+.target-layout select{font:700 28px var(--num);background-color:#ffffffad;border-color:#fff;color:inherit}
+.target-layout label>span{display:flex;align-items:center;justify-content:space-between;font-weight:650;font-size:14px}
+.target-layout label>span:after{content:"";width:17px;height:4px;border-radius:4px;background:currentColor}
+.target-layout label+label>span:after{box-shadow:0 6px currentColor;transform:translateY(-3px)}
+#swapAddr{padding:0 12px;min-height:38px;font-size:14px;color:var(--blue)}
+#swapAddr:disabled{color:var(--muted)}
+.target-setup .spread{margin-top:16px}
+#targetVelocity{color:var(--blue);font-size:22px;font-weight:750;font-variant-numeric:tabular-nums}
+#targetVelocity small{font-size:13px;margin-left:5px}
+#targetRate{padding-bottom:8px}
+#targetRate .hint{margin:0}
+#taskOptions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+#taskOptions .check{display:flex;justify-content:space-between;gap:6px;background:#f2f7ff;padding:9px 10px;border-radius:14px;font-size:14px}
+#taskOptions .check:has(input:checked){background:#e5f9f2;color:#007257}
+#taskOptions input:checked{background:#08ad84}
+#taskOptions select{grid-column:1/-1}
+#panAngles{margin-top:14px}
+#panAngles .form-grid{margin:0 0 8px}
+#panAngles .field{margin:0;min-width:0}
+#panAngles input{width:100%;min-width:0;font:600 18px var(--num);margin:4px 0 0}
+#panAngles .spread{margin-top:0;gap:6px}
+#panAngles .hint{margin:0;flex:1}
+#savePan{min-height:38px;padding:6px 12px}
+#targetEyes{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:12px 0}
+#targetEyes i{height:16px;border-radius:4px;background:#e4ebf6}
+#targetEyes .on{background:var(--mint)}
+#targetMeters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#targetMeters .bar{display:grid;grid-template-columns:1fr;gap:4px;font-size:13px}
+#targetMeters .bar b{font-size:16px}
+#targetMeters .bar:last-child i:before{background:#0aae8e}
+#targetNow{font-weight:700;color:#08785c;font-variant-numeric:tabular-nums}
+.trail-caption{position:absolute;top:7px;left:10px;color:#455f80;background:#ffffffdf;border-radius:7px;font-size:12px;padding:4px 8px;pointer-events:none}
+@media(max-width:370px){#taskOptions .check{flex-direction:column}}
+.stages li{position:relative;overflow:hidden}
+.stages li:after{content:"";position:absolute;bottom:0;left:0;width:var(--completion,0);height:4px;background:var(--mint);transition:width .3s}
+#courseStatus[data-ready=true]{color:var(--green);font-weight:600}
+#fieldSearch{margin:0 0 12px}
+#noMatches{font-size:14px;color:var(--muted)}
+#manual .direction:not(.pad) button:active,#manual [data-fire]:active{background:var(--blue);color:white}
+#manual .pad button.held{box-shadow:0 4px 18px #2b65ff4a}
+#manual .pad .hub{transition:transform .2s}
+.pad:has(#left.held) .hub{transform:rotate(-42deg)}
+.pad:has(#right.held) .hub{transform:rotate(42deg)}
+#settings>.grid>.card{max-height:none;position:static}
+.form-grid label{overflow-wrap:anywhere}
+#settings #save:disabled{color:var(--muted)}
+#settings .chassis-metrics{grid-template-columns:1fr 1.25fr}
+#settings .chassis-metrics dd{font-size:15px}
+#race .map-body:has(.map-empty:not([hidden])){min-height:240px}
+#raceEmpty{pointer-events:auto;z-index:1}
+.map-empty button{border-color:#cddffc;color:#245be0;background:#ffffffed;padding:0 20px;font-size:14px}
+#raceMapName{max-width:52%;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+#raceMapName:not([hidden]){display:block}
+#raceMapName:not([hidden])+h2{display:none}
+@media(min-width:761px){
+  #raceMapName:not([hidden]){display:none}
+  #raceMapName:not([hidden])+h2{display:flex}
+}
+@media(max-width:1180px){
+  .value[data-value="100"]{font-size:62px}
+}
+@media(max-width:1000px){
+  .value[data-value="100"]{font-size:53px}
+  .target-layout .field{padding:10px}
+  .target-layout label>span{font-size:13px}
+  .target-layout label>span:after{width:12px}
+  .vehicle{width:61%}
+  .meters b{font-size:14px}
+}
+@media(min-width:761px) and (max-width:850px){
+  .actions button{padding:0 5px}
+  .metrics:not(.chassis-metrics){gap:5px}
+  .metrics>div{padding:8px}
+  .course-choice label svg{display:none}
+  .map-tools{gap:5px}
+}
+@media(min-width:1001px) and (max-height:855px){
+  :root{--gap:16px;--pad:19px}
+  .header{height:68px}.title{min-height:73px}
+  .hero{height:121px}.vehicle{width:55%;right:1%}
+  .value{font-size:74px}.value[data-value="100"]{font-size:65px}
+  .course-choice{padding-bottom:13px}
+  .switches{padding:6px 0 10px}.switches .check{min-height:45px}
+  .launch button{min-height:52px}
+  .overview .map-body{min-height:242px;margin-top:10px}
+  .editor{margin-top:10px;padding-top:5px}
+  .meters{margin-top:12px}
+  .banner{top:73px}
+}
+@media(max-width:760px){
+  .vehicle{top:49%;width:61%;right:-3%;max-width:280px}
+  .value[data-value="100"]{font-size:clamp(45px,13vw,68px);line-height:1.2}
+  .race-metrics dd{font-size:15px}
+  .race-metrics div:last-child{min-width:118px}
+  #race .map-body:has(.map-empty:not([hidden])){min-height:166px;height:166px}
+  .map-empty{gap:9px}
+  .empty-icon{font-size:23px;padding:12px;border-radius:17px}
+  #target .grid>.stack,#courses .grid>.stack{display:contents}
+  #target .target-progress,#newCourse{order:2}
+  #courses .grid:not(.zoom):has(#courseEmpty:not([hidden])) #newCourse{order:0}
+  #courses .grid:not(.zoom):has(#courseEmpty:not([hidden])) .map-card{order:2}
+  .map-body{height:clamp(200px,30dvh,300px)}
+  .zoom .map-body{height:clamp(220px,53dvh,550px)}
+  .map-body:has(canvas.editing){height:clamp(203px,29dvh,310px)}
+  .map-tools .expand{min-height:40px;width:40px}
+  .target-layout{gap:10px}
+  .target-layout select{font-size:23px;min-height:42px}
+  .target-layout label>span{font-size:12px}
+  .target-layout label>span:after{height:3px}
+  .target-layout label+label>span:after{box-shadow:0 5px currentColor}
+  .map-info{font-size:12px}
+  #raceMapName{max-width:43%;font-size:15px}
+  .distance{margin-top:10px;font-size:13px}
+  .race-grid.zoom .drive{display:none}
+  .banner{top:auto;bottom:calc(76px + env(safe-area-inset-bottom))}
+}
+@media(max-width:374px){
+  .race-metrics div:last-child{min-width:0}
+  .target-layout label>span:after{display:none}
+  .target-layout .field{padding:8px}
+  .metrics:not(.chassis-metrics){gap:5px}
+  .metrics>div{padding:9px 6px}
+  .metrics dd{font-size:14px}
+  .map-info{font-size:11px}
+  #raceMapName{max-width:37%}
+  #settings .chassis-metrics dd{font-size:13px}
+}
+@media(max-width:900px) and (max-height:510px){
+  nav{position:static;padding:0;background:none;box-shadow:none;border:0}
+  .brand b,.link-status{display:none}
+  nav button{min-width:58px;flex:1}
+  .top-actions{gap:0}
+  .header{height:57px}
+  html{scroll-padding:64px 0 20px}
+}
+
+
+@media (max-width:760px) and (max-height:710px) and (orientation:portrait){
+  :root{--pad:13px;--gap:10px}
+  .header{height:54px}
+  #race .title{margin:10px 2px;gap:6px}
+
+  #race[data-running=true] .title{margin:8px 2px}
+  .hero{height:75px}.vehicle{width:min(57%,168px);top:47%}
+  .value{font-size:48px}
+  .value[data-value="100"]{font-size:43px}
+  .course-choice{padding-bottom:9px}
+  .switches{padding:9px 0 11px}
+  .launch button{min-height:46px}
+}
+@media (max-width:900px) and (max-height:510px) and (orientation:landscape){
+  :root{--pad:12px;--gap:12px}
+  main{max-width:none;padding-bottom:22px}
+  .header{height:52px}
+  .title,#race .title{min-height:46px;margin:0}
+  .title h1{font-size:18px}
+  nav button{flex:0 0 auto;flex-direction:row;min-height:40px;padding:0 12px;white-space:nowrap;gap:5px}
+  .race-metrics{width:auto}
+
+  #race .drive{display:grid;grid-template-columns:1fr 1.2fr}
+  .race-grid{display:flex;flex-direction:column;align-items:stretch}
+  #race .race-grid.zoom .drive{display:none}
+  #race[data-running=true] .race-grid:not(.zoom){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+  #race[data-running=true] .drive{display:block}
+  #race[data-running=true] .modes{display:none}
+  .hero{height:94px}.vehicle{width:min(57%,200px)}
+  .value,.value[data-value="100"]{font-size:50px}
+  .course-choice{padding-bottom:8px}
+  .modes{display:flex;flex-direction:column;justify-content:space-between}
+  .switches{display:grid;grid-template-columns:repeat(3,1fr);padding:8px 0}
+  .switches .check{flex-direction:column;gap:4px;font-size:12px;justify-content:center}
+  .switches .icon{display:none}
+  .switches .check+.check{border-left:1px solid var(--line)}
+  .launch button{min-height:46px}
+  #race[data-running=true] .grid:not(.zoom) .map-body{min-height:135px;height:40dvh;margin-top:4px}
+  .map-tools span:not(:empty){font-size:11px;padding:3px}
+  .race-metrics div{min-width:0!important}
+  .distance{margin-top:5px}
+  #race .map-info{margin-top:5px}
+}
+@media (max-width:700px) and (max-height:510px) and (orientation:landscape){
+  nav .icon,.launch .icon,.course-choice .icon,.race-metrics,.title .race-metrics{display:none}
+  nav button{min-width:46px;padding:0 5px}
+  .course-choice{gap:5px}
+  .course-choice label{font-size:13px}
+  .map-tools span:not(:empty){max-width:92px}
+  .link-status{display:none}
+}
+
+@media(min-width:761px) and (max-width:900px) and (max-height:510px){
+  .link-status{display:flex}
+}
+@media(max-width:760px){
+  #target .grid.zoom>.stack,#courses .grid.zoom>.stack{display:none}
+}
+#accessNote{display:flex;align-items:center;gap:10px;margin:16px 0 0;padding:12px 16px;border-radius:14px;color:#1749b8;background:#e6efff;font-size:14px;font-weight:600}
+#accessNote svg{width:20px;height:20px;flex:none}
+.courseExtras{display:grid;gap:8px;margin:12px 0}
+.courseExtras .row{gap:6px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}
+.courseExtras .row span{flex:1;font-size:13px;min-width:84px}
+.courseExtras button,#removeCourse{font-size:13px;min-height:40px;padding:6px 12px}
+#removeCourse{color:var(--red);background:#fff6f7;border:0;margin-top:8px;width:100%}
+#configState{margin:10px 0}
+#settings .calibration:has(#fields:empty){display:none}
+/* No selectable label nodes in the press-and-hold area, even in Android browsers. */
+#manual .pad, #manual .pad * { touch-action:none; -webkit-touch-callout:none;
+  -webkit-user-select:none!important;user-select:none!important;-webkit-user-drag:none;
+  -webkit-tap-highlight-color:transparent; }
+#manual [data-motion]::after { content:attr(aria-label);pointer-events:none }
+#manual .pad button.held { background:#175bf5;color:white;transform:scale(.97) }
+#fields .field:has([data-edited]) {color:var(--blue)}
+#fields [data-edited] {border-color:#3278ef;background:#f3f8ff}
+#save.pending {position:sticky;bottom:calc(88px + env(safe-area-inset-bottom));z-index:3;box-shadow:0 6px 18px #124bc72e}
+/* Timing console */
+:root{--ink:#11253e;--blue:#195ce1;--green:#007b65;--muted:#556a82;--soft:#edf4ff;--line:#dfe8f2;--max:1320px;--pad:22px;--gap:17px;--edge:17px;--num:"Bahnschrift","DIN Alternate","Arial",sans-serif}
+body{background:#f3f7fb;letter-spacing:.005em}
+body:before{background:radial-gradient(ellipse at 100% 8%,#d8f1f1a6,transparent 46%),radial-gradient(ellipse at 0 0,#deebff,transparent 56%)}
+body:after{background:repeating-linear-gradient(-58deg,#9ab5d116 0 1px,transparent 1px 26px);mask-image:linear-gradient(115deg,#111,transparent 32%);opacity:.82}
+header{border-color:#dce6f1;box-shadow:0 3px 18px #0a2e5311}
+.brand b{font-style:normal;letter-spacing:-.03em;transform:none}
+nav button{font-weight:620;border-radius:10px}
+nav button[aria-current]{color:#114ec9;background:#e7f0ff}
+.title{min-height:80px}
+.title h1{font-weight:750;letter-spacing:-.04em;font-size:26px}
+.title>span,.map-tools span:not(:empty){border:1px solid #dbe6f2;color:#455d7b;border-radius:7px;background:#f5f9ff}
+h2,h2 label{font-size:17px;font-weight:700}
+.card,.timing{border:1px solid #dce6f0;border-radius:var(--edge);background:#fff;box-shadow:0 1px 2px #0c315305,0 8px 22px #203e5c08;min-width:0}
+.card{padding:var(--pad)}
+.card button,.inline-link,button.stop,.field input,select,.quick-speed button,#taskOptions .check,.metrics>div,.target-layout .field{border-radius:10px}
+button.primary:enabled{background:linear-gradient(115deg,#2071f9,#144ddb);box-shadow:0 3px 10px #1d57d627}
+.check input:checked{background:#145de7}
+.switches .i-diff,.switches .i-tail,.check .icon{color:#466789}
+.check input{background:#c2cfde}
+#taskOptions .check,.metrics>div,.target-layout .field,.target-layout .field+label,.map-detail li,.quick-speed button{background:#f2f6fb}
+.quick-speed button[aria-pressed=true]{background:#eaf2ff;border-color:#4178eb;color:#114fd1;box-shadow:none}
+.throttle{background:linear-gradient(125deg,#fff 22%,#f4f9ff 100%)}
+.hero:before,.hero:after,.map-body:before,.map-body:after{display:none}
+.hero{height:115px}
+.hero h2 label{color:#445f7e;font-size:15px}
+#racePercent{font:650 74px/1.08 var(--num);letter-spacing:-.05em;color:#112c50;margin:8px 0 0}
+#racePercent small{color:#2765dd;font-size:30px}
+.dial{position:absolute;right:0;top:0;width:52%;height:100%;overflow:visible}
+#needle{transform-origin:105px 100px;transition:transform .28s cubic-bezier(.24,.8,.23,1)}
+#powerArc{transition:stroke-dasharray .26s}
+.bar i:after,.bar i:before{transition:width .21s ease-out,left .21s ease-out}
+#liveEyes i,#targetEyes i{transition:background-color .12s}
+.timing{margin-bottom:var(--gap);position:relative;overflow:hidden}
+#race .race-metrics{width:100%;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:18px 0}
+#race .race-metrics>div{padding:0 clamp(14px,2.2vw,34px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0;gap:6px;border:0;position:relative}
+#race .race-metrics>div+div{border-left:1px solid var(--line)}
+#race .race-metrics dt{font-size:13px;font-weight:580;color:#516783;white-space:nowrap}
+#race .race-metrics dd{font:600 clamp(22px,2.05vw,32px)/1.06 var(--num);font-variant-numeric:tabular-nums;letter-spacing:-.035em;color:var(--ink)}
+#race .race-metrics #raceLaps{color:var(--blue)}
+#race .race-metrics #raceBest{color:var(--green)}
+#lapKind{font-size:11px;color:#435f80;font-weight:500;font-style:normal}
+#lapKind:not(:empty){background:#edf3fc;border-radius:5px;padding:1px 5px}
+#lapToggle{margin:0 24px;border-top:1px solid var(--line);padding:0}
+#lapToggle summary{color:var(--blue);padding:0;min-height:39px;font-size:13px;font-weight:600}
+#lapResults{margin:0;padding:0 0 14px;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:8px;max-height:240px;overflow:auto}
+#lapResults li{background:#f1f6fb;border-radius:9px;display:flex;gap:12px;padding:10px 14px;align-items:center;font-size:13px;color:#405676}
+#lapResults b{margin-left:auto;font:600 16px var(--num);color:var(--ink)}
+#lapResults .fastest,#lapResults .fastest b{color:#006c58;background:#e3f8f1}
+#lapResults small{min-width:53px;text-align:right;font-variant-numeric:tabular-nums}
+.map-body{border:1px solid #dbe5ef;border-radius:12px;isolation:isolate;background-color:#f6f9fc;background-image:linear-gradient(#90a7ba1a 1px,transparent 1px),linear-gradient(90deg,#90a7ba1a 1px,transparent 1px),radial-gradient(ellipse at center,#ffffff70,#e5eef7a6);background-size:23px 23px,23px 23px,100% 100%;background-position:center}
+.map-empty{z-index:2;color:#435a75}
+.map-tools .expand,.map-tools .rotate-map{border-color:#dce6f0;border-radius:9px;color:#465e7b}
+.distance{color:#2357b7}
+.map-info{font-size:13px}
+#courseDetails li,#observedList>div{font-variant-numeric:tabular-nums}
+#courseDetails .map-detail{border-radius:10px}
+#targetNow{font:600 20px var(--num)}
+#manual .pad{background:radial-gradient(circle,#e4edf9 0 20%,#f3f7fc 20.5% 46%,#dbe5ef 46.5% 47%,transparent 47.5%);border-radius:50%;padding:4px;gap:9px}
+#manual .pad button{border-radius:24%;border-color:#cfdbeb;box-shadow:0 4px 0 #e0e9f5,0 5px 12px #15375d14;background:linear-gradient(#fff,#f5f9ff);font-size:13px}
+#manual .pad button.held{background:#175be6;transform:translateY(3px);box-shadow:0 0 0 3px #c6daff}
+#manual .hub{background:radial-gradient(circle at 50% 25%,#456183,#112d4c);color:#fff;box-shadow:0 4px 13px #15325e28,inset 0 0 0 3px #ebf4ff}
+#manual .hub .icon{width:64%;height:64%;stroke-width:1.45}
+#manual .direction:not(.pad){gap:7px;padding:5px;border-radius:13px;background:#f1f6fb}
+#manual .direction:not(.pad) button{border-color:transparent;box-shadow:0 1px 3px #20385a14}
+#manual .direction:not(.pad) [aria-pressed=true]{box-shadow:inset 0 0 0 1px #5089fa}
+#courseDetails ol{padding-top:10px;gap:6px}
+#courseDetails li{border-radius:6px;display:flex;align-items:center;gap:7px}
+#courseDetails li:before{content:"";width:6px;height:6px;border-radius:50%;background:#4486ff;flex:none}
+#courseDetails li:nth-child(even):before{background:#18a58b}
+#settings .chassis-metrics>div{padding:11px;overflow-wrap:anywhere}
+#fields details{border-bottom:1px solid var(--line);padding:6px 0}
+#fields summary{min-height:48px}
+#fieldSearch{background-color:#f5f8fc;border-radius:10px}
+#settings .sensor:not(.on){border-radius:7px}
+#targetPanel #observedList>div{font-size:13px}
+#targetPanel #observedList strong{font-weight:700}
+#targetRate{background:linear-gradient(108deg,#fff,#f1f7ff)}
+#targetVelocity{font-size:32px;letter-spacing:-.04em}
+#taskOptions .check{border:1px solid #eaf0f7}
+#taskOptions .check:has(input:checked){color:#174db4;background:#edf5ff;border-color:#c1dafa}
+#target .target-layout .field+label{background:#eff9f6}
+#settings .form-grid{gap:14px}
+#settings summary{font-size:15px}
+@media(prefers-reduced-motion:no-preference){
+  main section:not([hidden]){animation:reveal .23s ease-out both}
+  @keyframes reveal{from{opacity:.65;translate:0 3px}to{opacity:1;translate:0}}
+}
+@media(min-width:1001px){
+ .header{height:72px}
+ .race-grid{grid-template-columns:minmax(340px, .82fr) minmax(0,1.44fr)}
+ .race-grid .overview .map-body{min-height:clamp(310px,39vh,485px)}
+ .race-grid.zoom .overview .map-body{height:65dvh}
+ .race-metrics>div:last-child:after{content:"";position:absolute;right:0;top:-18px;bottom:-18px;width:42%;background:repeating-linear-gradient(-60deg,#079e8011 0 9px,transparent 9px 15px);mask-image:linear-gradient(90deg,transparent,black);pointer-events:none}
+ .modes .switches{padding:6px 0 15px}
+ .modes .check{min-height:46px}
+ #targetPanel,#coursePanel{position:sticky;top:88px}
+ #target .map-body,#courses .map-body{height:clamp(380px,51vh,660px)}
+ #target .zoom .map-body,#courses .zoom .map-body{height:68dvh}
+ #settings>.grid>.card{position:sticky;top:90px}
+}
+@media(min-width:761px) and (max-width:1050px){
+ :root{--pad:16px;--gap:13px}
+ #racePercent{font-size:57px}.hero{height:95px}
+ #race .race-metrics>div{padding:0 14px}
+ .map-tools{gap:5px}
+ .race-grid:not(.zoom) .overview .map-body{height:clamp(310px,43vh,410px)}
+}
+@media(max-width:760px){
+ :root{--pad:15px;--gap:12px;--edge:15px}
+ .title h1{font-size:21px}
+ .title{min-height:56px}
+ #race .title,#race[data-running=true] .title{justify-content:flex-start;min-height:48px;margin:3px 2px}
+ .title>span{font-size:11px}
+ h2,h2 label{font-size:15px}
+ #race .race-metrics{padding:13px 0}
+ #race .race-metrics>div{gap:6px;padding:0 0 0 9px}
+ #race .race-metrics dt{font-size:11px;gap:0}
+ #race .race-metrics dd{font-size:clamp(14px,4.4vw,22px);letter-spacing:-.04em;min-width:0;white-space:nowrap}
+ #lapKind:not(:empty){position:absolute;bottom:-1px;left:32px;font-size:10px;padding:1px 3px;background:none}
+ #lapToggle{margin:0 12px}
+ #lapToggle summary{min-height:36px}
+ #race .race-metrics>div:not(:first-child) dd{font-family:"Arial",sans-serif}
+ .hero{height:80px}.hero h2 label{font-size:13px}
+ #racePercent{font-size:51px;margin-top:4px}
+ #racePercent small{font-size:21px}
+ .dial{height:105%;width:47%}
+ .quick-speed{margin-top:1px}
+ .quick-speed button{font-size:15px;min-height:40px}
+ .map-body{height:clamp(230px,34dvh,350px)}
+ .map-tools .expand{width:36px;min-height:36px}
+ .map-tools .rotate-map{width:36px;min-height:36px}
+ #race[data-running=true] .grid:not(.zoom) .map-body{height:clamp(200px,calc(100dvh - 610px),380px)}
+ #race[data-running=true] .throttle{padding-block:9px}
+ #race[data-running=true] .hero{height:42px;display:flex;align-items:center;gap:12px}
+ #race[data-running=true] #racePercent{font-size:34px;margin:0}
+ #race[data-running=true] .dial{height:100%;width:33%;top:0}
+ #race[data-running=true] #lapToggle summary{min-height:32px}
+ #race[data-running=true] .title{min-height:39px}
+ #race[data-running=true] .map-card{padding-block:9px}
+ #race[data-running=true] .map-body{margin-top:6px}
+ #race[data-running=true] .quick-speed button{min-height:35px}
+ #race[data-running=true] .meters{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+ #race[data-running=true] .meters>div{font-size:11px;gap:5px}
+ #race[data-running=true] .meters b{font-size:11px}
+ #race[data-running=true] .meters #liveEyes{gap:2px}
+ #race[data-running=true] .meters .bar{min-width:0}
+ #race[data-running=true] .instruments{padding:12px}
+ #race[data-running=true] .meters{margin-top:8px}
+ #race[data-running=true] .meters>div>span{white-space:nowrap}
+ #target[data-running=true] .grid:not(.zoom) .map-card{order:0}
+ #target[data-running=true] #targetInstruments{order:1}
+ .switches .check{font-size:12px}
+ .switches .check span{gap:3px}
+ .switches .icon{display:none}
+ .course-choice{gap:12px}
+ .course-choice label{font-size:14px}
+ .map-info{gap:5px;font-size:12px}
+ #target .zoom .map-body,#courses .zoom .map-body,.race-grid.zoom .map-body{height:56dvh}
+}
+@media(max-width:370px){
+ :root{--pad:12px}
+ #race .race-metrics>div{padding-left:6px}
+ #lapKind:not(:empty){left:24px;font-size:9px}
+ .map-tools span:not(:empty){padding:3px 6px}
+}
+@media(max-width:900px) and (max-height:510px) and (orientation:landscape){
+ #race .title{min-height:36px}
+ #race .race-metrics{padding:8px 0}
+ #race .race-metrics>div{flex-direction:row;gap:6px;align-items:baseline;padding:0 4px}
+ #race .race-metrics dd{font-size:16px}
+ #lapKind{display:none}
+ #race .grid:not(.zoom) .map-body{height:208px}
+}
+
+.map-body{
+  border:1px solid #182e47;border-radius:13px;color:#c0d4ec;
+  background-color:#0a1423;
+  background-image:radial-gradient(circle,#96bcde20 .8px,transparent .95px),
+    radial-gradient(ellipse at 45% 40%,#1a3048 0%,#0e2034 51%,#081423 100%);
+  background-size:16px 16px,100% 100%;box-shadow:inset 0 1px 15px #06101b38
+}
+.map-body .map-empty{color:#bed3ed}
+.map-body .map-empty button{background:#213955;color:#f0f7ff;border-color:#435d78}
+.map-body .trail-caption{background:none;left:14px;top:11px;display:flex;align-items:center;gap:7px;padding:0;border:none;border-radius:0;color:#bfd1e6;font:600 12px/1.4 var(--num);font-variant-numeric:tabular-nums}
+.trail-caption:before{content:"";width:4px;height:11px;transform:skew(-20deg);background:#28e4ba;box-shadow:6px 0 #28e4ba70;margin-right:5px}
+.nav-pointer{pointer-events:none;position:absolute;left:0;top:0;width:0;height:0;z-index:4;will-change:transform}
+.nav-pointer svg{position:absolute;width:34px;height:34px;left:-17px;top:-17px;color:#00e2b4;filter:drop-shadow(0 0 5px #01d4b455)}
+.nav-pointer.coast svg{color:#ffae32;filter:drop-shadow(0 0 5px #ffa83d55)}
+#race .race-grid:not(.zoom) .modes{justify-content:flex-start}
+#race .modes .launch{margin-top:auto}
+@media(min-width:1001px){
+ #race[data-running=true] .race-grid:not(.zoom){grid-template-rows:auto auto auto}
+ #race[data-running=true] .race-grid:not(.zoom) .stack{display:contents}
+ #race[data-running=true] .race-grid:not(.zoom) .throttle{grid-area:1 / 1}
+ #race[data-running=true] .race-grid:not(.zoom) .modes{grid-area:2 / 1}
+ #race[data-running=true] .race-grid:not(.zoom) .instruments{grid-area:3 / 1}
+ #race[data-running=true] .race-grid:not(.zoom) #racePanel{grid-area:1 / 2 / 4 / 3}
+ #race[data-running=true] .modes .switches{padding-bottom:0}
+ #race[data-running=true] .meters{grid-template-columns:1fr 1fr;gap:16px 24px}
+ #race[data-running=true] .race-grid:not(.zoom) .map-body{min-height:352px}
+}
+@media(max-width:760px){
+ .map-body .trail-caption{left:11px;top:8px;font-size:11px}
+ .nav-pointer svg{width:28px;height:28px;left:-14px;top:-14px}
+ .map-body .trail-caption:before{height:9px;width:3px;box-shadow:5px 0 #28e4ba70}
+}
+
+
+/* R1.4G2: gyro status is read from the same snapshot as the optical bar. */
+.title .gyro{margin-left:auto;display:inline-flex;align-items:center;gap:6px;color:#657993;font-weight:600;font-size:12px;font-variant-numeric:tabular-nums}
+.gyro:before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid currentColor;box-shadow:inset 0 0 0 2px white;background:currentColor}
+.gyro[data-state="2"]{color:#047e68}.gyro[data-state="1"]{color:#aa6100}
+#taskOptions .mount{grid-column:1/-1;display:flex;flex-direction:row;align-items:center;min-height:45px}
+#mountLabel{color:#3464aa;font-size:12px;margin-left:auto;margin-right:6px}#taskOptions .check:has(input:disabled:not(:checked)){opacity:.66}
+@media(max-width:520px){.title .gyro{font-size:11px}.title{flex-wrap:wrap;gap:6px}.gyro:before{width:9px;height:9px}.title>span{padding:4px 7px}}
+.race-options{display:grid;grid-template-columns:minmax(75px,1fr) minmax(0,2fr);gap:10px;padding:10px 0 0}
+.race-options label{display:grid;gap:5px;color:#456181;font-size:13px;font-weight:600;min-width:0}
+.race-options .fixed-stop{display:flex;align-items:center;min-height:40px;padding-inline:12px;border-radius:10px;background:#edf4fc;color:#203e61;font-size:15px}
+.race-options select{font-size:15px;min-height:40px;width:100%;padding-left:10px}
+#bendHint{margin:5px 0 12px;font-size:12px;line-height:1.45;color:#456181}
+#tailHint{margin:8px 0 0;font-size:12px;line-height:1.45;color:#456181}
+#manual .pad{grid-template-areas:"left up right" "ul hub ur" "rl down rr";grid-template-columns:repeat(3,minmax(0,1fr));max-width:328px;gap:10px}
+#manual #left .icon{transform:rotate(-45deg)}#manual #right .icon{transform:rotate(45deg)}
+#reverseL{grid-area:rl}#reverseR{grid-area:rr}#turnL{grid-area:ul}#turnR{grid-area:ur}
+#manual #turnL,#manual #turnR{background:#eaf2ff;border-color:#b9d3fa}
+#manual #turnL.held,#manual #turnR.held{background:#175be6}
+#targetRate .quick-speed{margin:6px 0 12px}
+#targetRate .quick-speed button[aria-pressed=true]{background:#165aea;color:white}
+#manual .pad button{padding:4px;min-width:0}
+@media(max-width:360px){.race-options{gap:6px}.race-options .fixed-stop{display:flex;align-items:center;min-height:40px;padding-inline:12px;border-radius:10px;background:#edf4fc;color:#203e61;font-size:15px}
+.race-options select{font-size:14px;padding-inline:6px}}
+#finishCard{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+#finishCard h2{margin:0}
+#finishCard .hint{margin:6px 0 0}
+#finishControls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#finishControls label{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px}
+#finishControls span{white-space:nowrap}
+#finishDistance{width:100px;text-align:center;font-size:18px;font-weight:650;font-variant-numeric:tabular-nums}
+#finishResult{min-height:18px;overflow-wrap:anywhere}
+#finishResult[data-error=true]{color:#bc3048}
+@media(max-width:620px){
+ #finishControls{width:100%}
+ #finishControls label{flex:1;min-width:0}
+ #finishDistance{width:100%;min-width:56px}
+ #finishControls button{flex-shrink:0}
+}
+#targetEditor .editor{margin-top:10px;padding-top:6px}
+#targetEditor .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:6px}
+#targetEditor .row:last-of-type{grid-template-columns:1fr 1fr 1.2fr}
+#targetEditor button{padding:0 3px;min-height:42px;font-size:13px;white-space:nowrap}
+#targetEditor [data-handle]{color:var(--pin);border-color:currentColor;background:#fff;font-weight:650}
+#targetEditor [data-handle][aria-pressed=true]{background:var(--pin);color:white;border-color:var(--pin)}
+#targetEditor .hint{font-size:12px;margin:2px 0 9px}
+#targetMap.editing{cursor:grab}
+#targetMap.editing:active{cursor:grabbing}
+#targetPanel:has(#targetMap.editing) .map-body{min-height:246px}
+#manual [data-servo^="pan"]{font-variant-numeric:tabular-nums;white-space:nowrap;padding:0 3px}
+</style>
+<header><div class="header">
+  <a class="brand" href="#race" aria-label="靶道巡礼">
+    <svg aria-hidden="true" viewBox="0 0 49 34"><path fill="#235dff" d="M0 31 15 3h33l-4.6 8H20L9 31zM14 31l9-16h10l-9 16z"/><path fill="#0bc899" d="M28 31l9-16h9l-9 16z"/></svg>
+    <b>靶道巡礼</b>
+  </a>
+  <nav aria-label="功能">
+    <button type="button" data-page="race"><svg class="icon i-flag" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 21V4c5-5 9 4 15-1v11c-6 5-10-4-15 1 M10 3v10m5-8v10M5 9c5-5 9 4 15-1"/></svg>竞速</button>
+    <button type="button" data-page="target"><svg class="icon i-aim" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v5m0 10v5M2 12h5m10 0h5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M13.5 12a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0"/></svg>红外打靶</button>
+    <button type="button" data-page="courses"><svg class="icon i-map" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg>赛道</button>
+    <button type="button" data-page="manual"><svg class="icon i-pad" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6h8c3 0 4 2 5 6l1 5a2.5 2.5 0 0 1-4 2l-3-3H9l-3 3a2.5 2.5 0 0 1-4-2l1-5c1-4 2-6 5-6zM6 11h4m-2-2v4m8-1h.2M18 10h.2"/></svg>遥控</button>
+    <button type="button" data-page="settings"><svg class="icon i-gear" aria-hidden="true" viewBox="0 0 24 24"><path d="M9.8 2h4.4l.8 2.5 2.1 1.1 2.6-.4 2.2 3.7-1.8 2v2.2l1.8 2-2.2 3.7-2.6-.4-2.1 1.1-.8 2.5H9.8L9 19.5l-2.1-1.1-2.6.4-2.2-3.7 1.8-2v-2.2l-1.8-2 2.2-3.7 2.6.4L9 4.5z M15.4 12a3.4 3.4 0 1 1-6.8 0 3.4 3.4 0 1 1 6.8 0"/></svg>设置</button>
+  </nav>
+  <div class="top-actions"><div class="link-status"><svg class="icon i-wifi" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8q10-9 20 0M5.5 12q6.5-6 13 0M9 16q3-3 6 0M12 20h.01"/></svg><span id="link" role="status">连接中</span></div>
+  <button id="stop" class="stop" type="button">停止</button></div>
+</div></header>
+<main>
+<div id="accessNote" role="status" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
+  <span id="accessText"></span>
+</div>
+<output id="message" class="banner" role="status" hidden></output>
+<section id="race" hidden>
+  <div class="title">
+    <h1>竞速控制</h1><span id="raceState">等待小车连接</span><div id="raceGyro" class="gyro" hidden></div>
+  </div>
+  <div class="timing">
+    <dl class="race-metrics">
+      <div><dt><span id="lapLabel">完成圈数</span> <em id="lapKind"></em></dt><dd id="raceLaps">0</dd></div>
+      <div><dt>总计时</dt><dd id="raceTime">—</dd></div>
+      <div><dt>平均圈速</dt><dd id="raceAvg">—</dd></div>
+      <div><dt>最快圈速</dt><dd id="raceBest">—</dd></div>
+    </dl>
+    <details id="lapToggle" hidden><summary>单圈记录</summary><ol id="lapResults"></ol></details>
+  </div>
+  <div class="grid race-grid">
+    <div class="stack drive">
+      <article class="card throttle">
+        <div class="hero"><h2><label for="raceSpeed"><svg class="icon i-gauge" aria-hidden="true" viewBox="0 0 24 24"><path d="M3.2 18a10 10 0 1 1 17.6 0H3.2zM12 14l5-6M6 12l1 0m4-6 .1 1"/></svg>目标油门</label></h2>
+        <output id="racePercent" for="raceSpeed" class="value">70%</output>
+        <svg class="dial" viewBox="0 0 210 120" aria-hidden="true">
+          <defs><linearGradient id="tach"><stop stop-color="#2161fc"/><stop offset=".64" stop-color="#3889fb"/><stop offset="1" stop-color="#00b58e"/></linearGradient></defs>
+          <g fill="none" stroke-width="11" stroke-linecap="butt">
+            <path stroke="#dbe6f6" d="M16 100A89 89 0 0 1 194 100"/>
+            <path id="powerArc" stroke="url(#tach)" pathLength="100" stroke-dasharray="70 100" d="M16 100A89 89 0 0 1 194 100"/>
+          </g>
+          <g id="ticks"></g>
+          <path id="needle" d="M103 100 105 30 107 100Z" fill="#122b50"/>
+          <circle cx="105" cy="100" r="6.5" fill="#162d4f"/><circle cx="105" cy="100" r="2" fill="white"/>
+          <g font-family="Arial" font-weight="600" font-size="10" text-anchor="middle" fill="#587091"><text x="17" y="115">0</text><text x="105" y="41">50</text><text x="192" y="115">100</text></g>
+        </svg></div>
+        <input type="range" id="raceSpeed" min="12" max="100" value="70">
+        <div class="quick-speed"><button type="button" data-speed="50">50%</button><button type="button" data-speed="70">70%</button><button type="button" data-speed="80">80%</button><button type="button" data-speed="100">100%</button></div>
+      </article>
+      <article class="card modes">
+        <div class="course-choice"><h2><label for="raceCourse"><svg class="icon i-route" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 17C0 17 0 4 6 4h12c7 0 4 9-1 9h-4c-4 0-2 7-7 7a3 3 0 0 1 0-6 3 3 0 1 1-3 3"/></svg>选择赛道</label></h2>
+          <select id="raceCourse"><option value="0">不使用赛道</option></select>
+        </div>
+        <div class="race-options" id="raceOptions">
+          <label>竞速圈数<select id="raceGoal"><option value="1">1 圈</option><option value="2" selected>2 圈</option><option value="3">3 圈</option><option value="4">4 圈</option><option value="5">5 圈</option><option value="6">6 圈</option><option value="7">7 圈</option><option value="8">8 圈</option></select></label>
+          <label>停车方式<output class="fixed-stop" id="raceFinish">满圈停车</output></label>
+        </div>
+        <p class="hint" id="tailHint" hidden></p>
+        <div class="switches">
+          <label class="check"><span><svg class="icon i-spark" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4Q9 12 2 13q7 1 8 9 1-8 8-9-7-1-8-9ZM18 2v6m-3-3h6"/></svg>AI 识别辅助</span><input id="ai" role="switch" type="checkbox" autocomplete="off"></label>
+          <label class="check"><span><svg class="icon i-diff" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 21V5m-4 4 4-4 4 4M17 21v-9m-4 4 4-4 4 4"/></svg>差速过弯</span><input id="differential" role="switch" type="checkbox" checked></label>
+          <label class="check"><span><svg class="icon i-tail" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 20c0-8 13-3 13-10V3m-4 4 4-4 4 4M10 21c0-4 11-1 11-10"/></svg>甩尾过弯 <small id="pulseCount"></small></span><input id="tail" role="switch" type="checkbox"></label>
+        </div>
+        <p class="hint" id="bendHint" hidden>仅任务一 · 油门 ≥ 70% 时按弯道和车速修舵配平。</p>
+        <div class="actions launch"><button type="button" class="primary" id="startRace"><svg class="icon i-flag" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 21V4c5-5 9 4 15-1v11c-6 5-10-4-15 1 M10 3v10m5-8v10M5 9c5-5 9 4 15-1"/></svg>开始竞速</button><button type="button" id="startTrack"><svg class="icon i-route" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 17C0 17 0 4 6 4h12c7 0 4 9-1 9h-4c-4 0-2 7-7 7a3 3 0 0 1 0-6 3 3 0 1 1-3 3"/></svg>练习巡线</button></div>
+      </article>
+    </div>
+    <div class="stack overview">
+      <article class="card map-card" id="racePanel">
+  <div class="row spread"><h2 id="raceMapName" hidden></h2><h2><svg class="icon i-map" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg>赛道地图</h2><div class="map-tools"><span id="positionState"></span><button class="expand" type="button" aria-label="展开地图" aria-pressed="false"><svg class="icon i-expand" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg><svg class="icon i-fold" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></svg></button></div></div>
+  <div class="map-body"><canvas id="raceMap" role="img" aria-label="赛道中心线与车辆估计位置"></canvas>
+    <div id="raceEmpty" class="map-empty"><div class="empty-icon"><svg class="icon i-map" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg></div>选择已验证的赛道查看地图<button type="button" id="toCourses">管理赛道</button></div></div>
+  <div class="distance" id="raceDistance" hidden><span></span><div class="rhythm"><i></i></div><b></b></div>
+  <div class="map-info" id="raceInfo"></div>
+  <div id="raceEditor"></div>
+  
+</article>
+      <article class="card instruments">
+        <div class="row spread"><h2><svg class="icon i-pulse" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>实时车况</h2><span class="feed" id="feed">暂无数据</span></div>
+        <div class="meters">
+          <div><span>八路灰度</span><div id="liveEyes" aria-label="八路循迹读数" role="img"></div></div>
+          <div class="bar" id="leftMeter"><span>左轮</span><b>—</b><i></i></div>
+          <div class="bar" id="rightMeter"><span>右轮</span><b>—</b><i></i></div>
+          <div class="bar" id="steering"><span>舵量</span><b>—</b><i></i></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+<section id="target" hidden>
+    <div class="title"><h1>红外打靶</h1><span id="targetPhase">1 圈</span><div id="targetGyro" class="gyro" hidden></div></div>
+    <div class="grid">
+      <div class="stack">
+      <article class="card" id="targetRate">
+        <div class="row spread"><label for="targetSpeed"><strong id="cruiseLabel">巡航油门</strong></label><output id="targetVelocity" for="targetSpeed"></output></div>
+        <input type="range" min="12" max="100" value="50" id="targetSpeed">
+        <div id="cruiseQuick" class="quick-speed"><button type="button" data-cruise="50">50%</button><button type="button" data-cruise="70">70%</button><button type="button" data-cruise="80">80%</button><button type="button" data-cruise="100">100%</button></div>
+        <p class="hint" id="targetHint"></p>
+      </article>
+      <article class="card target-setup">
+        <label class="field">赛道<select id="targetCourse"><option value="0">不使用赛道</option></select></label>
+        <div id="taskOptions">
+          <label class="check mount"><span id="mountTitle">定向同轴</span><span id="mountLabel">云台转向</span><input id="fixedIr" type="checkbox" role="switch" aria-label="使用车身转向固定红外"></label>
+          <label class="check mount" id="burstRow" hidden><span>连续发送</span><span id="burstHint" style="margin-left:auto;color:#3464aa;font-size:12px">到位单发</span><input id="irBurst" type="checkbox" role="switch" aria-label="连续发送红外计分编码"></label>
+          <label class="check mount" id="prepanRow" hidden><span>提前转动舵机</span><span id="prepanHint" style="margin-left:auto;color:#3464aa;font-size:12px"></span><input id="prepan" type="checkbox" role="switch" aria-label="提前转动舵机"></label>
+          <label class="check">到位短停<input id="targetWait" type="checkbox" role="switch"></label>
+          <label class="check">多圈<input id="targetMulti" type="checkbox" role="switch"></label>
+          <select hidden id="targetLaps" aria-label="任务二圈数"><option value="2">2 圈</option><option value="3">3 圈</option><option value="4">4 圈</option><option value="5">5 圈</option><option value="6">6 圈</option><option value="7">7 圈</option><option value="8">8 圈</option></select>
+        </div>
+        <div id="panAngles" hidden>
+          <div class="form-grid">
+            <label class="field">云台左转（°）<input id="panLeftDeg" type="number" inputmode="numeric" min="0" max="135" step="1" required></label>
+            <label class="field">云台右转（°）<input id="panRightDeg" type="number" inputmode="numeric" min="0" max="135" step="1" required></label>
+          </div>
+          <div class="row spread"><span id="panResult" class="hint" role="status"></span><button type="button" id="savePan">保存角度</button></div>
+        </div>
+        <div class="row spread"><h2><svg class="icon i-aim" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v5m0 10v5M2 12h5m10 0h5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M13.5 12a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0"/></svg>赛前编号</h2><button type="button" id="swapAddr">互换编号</button></div>
+        <div class="target-layout">
+          <label class="field"><span>左靶 · 一道横杠</span><select id="leftAddr"><option value="1">01</option><option value="2">02</option></select></label>
+          <label class="field"><span>右靶 · 两道横杠</span><select id="rightAddr"><option value="2">02</option><option value="1">01</option></select></label>
+        </div>
+        <div class="actions single"><button id="startTarget" type="button" class="primary"><svg class="icon i-aim" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v5m0 10v5M2 12h5m10 0h5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M13.5 12a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0"/></svg>开始打靶</button></div>
+        <p class="hint">以现场识别为准，发射计数不代表命中。</p>
+      </article>
+      <article class="card" id="targetInstruments">
+        <div class="row spread"><h2>实时车况</h2><span id="targetNow">—</span></div>
+        <div id="targetEyes" role="img" aria-label="八路灰度"></div>
+        <div id="targetMeters">
+          <div class="bar"><span>左轮</span><b>—</b><i></i></div>
+          <div class="bar"><span>右轮</span><b>—</b><i></i></div>
+          <div class="bar"><span>舵量</span><b>—</b><i></i></div>
+        </div>
+        <p class="hint" id="targetStats"></p>
+      </article>
+      <article class="card target-progress">
+        <h2><svg class="icon i-pulse" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>本轮进度</h2>
+        <dl class="metrics"><div><dt>最近补丁</dt><dd id="patch">—</dd></div><div><dt>已发射</dt><dd id="shots">—</dd></div><div><dt>车端计时</dt><dd id="targetTime">—</dd></div></dl>
+        <p><span class="hint">最近发送</span> <code id="irSent" class="format-code">—</code></p>
+        <p><span class="hint">串口接收</span> <code id="irReceived" class="format-code">—</code></p>
+        <details id="irHistory"><summary>服务器回执记录</summary>
+          <button id="refreshIr" type="button">刷新记录</button>
+          <div id="irHistoryRows" style="overflow-wrap:anywhere">展开后读取</div>
+        </details>
+      </article>
+      </div>
+      <article class="card map-card" id="targetPanel">
+  <div class="row spread"><h2><svg class="icon i-map" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg>补丁位置</h2><div class="map-tools"><span id="targetPosition"></span><button class="expand" type="button" aria-label="展开地图" aria-pressed="false"><svg class="icon i-expand" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg><svg class="icon i-fold" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></svg></button></div></div>
+  <div class="map-body"><canvas id="targetMap" role="img" aria-label="赛道中心线与车辆估计位置"></canvas>
+    <div id="targetEmpty" class="map-empty"><div class="empty-icon"><svg class="icon i-map" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg></div>可选赛道标记补丁</div></div>
+  <div class="distance" id="targetDistance" hidden><span></span><div class="rhythm"><i></i></div><b></b></div>
+  <div class="map-info" id="targetInfo"></div>
+  <div id="observedList" hidden></div>
+  <div id="targetEditor"></div>
+  <p class="hint" id="upcoming"></p>
+</article>
+    </div>
+  </section>
+  <section id="courses" hidden>
+    <div class="title"><h1>赛道管理</h1></div>
+    <div class="grid">
+      <div class="stack">
+        <article class="card">
+          <label class="field">赛道记录<select id="learnCourse"><option value="0">选择赛道</option></select></label>
+          <div id="captureProgress" hidden></div>
+          <ul id="stages" class="stages" hidden><li><span>30% 采集</span><strong id="learnCount">0 / 2 圈</strong></li><li><span>50% 验证</span><strong id="verifyCount">0 / 2 圈</strong></li></ul>
+          <div class="actions single"><button id="learnLap" type="button" class="primary">开始录制单圈</button></div>
+          <p id="courseStatus" class="hint">选择赛道后开始采集。</p>
+          <div id="courseExtras" class="courseExtras"></div>
+          <button id="removeCourse" type="button" hidden>删除赛道</button>
+        </article>
+        <form id="newCourse" class="card">
+          <h2><svg class="icon i-plus" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>新建赛道</h2>
+          <label class="field">名称<input required id="courseName" maxlength="40" type="text" placeholder="例如 比赛场地"></label>
+          <div class="dimensions">
+            <label class="field">长直道 cm<input id="longStraight" type="number" inputmode="numeric" min="10" max="800"></label>
+            <label class="field">短直道 cm<input id="shortStraight" type="number" inputmode="numeric" min="10" max="800"></label>
+            <label class="field">弯道半径 cm<input id="radius" type="number" inputmode="numeric" min="10" max="800"></label>
+          </div>
+          <p class="hint">尺寸可全部留空，实跑后更新地图。</p>
+          <button type="submit"><svg class="icon i-plus" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>创建赛道</button>
+        </form>
+      </div>
+      <article class="card map-card" id="coursePanel">
+  <div class="row spread"><h2><svg class="icon i-map" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg>地图预览</h2><div class="map-tools"><span id="mapSource"></span><button class="expand" type="button" aria-label="展开地图" aria-pressed="false"><svg class="icon i-expand" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg><svg class="icon i-fold" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></svg></button></div></div>
+  <div class="map-body"><canvas id="courseMap" role="img" aria-label="赛道中心线与车辆估计位置"></canvas>
+    <div id="courseEmpty" class="map-empty"><div class="empty-icon"><svg class="icon i-map" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg></div>选择赛道或录制首圈</div></div>
+  <div class="map-info" id="courseInfo"></div>
+  <div class="map-detail" id="courseDetails"></div>
+  
+</article>
+    </div>
+  </section>
+  <section id="manual" hidden>
+    <div class="title"><h1>手动遥控</h1><span>松开方向键停车</span></div>
+    <div class="grid">
+      <article class="card">
+        <div class="row spread"><label for="manualSpeed"><strong>手动油门</strong></label><output class="value" id="manualPercent">24%</output></div>
+        <input id="manualSpeed" type="range" min="12" max="100" value="24">
+        <div class="direction pad"><div class="hub"><svg class="icon i-wheel" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 11q10-4 20 0M12 21v-6M3 12l9 3 9-3"/></svg></div>
+          <button id="forward" aria-label="前进" draggable="false" data-motion="0" type="button"><svg class="icon i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l8-8 8 8m-8-8v16"/></svg></button>
+          <button id="left" aria-label="左前" draggable="false" data-motion="-1" type="button"><svg class="icon i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l8-8 8 8m-8-8v16"/></svg></button>
+          <button id="right" aria-label="右前" draggable="false" data-motion="1" type="button"><svg class="icon i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l8-8 8 8m-8-8v16"/></svg></button>
+          <button id="reverse" data-reverse aria-label="倒车" draggable="false" data-motion="0" type="button"><svg class="icon i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l8-8 8 8m-8-8v16"/></svg></button>
+          <button id="reverseL" aria-label="左倒" data-reverse data-motion="-1" type="button"><svg class="icon" viewBox="0 0 24 24"><path d="M19 5 5 19M5 8v11h11"/></svg></button>
+          <button id="reverseR" aria-label="右倒" data-reverse data-motion="1" type="button"><svg class="icon" viewBox="0 0 24 24"><path d="m5 5 14 14m0-11v11H8"/></svg></button>
+          <button id="turnL" aria-label="左掉头" data-motion="-2" type="button"><svg class="icon" viewBox="0 0 24 24"><path d="M19 20v-9a7 7 0 0 0-14 0v7m-4-5 4 5 5-5"/></svg></button>
+          <button id="turnR" aria-label="右掉头" data-motion="2" type="button"><svg class="icon" viewBox="0 0 24 24"><path d="M5 20v-9a7 7 0 0 1 14 0v7m4-5-4 5-5-5"/></svg></button>
+        </div>
+        <p class="hint" id="turnInfo">按住掉头，接近 180° 自动制动。松手可随时停车。</p>
+      </article>
+      <article class="card">
+        <h2><svg class="icon i-wheel" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 11q10-4 20 0M12 21v-6M3 12l9 3 9-3"/></svg>舵机与红外</h2>
+        <div><h3>前轮转向</h3><div class="direction"><button data-servo="steer,-1" type="button">左</button><button data-servo="steer,0" type="button">中</button><button data-servo="steer,1" type="button">右</button></div></div>
+        <div><h3>车顶云台</h3><div class="direction"><button data-servo="pan,-1" type="button">左靶</button><button data-servo="pan,0" type="button">中</button><button data-servo="pan,1" type="button">右靶</button></div></div>
+        <div class="actions"><button data-fire="1" type="button">发送 01</button><button data-fire="2" type="button">发送 02</button></div>
+      </article>
+    </div>
+  </section>
+  <section id="settings" hidden>
+    <div class="title"><h1>车辆设置</h1></div>
+    <form class="card" id="finishCard">
+      <div>
+        <h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 21V4c5-4 9 4 15 0v10c-6 4-10-4-15 0"/></svg>终点线位置</h2>
+        <p class="hint" id="finishHelp">任务一、任务二共用。满圈结束计时，继续循迹到设定距离后制动。</p>
+        <p class="hint" id="finishResult" role="status">连接小车后读取 · 0–500 厘米</p>
+      </div>
+      <div id="finishControls">
+        <label><input id="finishDistance" name="finish_extra_cm" aria-label="满圈后循迹距离（厘米）" aria-describedby="finishHelp finishResult" type="number" inputmode="numeric" min="0" max="500" step="1" placeholder="0" required disabled><span>厘米</span></label>
+        <button type="submit" id="finishSave" class="primary" disabled>保存位置</button>
+      </div>
+    </form>
+    <div class="grid">
+      <div class="stack">
+        <article class="card">
+          <h2><svg class="icon i-wifi" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8q10-9 20 0M5.5 12q6.5-6 13 0M9 16q3-3 6 0M12 20h.01"/></svg>连接</h2>
+          <div class="row spread"><span class="hint" id="address">等待小车联网</span><button id="lan" type="button">开启低延迟</button></div>
+          <p class="hint" id="lanInfo">同一局域网内自动直连，首次使用请允许浏览器访问本地网络。</p>
+        </article>
+        <article class="card">
+          <h2><svg class="icon i-chip" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg>八路灰度</h2>
+          <div id="sensors" class="sensor-strip" role="img" aria-label="八路灰度实时状态"></div>
+          <p class="hint" id="lineWidth">等待数据</p>
+          <p class="hint">赛道黑线宽 2.5 cm，按现场占用路数校准。</p>
+        </article>
+        <article class="card">
+          <h2><svg class="icon i-gauge" aria-hidden="true" viewBox="0 0 24 24"><path d="M3.2 18a10 10 0 1 1 17.6 0H3.2zM12 14l5-6M6 12l1 0m4-6 .1 1"/></svg>底盘读数</h2>
+          <dl class="metrics chassis-metrics">
+            <div><dt>左 / 右编码器计数</dt><dd id="wheelTicks">—</dd></div>
+            <div><dt>转向 / 云台脉宽回读</dt><dd id="servoPulse">—</dd></div>
+          </dl>
+        </article>
+        <article class="card">
+          <h2><svg class="icon i-pulse" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>试跑诊断</h2>
+          <p class="hint" id="timing">等待车端采样</p>
+          <p class="hint" id="liveOnly" hidden>比赛版 · 只显示实时车况</p>
+          <div id="recordOptions">
+          <label class="check"><input id="trace" type="checkbox">录制下一次练习巡线</label>
+          <div class="row"><a class="inline-link" href="./api/log" download="trail-car-log.ndjson">下载事件日志</a><button id="downloadTrace" type="button">下载原始数据</button></div>
+          <p class="hint">用不带赛道辅助的练习巡线录制。停车后从局域网下载最近一趟。</p>
+          </div>
+        </article>
+      </div>
+      <article class="card">
+        <div class="row spread"><h2><svg class="icon i-settings" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M12 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></svg>车辆参数</h2><button id="loadConfig" type="button">读取参数</button></div>
+        <p id="configState" class="hint" role="status">连接小车后自动读取参数</p>
+        <form id="configForm" hidden class="calibration">
+          <input id="fieldSearch" type="search" placeholder="搜索参数" aria-label="搜索参数" autocomplete="off">
+          <span id="noMatches" hidden>没有匹配的参数</span><div id="fields"></div><button id="save" type="submit" class="primary">保存修改</button></form>
+        <p class="hint">停车后可保存参数。</p>
+      </article>
+    </div>
+  </section>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const all = selector => [...document.querySelectorAll(selector)];
+const buttons = all("nav button");
+const phases = ["循迹","驶向靶位","制动确认","云台对准","发射后保持","云台回中","已完成","部分完成","任务中止"];
+const states = {startup:"启动中",idle:"已停车",manual:"遥控中",track:"巡线中",seeking:"暂时丢线",recovering:"正在找线",
+  braking:"制动中",tail_stop:"车尾补行",race_gate:"通过补丁",preview:"舵机对位",fault:"驱动异常",follow:"打靶巡线中",approach:"驶向靶位",
+  brake:"任务制动中",aim:"瞄准中",ir_hold:"红外已发送",recenter:"云台回中"};
+const notices = {turn_done:"掉头完成，已停车",turn_stall:"掉头进度异常，已停车",turn_sensor:"掉头传感器异常，已停车",imu_lost:"惯导中断，车身转向已停止",
+  pivot_limit:"转弯轮程偏差超限，已停车",pivot_stall:"转弯时单轮行程不足，已停车",pivot_no_progress:"外轮超过 1.15 秒无进展，已停车",
+  pivot_wheel_reverse:"车轮逆向移动超限，已停车",pivot_yaw_reverse:"惯导测得车身向相反方向转动超限，已停车",
+  pivot_drift:"转向时车身偏移过大，已停车",pivot_offline:"回线距离、时间或航向超限，已停车",course_complete:"两圈采集完成，已停车",course_invalid:"未能确认两圈闭合，请检查起点和编码器",line_lost:"持续丢线，车已停止",competition_encoder:"比赛里程计异常，请检查两轮编码器",
+  gate_missing:"里程和转角未能确认整圈，已停车",wide_stuck:"连续宽线超出横杠范围",
+  stop_unsettled:"无法确认车轮停稳",start_line_missing:"起点未找到黑线",ir_error:"红外串口发送失败",
+  run_timeout:"任务超时",servo_fault:"舵机输出异常",motor_fault:"驱动异常",control_late:"控制循环超时",
+  white_parked:"已按白区停车",competition_finished:"任务完成",competition_partial:"一圈已完成，发射次数不足",boot_stop:"车端按键停止"};
+let page, latest, remoteStatus, courses = [], revision, manual, operation = 0, changing = false;
+let speedTimer, speedBusy = false, desiredSpeed, sentSpeed, selectedSpeed = false, normalSpeedRun = false;
+let lanEnabled = false, laneIp = "", usingLan = false, checkedAt = 0, listedAt = 0, lastUpload = -1;
+const allowedLanAddress = document.querySelector('meta[name="trail-lan-address"]').content;
+let paired = document.querySelector('meta[name="trail-access"]').content === "paired";
+function visitor(message = "首次使用，请在此浏览器打开小车专属链接") {
+  paired = false;
+  latest = remoteStatus = undefined;
+  setLan("", "请先配对小车。");
+  $("accessText").textContent = message;
+  $("accessNote").hidden = false;
+  $("stop").disabled = true;
+  all("main section").forEach(section => section.inert = true);
+  updateView();
+}
+let transient = "", failure = false, noticeTimer;
+
+function tell(message, error = false) {
+  clearTimeout(noticeTimer);
+  transient = message;
+  failure = error;
+  if (message && !error) noticeTimer = setTimeout(() => tell(""),3500);
+  paintNotice();
+}
+function paintNotice() {
+  const bad=latest?.isolated;
+  const edge=bad===129?"OUT1、OUT8":bad===1?"OUT1":"OUT8";
+  const notice = transient || (bad ? edge+" 持续异常，已临时过滤。请检查循迹模块固定和接线" : "") || notices[latest?.notice] || "";
+  $("message").textContent = notice;
+  $("message").dataset.error = String(failure || (!!notice && !transient && !notice.includes("完成")));
+  $("message").hidden = !notice;
+}
+function go(name) {
+  if (page !== name) {
+    if (manual) finishManual();
+    all(".expanded .expand").forEach(button=>magnify(button,false));
+    tell("");
+    window.scrollTo(0,0);
+  }
+  page = name;
+  buttons.forEach(button => {
+    const active = button.dataset.page === name;
+    $(button.dataset.page).hidden = !active;
+    if (active) button.setAttribute("aria-current","page");
+    else button.removeAttribute("aria-current");
+  });
+  updateView();
+  refreshMaps();
+}
+buttons.forEach(button => button.addEventListener("click", () => {
+  if (manual) finishManual();
+  history.replaceState(null,"","#" + button.dataset.page);
+  go(button.dataset.page);
+}));
+window.addEventListener("hashchange", () => {
+  const name = location.hash.slice(1);
+  if (buttons.some(button => button.dataset.page === name)) go(name);
+});
+
+let localKey = "", keyBusy = false, keyAt = 0, manualPath = "";
+async function getLanKey() {
+  if (keyBusy || Date.now()-keyAt<2500 || !paired) return;
+  const generation=lanGeneration;
+  keyBusy = true;
+  keyAt = Date.now();
+  try {
+    const key = await request("/api/lan-key");
+    if (paired && generation===lanGeneration && /^[0-9a-f]{32}$/.test(key)) localKey = key;
+  } catch {} finally {keyBusy = false;}
+}
+const localReady = () => paired && lanEnabled && !!laneIp && !!localKey && !!directState?.lan_control &&
+    Date.now()-directAt<1400;
+async function localRequest(path,opts={}) {
+  const headers={"X-Trail-Key":localKey};
+  const options={targetAddressSpace:"local",cache:"no-store",credentials:"omit",headers,
+    signal:AbortSignal.timeout(path==="/api/config"?3200:1100)};
+  if (opts.body !== undefined) {
+    headers["X-Car-Config"]="1";
+    headers["Content-Type"]="application/x-www-form-urlencoded";
+    Object.assign(options,{method:"POST",body:opts.body,keepalive:!!opts.keepalive});
+  }
+  const r=await fetch("http://"+laneIp+path,options);
+  if(r.status===403) { localKey=""; void getLanKey(); }
+  if(!r.ok) throw Object.assign(new Error((await r.text()).trim() || "车端拒绝操作"),{status:r.status});
+  return r.headers.get("Content-Type")?.includes("application/json") ? r.json() : r.text();
+}
+async function request(path, opts = {}) {
+  if (localReady() && path==="/api/config") {
+    try {return await localRequest(path,opts);}
+    catch(e) {if(opts.body!==undefined || e.status===409)throw e;}
+  }
+  if (localReady() && path==="/api/course-select") {
+    const packet=await request("/api/course-packet",opts);
+    if(localReady())return localRequest(path,{body:packet});
+  }
+  const requestOptions = {cache:"no-store", signal:AbortSignal.timeout(opts.timeout ?? 4300)};
+  if (opts.body !== undefined) {
+    Object.assign(requestOptions, {method:"POST",body:opts.body,keepalive:!!opts.keepalive,headers:{
+      "Content-Type": opts.json ? "application/json" : "application/x-www-form-urlencoded",
+      "X-Car-Config":"1"
+    }});
+  }
+  const response = await fetch("." + path, requestOptions);
+  if (response.status === 403 && paired) visitor("请重新打开专属链接以恢复遥控");
+  if (!response.ok) throw Object.assign(new Error((await response.text()).trim() ||
+    (response.status===503?"车端正在重连":"请求失败 "+response.status)),{status:response.status});
+  return response.headers.get("Content-Type")?.includes("application/json") ? response.json() : response.text();
+}
+async function command(kind, value = 0, direction = 0, epoch = latest?.epoch) {
+  if (kind !== "stop" && !Number.isInteger(epoch)) throw new Error("小车未连接");
+  const body=kind === "stop" ? "stop" : [kind,epoch,value,direction].join(",");
+  const sendCloud=()=>request("/api/command",{body,keepalive:kind==="stop"});
+  if(kind==="stop") {
+    manualPath="";
+    if(localReady())
+      return localRequest("/api/command",{body,keepalive:true}).catch(sendCloud);
+    return sendCloud();
+  }
+  if(kind==="move") manualPath=localReady()?"lan":"cloud";
+  const direct=kind==="keep" ? manualPath==="lan" : localReady();
+  if(!direct) return sendCloud();
+  try {return await localRequest("/api/command",{body});}
+  catch(e) {
+    if(e.status)throw e;
+    directState=undefined;
+    if(kind==="speed" && epoch===latest?.epoch && !desiredSpeed) return sendCloud();
+    throw new Error("直连未收到回执，请先查看车况");
+  }
+}
+const movingTrack = state => ["track","seeking","recovering","race_gate","tail_stop"].includes(state?.state);
+const available = () => latest?.api_version === 2;
+const selectedLearn = () => courses.find(course => course.id === Number($("learnCourse").value));
+const raceSelected = () => Number($("raceCourse").value);
+const stamp = ms => (ms / 1000).toFixed(2) + " s";
+const pct = number => number + "%";
+const stationHex = number => String(number).padStart(2,"0");
+
+
+// All lap boundaries use the same odometer axis. The board supplies cumulative
+// timestamps, including a later finish when an earlier gate went undetected.
+function splitTimes(samples,period,confirmed) {
+  const times=[], end=samples.at(-1)?.[0]||0;
+  function interpolate(n,col){
+    let lo=0,hi=samples.length-1;
+    while(lo<hi){const mid=(lo+hi)>>1;if(samples[mid][col]<n)lo=mid+1;else hi=mid}
+    const p=samples[Math.max(0,lo-1)],q=samples[lo];
+    if(!q || n>q[col])return;
+    if(n===q[col])return q[1-col];
+    if(!lo || q[col]===p[col])return;
+    return p[1-col]+(q[1-col]-p[1-col])*(n-p[col])/(q[col]-p[col]);
+  }
+  let last=0,anchor=0,estimatedStart=false;
+  function push(t,estimate){
+    if(!Number.isFinite(t)||t<=last)return;
+    times.push({ms:t-last,estimated:estimate||estimatedStart});
+    last=t;estimatedStart=estimate;
+  }
+  for(const t of confirmed){
+    if(!(t>last))continue;
+    const d=interpolate(t,1)??(period?anchor+period:0);
+    if(period && d-anchor>1.6*period){
+      const n=Math.round((d-anchor)/period);
+      for(let j=1;j<n;j++)push(interpolate(anchor+(d-anchor)*j/n,0),true);
+    }
+    push(t,false);
+    anchor=d;
+  }
+  if(period>=3000){
+    for(let d=anchor+period;d<=end;d+=period)push(interpolate(d,0),true);
+  }
+  return times;
+}
+const timingKey="track.timing.v2";
+let lapBook,writeAt=0,restored=false;
+const liveOnly=s=>["1.6.49-g2","1.6.50-g2","1.6.51-g2","1.6.52-g2"].includes(s?.firmware);
+function paintTiming(){
+  const b=lapBook, laps=b?.splits||[], count=laps.length;
+  const best=count?Math.min(...laps.map(x=>x.ms)):0;
+  const avg=count?laps.reduce((sum,x)=>sum+x.ms,0)/count:0;
+  $("raceLaps").textContent=count;
+  $("lapLabel").textContent=b?.archive?"上次圈数":"完成圈数";
+  $("raceAvg").textContent=count?stamp(avg):"—";
+  $("raceBest").textContent=count?stamp(best):"—";
+  $("raceTime").textContent=b?stamp(b.elapsed):"—";
+  const estimated=laps.filter(x=>x.estimated).length;
+  $("lapKind").textContent=estimated?(estimated===count?"里程估算":"含估算"):(count?(b?.live?"实时计时":"车端记录"):"");
+  $("lapToggle").hidden=!count;
+  const results=$("lapResults"), key=laps.map(x=>Math.round(x.ms)+":"+x.estimated).join(",");
+  if(results.dataset.key!==key){
+    results.dataset.key=key;
+    results.replaceChildren(...laps.map(({ms,estimated},i)=>{
+      const li=document.createElement("li");
+      li.className=ms===best?"fastest":"";
+      const label=document.createElement("span"),value=document.createElement("b"),delta=document.createElement("small");
+      label.textContent="第 "+(i+1)+" 圈"+(estimated?" · 估算":"");
+      value.textContent=stamp(ms);
+      delta.textContent=ms===best?"最快":"+"+((ms-best)/1000).toFixed(2)+" s";
+      li.append(label,value,delta);
+      return li;
+    }));
+    if(!count)$("lapToggle").open=false;
+  }
+}
+function updateTiming(s,fit){
+  if(liveOnly(s)){
+    const task=s.task||[];
+    const times=task[0]===1?(s.laps||[]).slice(0,task[3]).filter(t=>t>0):[];
+    const done=task[6]>0 && times.length===task[6];
+    lapBook=task[0]===1?{live:true,run:s.path?.[0],elapsed:done?times.at(-1):task[2],
+      splits:times.map((t,i)=>({ms:t-(times[i-1]||0),estimated:false}))}:undefined;
+    paintTiming();
+    return;
+  }
+  if(lapBook?.live){lapBook=undefined;paintTiming()}
+  if(!s?.path?.[0] || s.task?.[0]===2 || [8,16].includes(s.course?.[0]) || s.state==="manual")return;
+  const [run,mm]=s.path, race=s.task?.[0]===1, moving=movingTrack(s);
+  if(!race&&!moving && run!==lapBook?.run)return;
+  if(!moving && lapBook?.archive && !s.task[3] && !fit?.period)return;
+  if(run!==lapBook?.run){
+    lapBook={run,period:0,records:[[0,0]],elapsed:0,splits:[],started:Date.now(),race};
+    writeAt=0;
+  }
+  const b=lapBook;
+  const mapLength=s.course?.[0]===32?s.position?.[2]:0;
+  if(mapLength>=3000)b.period=mapLength;
+  else if(s.lap_length_mm>=3000)b.period=s.lap_length_mm;
+  else if(fit?.period)b.period=fit.period;
+  const data=b.records;
+  let elapsed=race?s.task[2]:moving?Date.now()-b.started:b.elapsed;
+  if(!moving && !fit && b.stopped && b.elapsed>=s.task?.[2])return;
+  if(!race && fit?.times?.length && !b.synced){
+    const [lastD,lastT]=fit.times.at(-1);
+    if(lastD>=mm-1500 && lastT>0 && lastT>elapsed+600){
+      elapsed=lastT;b.started=Date.now()-lastT;b.synced=true;
+      data.length=1;
+    }
+  }
+  // Recover the samples the handset did not receive in the background.
+  if(fit?.times?.length && (race || b.synced)){
+    const merged=new Map(data);
+    for(const [d,t] of fit.times)if(d>0 && t>0 && d<=mm && !merged.has(d))merged.set(d,t);
+    data.length=0;
+    for(const pt of [...merged].sort((a,b)=>a[0]-b[0]))if(!data.length || pt[1]>data.at(-1)[1])data.push(pt);
+  }
+  if(mm>data.at(-1)[0] && elapsed>data.at(-1)[1])data.push([mm,elapsed]);
+  if(data.length>4000)b.records=data.filter((_,i)=>i%2===0||i===data.length-1);
+  b.elapsed=Math.max(b.elapsed,elapsed,data.at(-1)[1]);
+  const confirmed=race?(s.laps||[]).slice(0,s.task[3]).filter(ms=>ms>0):[];
+  if(race && s.task[6]>0 && confirmed.length===s.task[6] && s.finish_extra_cm>0)
+    b.elapsed=confirmed.at(-1);
+  const prev=b.splits.length;
+  b.splits=race && s.drive_v2 ? confirmed.map((t,i)=>({ms:t-(confirmed[i-1]||0),estimated:false})) :
+    splitTimes(data,b.period,confirmed);
+  const stopped=s.ready || s.state==="braking" || s.state==="idle";
+  const save=prev!==b.splits.length || stopped!==b.stopped || fit && stopped || moving && Date.now()>writeAt;
+  b.stopped=stopped;
+  if(save){
+    writeAt=Date.now()+1700;
+    try{localStorage.setItem(timingKey,JSON.stringify(b))}catch{}
+  }
+  paintTiming();
+}
+paintTiming();
+
+async function restoreTiming(){
+  if(lapBook?.splits?.length)return;
+  try{
+    const {period,times,received}=await request("/api/previous-race");
+    if(liveOnly(latest) || !period || !times?.length || (latest && !latest.ready) || lapBook?.splits?.length)return;
+    lapBook={archive:true,elapsed:times.at(-1)[1],period,received,splits:splitTimes(times,period,[])};
+    paintTiming();
+  }catch{}
+}
+
+for(let i=0;i<=40;i++){
+  const tick=document.createElementNS("http://www.w3.org/2000/svg","path");
+  tick.setAttribute("d","M105 20v"+(i%4?4:9));
+  tick.setAttribute("transform","rotate("+(i*4.5-90)+" 105 100)");
+  tick.setAttribute("stroke",i%4?"#93a7c4":"#415a7c");
+  tick.setAttribute("stroke-width",i%4?1:1.6);
+  $("ticks").append(tick);
+}
+function syncThrottle(input, output) {
+  input.style.setProperty("--fill",100*(input.valueAsNumber-input.min)/(input.max-input.min)+"%");
+  if (output.dataset.value !== input.value) {
+    const unit = document.createElement("small");
+    unit.textContent = input.id==="targetSpeed" && input.dataset.unit==="cms" ? "cm/s" : "%";
+    output.replaceChildren(input.value,unit);
+    output.dataset.value = input.value;
+    if(input.id==="raceSpeed"){
+      $("powerArc").setAttribute("stroke-dasharray",input.value+" 100");
+      $("needle").style.transform="rotate("+(input.value*1.8-90)+"deg)";
+    }
+  }
+  if (input.id === "raceSpeed") {
+    all("[data-speed]").forEach(button => button.setAttribute("aria-pressed",String(button.dataset.speed === input.value)));
+  }
+}
+for (let index=1;index<=8;index++) for(const id of ["liveEyes","targetEyes"]) $(id).append(document.createElement("i"));
+function showTelemetry(s) {
+  document.body.dataset.moving = String(!!s && !s.ready);
+  const live = !!s && Number.isFinite(s.track);
+  $("feed").textContent = live ? "已连接" : "暂无数据";
+  $("feed").dataset.live = String(live);
+  const eyes = $("liveEyes");
+  [...eyes.children].forEach((cell,i) => cell.classList.toggle("on",live && !!(s.track & (1<<i))));
+  eyes.setAttribute("aria-label",live ? "八路灰度 "+Array.from(eyes.children,el=>+el.classList.contains("on")).join(" ") : "灰度无数据");
+  [...$("targetEyes").children].forEach((cell,i)=>cell.classList.toggle("on",live && !!(s.track & (1<<i))));
+  $("targetEyes").setAttribute("aria-label",eyes.getAttribute("aria-label"));
+  $("targetNow").textContent=s?.path ? (s.path[4]/10).toFixed(1)+" cm/s" : "—";
+  $("targetStats").textContent=live && s?.pivot && s.task?.[0]===2 ?
+    "相对航向 "+s.pivot[2]+"° · 转向净轮程 "+s.pivot[3]+" mm · "+metres(s.observed?.[1]||0) : live ? "转向 "+s.steer+" µs · 云台 "+s.pan+" µs"+(s.task?.[0]===2?" · "+metres(s.observed?.[1]||0):"") : "等待车端数据";
+  const values = [s?.duty?.[0],s?.duty?.[1],s?.steer_pct];
+  ["leftMeter","rightMeter","steering"].forEach((id,index) => {
+    const item=$(id), value=values[index];
+    const reading=Number.isFinite(value);
+    const n=reading ? Math.min(100,Math.max(-100,value)) : 0;
+    item.querySelector("b").textContent = reading ? pct(value) : "—";
+    item.style.setProperty("--v",Math.abs(n)/(index===2 ? 2 : 1)+"%");
+    item.style.setProperty("--left",(index===2 ? 50+Math.min(0,n)/2 : 0)+"%");
+    const meter=$("targetMeters").children[index];
+    meter.querySelector("b").textContent=item.querySelector("b").textContent;
+    meter.style.cssText=item.style.cssText;
+  });
+  syncThrottle($("raceSpeed"),$("racePercent"));
+  const [mapId, mm, length] = s?.position ?? [];
+  for(const prefix of ["race","target"]){
+    const empty=$(prefix+"Empty");
+    let strip=empty.querySelector(".standby-eyes");
+    if(!strip){
+      strip=document.createElement("div");
+      strip.className="standby-eyes";
+      strip.style.cssText="display:flex;gap:5px";
+      for(let i=0;i<8;i++)strip.append(document.createElement("i"));
+      empty.replaceChildren(strip,document.createTextNode("八路灰度 · 发车后绘制轨迹"),...empty.querySelectorAll("button"));
+    }
+    [...strip.children].forEach((el,i)=>el.style.cssText="width:17px;height:34px;border-radius:6px;background:"+(live && s.track&(1<<i)?"#08ae89":"#d3e1f4"));
+  }
+  const name=courses.find(c=>c.id===mapId)?.name;
+  $("raceMapName").hidden=!(normalSpeedRun && s.course?.[0]===32 && name);
+  $("raceMapName").textContent=name ?? "";
+  for (const prefix of ["race","target"]) {
+    const container=$(prefix+"Distance");
+    const pending = prefix==="target" && s?.task?.[0]===2 && !s.nav?.[0] && s.course?.[1]===1 && !!s.observed;
+    container.hidden=!(mapId && length>0 && mm>=0 && s.course?.[0]===32 && (pending || s.course[1]===2 || s.nav?.[0]) && (s.task?.[0]===2)===(prefix==="target"));
+    if (!container.hidden) {
+      const progress = pending ? s.observed[1] : mm;
+      const fraction=Math.min(100,100*progress/length);
+      container.querySelector("span").textContent=(pending?"已行驶 ":s.course[1]===3?"推算位置 ":"地图位置 ")+metres(progress);
+      const bar=container.querySelector("i");
+      bar.classList.toggle("reset",Math.abs(fraction-parseFloat(bar.style.width))>40);
+      bar.style.width=fraction+"%";
+      container.querySelector("b").textContent=pct(Math.round(fraction));
+    }
+  }
+}
+function magnify(button,expanded) {
+  button.closest(".grid").classList.toggle("zoom",expanded);
+  button.closest(".map-card").classList.toggle("expanded",expanded);
+  button.setAttribute("aria-pressed",String(expanded));
+  button.setAttribute("aria-label",expanded ? "还原地图" : "展开地图");
+}
+all(".expand").forEach(button => button.onclick=()=>{
+  const open=button.getAttribute("aria-pressed")!=="true";
+  magnify(button,open);
+  window.scrollTo(0,0);
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape") all(".expanded .expand").forEach(button=>magnify(button,false));
+});
+
+
+function updateView() {
+  const s = latest;
+  if(manual && (!s || s.epoch!==manual.epoch)){
+    clearTimeout(manual.keep);
+    manual.button.classList.remove("held");
+    manual=null;
+  }
+  const ready = available() && s.ready && !changing;
+  const [competition, phase, elapsed, laps, shots, patch, goal] = s?.task ?? [];
+  const [mode, coursePhase, distance, upload] = s?.course ?? [];
+  const learning = mode === 8 || mode === 16;
+  const liveTrack = movingTrack(s) && !learning;
+  normalSpeedRun = liveTrack && available();
+  $("race").dataset.running = String(liveTrack);
+  $("link").textContent = !paired ? "未配对" : s ? (usingLan ?
+    (localReady() ? "局域网直连" : "直连 · 云控") : "服务器在线") :
+    cloudAt && Date.now()-cloudAt < 12000 ? "正在重连" : "小车离线";
+  $("link").dataset.online = String(!!s);
+  $("startRace").disabled = $("startTarget").disabled = !ready || s?.encoders !== 3;
+  $("startTrack").disabled = !ready;
+  const enhanced=!!s?.drive_v2;
+  $("raceOptions").hidden=!!s && !enhanced;
+  const tail=s?.tail_stop;
+  const extra=renderFinish(s,ready);
+  $("raceGoal").disabled=!ready || !enhanced;
+  if(liveTrack && competition===1 && enhanced) $("raceGoal").value=goal;
+  $("tailHint").hidden=!enhanced;
+  $("raceFinish").textContent=extra ? "满圈后 +"+extra+" cm" : "满圈停车";
+  $("tailHint").textContent="所有圈直通全黑、全白补丁。"+(extra ? "满圈后继续循迹 "+extra+" 厘米，延伸段不计时。" : "跑满设定圈数停车。");
+  $("ai").disabled = $("tail").disabled = $("differential").disabled = !ready;
+  $("bendHint").hidden=(!$("tail").checked && !s?.drift?.[0]) || !s?.uturn;
+  $("raceSpeed").disabled = !!s && !s.ready && !liveTrack;
+  all("[data-speed]").forEach(button => button.disabled = $("raceSpeed").disabled);
+  $("target").dataset.running = String(competition === 2 && !s?.ready && !["idle","braking","fault"].includes(s?.state));
+  const fixed=$("fixedIr"),gyro=s?.imu, activeTarget=$("target").dataset.running==="true";
+  const burst=$("irBurst"), capable=Array.isArray(s?.ir_burst);
+  $("burstRow").hidden=!capable;
+  burst.disabled=!capable || changing || !s?.ready;
+  if(activeTarget && capable)burst.checked=!!s.ir_burst[0];
+  $("burstHint").textContent=burst.checked?(activeTarget && capable ? "已发 "+s.ir_burst[1]+" 帧 · 回执即停" : "收到回执即停"):"到位单发";
+  const front=Array.isArray(s?.pivot);
+  if(front || activeTarget) fixed.checked=front || !!gyro?.[2];
+  $("mountTitle").textContent=front?"车头红外":"定向同轴";
+  fixed.disabled=front || changing || !s?.ready || !gyro || !s.path;
+  if(s?.ready && !gyro) fixed.checked=false;
+  const three=["1.6.50-g2","1.6.51-g2","1.6.52-g2"].includes(s?.firmware) && !fixed.checked && capable && burst.checked;
+  if(three)$("burstHint").textContent=activeTarget?"已发 "+s.ir_burst[1]+" 帧 · 每靶最多 3 发":"停车 · −3° / 原角 / +3°";
+  const prepan=$("prepan"), canPrepan=!!s?.drive_v2 && Array.isArray(s?.prepan) && !fixed.checked;
+  $("prepanRow").hidden=!canPrepan;
+  prepan.disabled=!canPrepan || changing || !s?.ready || activeTarget;
+  if(activeTarget && canPrepan) prepan.checked=!!s.prepan[0];
+  const nextSide=activeTarget && canPrepan ? s.prepan[1] : 0;
+  $("prepanHint").textContent=nextSide ? (nextSide<0?"预转向左":"预转向右") :
+    prepan.checked && ["1.6.51-g2","1.6.52-g2"].includes(s?.firmware) && Number($("targetCourse").value) ? "入弯预转 · 打靶后回中" :
+    prepan.checked?"左右交替":"逐次回中";
+  for(const name of ["raceGyro","targetGyro"]){
+    const badge=$(name); badge.hidden=!gyro;
+    if(!gyro)continue;
+    badge.dataset.state=gyro[0];
+    badge.textContent=gyro[0]===2 ? `惯导 ${gyro[1]>0?"+":""}${gyro[1]}°/s` : gyro[0]===1?"静止校零":"惯导离线";
+  }
+  $("mountLabel").textContent=s?.ir_burst && fixed.checked?"按轮程转向接线":front?"原地转向 · 回正接线":fixed.checked?"停车转向并回正":"云台转向";
+  if(fixed.checked && gyro?.[0]!==2) $("startTarget").disabled=true;
+  renderTargetSpeed(s);
+  const busy = changing || !!(s && !s.ready);
+  for(const key of ["targetWait","targetMulti","targetLaps"]) $(key).disabled=busy || !s?.path;
+  const rolling=s?.firmware==="1.6.52-g2";
+  $("targetWait").closest("label").hidden=rolling;
+  if(rolling) {
+    delete $("targetWait").dataset.forced;
+    $("targetWait").checked=fixed.checked || three;
+    $("targetWait").disabled=true;
+    if(!fixed.checked && !three) $("burstHint").textContent="随行单发 · 不停车";
+    renderTargetSpeed(s);
+  } else if(fixed.checked || three) {
+    $("targetWait").disabled=true;
+    if(!$("targetWait").dataset.forced) {
+      $("targetWait").dataset.forced=$("targetWait").checked?"yes":"no";
+      $("targetWait").checked=true;
+    }
+  } else if($("targetWait").dataset.forced) {
+    $("targetWait").checked=$("targetWait").dataset.forced==="yes";
+    delete $("targetWait").dataset.forced;
+    renderTargetSpeed(s);
+  }
+  $("targetLaps").hidden=!$("targetMulti").checked;
+  renderPanAngles(s,ready,fixed.checked);
+  raceMap.setRunning(busy);
+  targetMap.setRunning(busy);
+  $("raceCourse").disabled = $("targetCourse").disabled = busy;
+  $("swapAddr").disabled = $("leftAddr").disabled = $("rightAddr").disabled = !ready;
+  const turnReady=enhanced && gyro?.[0]===2 && s.encoders===3;
+  $("manualSpeed").max=enhanced ? 100 : 38;
+  $("manualSpeed").disabled=!!manual;
+  syncThrottle($("manualSpeed"),$("manualPercent"));
+  $("turnInfo").textContent=turnReady ? (tail?"按住掉头，一轮前进、一轮后退，接近 180° 自动制动。":"按住掉头，最高 38% 油门，接近 180° 自动制动。") : "掉头需要新版固件、双编码器和就绪的惯导。";
+  if(s?.uturn?.[0]){
+    const [side,deg]=s.uturn, turning=s.state==="manual", gap=180-deg;
+    const label=turning?(gyro?.[0]===2?"正在掉头":"惯导复核中"):(notices[s.notice]||"已停止");
+    $("turnInfo").textContent=(side<0?"左转 ":"右转 ")+deg+"° / 180° · "+(gap>=0?"还差 ":"超出 ")+Math.abs(gap)+"° · "+label;
+  }
+  all("[data-motion]").forEach(button => button.disabled = manual ? button!==manual.button :
+    !ready || (Math.abs(Number(button.dataset.motion))===2 && !turnReady));
+  all("[data-servo]").forEach(button => button.disabled = !available() || !s.can_preview || changing);
+  all("[data-fire]").forEach(button => button.disabled = !available() || (!s.ready && s.state !== "preview") || changing);
+  $("learnCourse").disabled = changing || learning;
+  if (page==="settings" && available() && revision===undefined && !$("loadConfig").disabled && Date.now()-configAt>8000)
+    void $("loadConfig").onclick();
+  $("save").disabled = !ready || panBusy || savingConfig || $("loadConfig").disabled;
+  const only=liveOnly(s);
+  $("liveOnly").hidden=!only;
+  $("recordOptions").hidden=only;
+  $("irHistory").hidden=only;
+  if(only)$("trace").checked=false;
+  $("trace").disabled = !ready || only;
+  $("downloadTrace").disabled = !ready || !usingLan;
+  const [missed, interval, inference] = s?.timing ?? [];
+  $("timing").textContent = interval === undefined ? "等待车端采样" :
+    `漏采 ${missed} 次 · 最长控制间隔 ${interval} µs · AI 峰值 ${inference} µs`;
+  $("address").textContent = s?.sta_ip ? "车端地址 " + s.sta_ip : "等待小车联网";
+  $("lan").disabled = !lanEnabled && !s?.sta_ip;
+  $("lan").textContent = !lanEnabled ? "开启低延迟" : usingLan ? "关闭低延迟" : "取消重试";
+  $("raceState").textContent = !paired ? "预览" : states[s?.state] || "待连接";
+  if(liveTrack && competition===1 && enhanced)
+    $("raceState").textContent=(s.drive_v2[2]?"通过补丁":"竞速")+" · "+laps+"/"+goal+" 圈";
+  if(liveTrack && competition===1 && extra && goal && laps>=goal && tail?.[2]>0)
+    $("raceState").textContent="满圈续行 · 剩 "+Math.ceil(tail[2]/10)+" cm";
+  updateTiming(s);
+  $("targetPosition").textContent = competition === 2 && mode === 32 ?
+    ({1:"定位中",2:s.nav?.[0]<0?"反向 · 已定位":"正向 · 已定位",3:"里程推算"}[coursePhase] || "") : "";
+  const raceNav=mode===32 && competition!==2 && Array.isArray(s?.nav);
+  const [heading,confidence,weight]=s?.nav ?? [];
+  const headingLabel=heading<0 ? "反向" : "正向";
+  const navBadge=$("positionState");
+  navBadge.dataset.estimate=String(!!(raceNav && heading && coursePhase===3));
+  navBadge.title=raceNav && heading ? "定位评分 "+confidence+" / 100 · 地图权重 "+weight+"%" : "";
+  navBadge.textContent = raceNav ?
+    (!heading ? "巡线 · 定位中" : headingLabel+" · "+(coursePhase===3 ? "推算" : weight>4 ? "已定位" : "巡线")) :
+    mode === 32 && competition !== 2 ?
+      ({1:"限速定位中",2:s?.map_control ? "已定位 · 地图控制" : "已定位 · 循线辅助",
+        3:"限速重新定位"}[coursePhase] || "等待定位") : (raceSelected() ? "待定位" : "自由巡线");
+  if (sentSpeed && (sentSpeed.epoch !== s?.epoch || sentSpeed.value === s?.requested_speed ||
+          Date.now() - sentSpeed.when > 1000)) sentSpeed = null;
+  if (liveTrack && !desiredSpeed && !speedBusy && !sentSpeed) {
+    $("raceSpeed").value = s.requested_speed ?? s.track_speed;
+
+  }
+  if (ready && !selectedSpeed && s?.requested_speed && !localStorage.getItem("race-speed")) {
+    $("raceSpeed").value = s.requested_speed;
+
+  }
+  updateBendHint(s);
+  showTelemetry(s);
+  $("positionState").dataset.live = $("targetPosition").dataset.live = String(mode===32 && coursePhase===2);
+  $("targetPhase").textContent = competition === 2 && !s.ready ?
+    Math.min(laps+1,goal)+" / "+goal+" 圈 · "+(s.pivot?.[4]?"低速接线":s.imu?.[2] ? (["循迹","接近","制动","车身转向","已发送","车身回正"][phase]||phases[phase]) : s.path?.[5] && [3,4].includes(phase)?"短停":phases[phase]) :
+    ($("targetMulti").checked ? $("targetLaps").value : 1)+" 圈";
+  $("patch").textContent = competition === 2 ? (["—","A · 左","B · 右","C · 直行"][patch] || "—") : "—";
+  $("shots").textContent = competition === 2 ? shots + " / "+2*goal : "—";
+  if(activeTarget && extra && goal && laps>=goal && tail?.[2]>0)
+    $("targetPhase").textContent="满圈续行 · 剩 "+Math.ceil(tail[2]/10)+" cm";
+  else if(ready && extra)
+    $("targetPhase").textContent+=" · 满圈后 +"+extra+" cm";
+  $("targetTime").textContent = competition === 2 ? stamp(elapsed) : "—";
+  $("irSent").textContent = s?.ir_addr ? "FA F1 " + (s.ir_eval===0?"01":"51") + " " + stationHex(s.ir_addr) + " 01" : "—";
+  $("irReceived").textContent = /^(FA F1 )?51 01 01$/.test(s?.ir_rx) ? s.ir_rx+" · 已回执"+(s.ir_ack?.[3]?(s.ir_ack[2]<0?" · 左靶":" · 右靶"):" · 未关联靶位")+" · 不区分对错" : s?.ir_rx || "—";
+  const darkCount = all(".sensor").reduce((sum,_,i) => sum + ((s?.track >> i) & 1),0);
+  $("lineWidth").textContent = s ?
+    "黑线读数 " + darkCount + " 路 · 采用 " + s.line_width + " 路 · 舵量 " + s.steer_pct + "%" : "等待数据";
+  all(".sensor").forEach((node,i) => node.classList.toggle("active", Boolean(s?.track & (1 << i))));
+  $("wheelTicks").textContent = s?.ticks?.join(" / ") ?? "—";
+  $("servoPulse").textContent = s?.servo_read?.map(us => us > 0 ? us + " µs" : "—").join(" / ") ?? "—";
+  const course = selectedLearn();
+  const recordingThis = learning && course && s.position?.[0]===course.id;
+  const [estimated, lapMm] = s?.capture ?? [];
+  $("captureProgress").hidden = !recordingThis || estimated===undefined;
+  if (!$("captureProgress").hidden) {
+    $("captureProgress").textContent = (estimated ? "车端估计 "+estimated+" / 2 圈" : "正在识别首圈")
+      +" · "+(distance/1000).toFixed(1)+" m"+(lapMm?" · 单圈约 "+(lapMm/1000).toFixed(1)+" m":"");
+  }
+  $("pulseCount").textContent = s?.pulse_count ? "· "+s.pulse_count+" 次" : "";
+  $("stages").hidden = !course || !!course.dimensions;
+  $("learnCount").textContent = "已存 " + (course?.learned ?? 0) + " / 2 圈";
+  $("verifyCount").textContent = "已存 " + (course?.validated ?? 0) + " / 2 圈";
+  $("courseStatus").dataset.ready=String(!!course?.verified && !learning && !upload);
+  for (const [id,completed] of [["learnCount",course?.learned],["verifyCount",course?.validated]]) {
+    $(id).parentElement.style.setProperty("--completion", Math.min(100,50*(completed || 0))+"%");
+  }
+  const verify = course?.next_step === "verify";
+  const auto = s?.auto_laps===2;
+  $("learnLap").hidden = !course || (!!course.verified && !auto);
+  $("learnLap").textContent = (course?.verified ? "50% 补录" : verify ? "50% 开始复核" : "30% 开始采集") + (auto ? " · 两圈" : " · 单圈");
+  $("learnLap").disabled = !ready || s?.encoders !== 3 || !course || upload===1;
+  $("removeCourse").hidden=!course;
+  $("removeCourse").disabled = busy || upload===1;
+  showExtras(course,busy || upload===1);
+  $("courseStatus").textContent = recordingThis && estimated!==undefined ? "识别到两圈后自动停车并上传" : learning ? (mode===8?"30% 采集":"50% 复核")+" · "+(distance/1000).toFixed(1)+" m"+(auto?" · 两圈自动停":" · 回到起点点停止") :
+    upload===1 ? "正在上传赛道" : upload===3 ? "本次未入图，未识别到完整双圈或有效读线不足。" :
+    !course ? "请选择或新建赛道" : !auto ? (s?"旧固件需手动停止录制":"等待小车连接") :
+    course.verified ? "已验证 · 补录数据可逐圈选择是否合并" :
+    "从同一直道起点同向发车，两圈后自动停车。";
+  paintNotice();
+}
+
+let autoLan = true, lanGeneration = 0, lanFailures = 0, retryAt = 0, probePending = false;
+let directState, directAt = 0, cloudPending = false, cloudAt = 0;
+function setLan(ip, text) {
+  ++lanGeneration;
+  laneIp = ip;
+  localKey = "";
+  keyAt = 0;
+  lanEnabled = !!ip;
+  usingLan = probePending = false;
+  directState = undefined;
+  directAt = retryAt = lanFailures = 0;
+  $("lanInfo").textContent = text;
+}
+// Only try the board address the paired relay allowed for this document.
+function syncLan(s) {
+  if (!paired || !autoLan || !s?.sta_ip || s.api_version!==2) return;
+  const ip=s.sta_ip;
+  if (ip!==allowedLanAddress) {
+    if (lanEnabled) setLan("", "车端地址变化，已切回服务器。");
+    // A changed address needs a fresh per-document connection policy.
+    // Never interrupt an active run, manual control or unsaved settings.
+    if (!s.ready || s.state!=="idle" || changing || manual || panBusy || savingConfig ||
+        editedFields().length || angleInputs.some(el=>el.dataset.saved!==undefined && el.value!==el.dataset.saved)) {
+      $("lanInfo").textContent="车端地址变化，空闲且设置已保存后自动重连。";
+      return;
+    }
+    try {
+      const last=sessionStorage.getItem("trail-lan-reload");
+      if (last!==ip) {
+        sessionStorage.setItem("trail-lan-reload",ip);
+        location.reload();
+        return;
+      }
+    } catch {}
+    $("lanInfo").textContent="等待服务器更新车端地址，暂用云控。";
+    return;
+  }
+  if (!lanEnabled) {
+    try { sessionStorage.removeItem("trail-lan-reload"); } catch {}
+    setLan(ip,"正在自动直连，请允许浏览器访问本地网络。");
+    void readLan(lanGeneration);
+  }
+  if (s.lan_control && !localKey) void getLanKey();
+}
+function wakeLan() {
+  if (!paired || !autoLan || document.hidden) return;
+  retryAt=checkedAt=0;
+  if (!cloudPending) void readCloud();
+  if (lanEnabled && !probePending) void readLan(lanGeneration);
+}
+window.addEventListener("online",wakeLan);
+window.addEventListener("pageshow",e=>{if(e.persisted)wakeLan()});
+document.addEventListener("visibilitychange",wakeLan);
+async function readLan(generation) {
+  probePending = true;
+  const start = performance.now();
+  try {
+    const direct = await fetch("http://" + laneIp + "/api/lan-status",
+      {cache:"no-store",credentials:"omit",targetAddressSpace:"local",
+       signal:AbortSignal.timeout(usingLan ? 850 : 2500)});
+    if (!direct.ok) throw new Error("HTTP " + direct.status);
+    const s = await direct.json();
+    if (generation !== lanGeneration || !paired) return;
+    if (s.api_version !== 2 || s.sta_ip !== laneIp) {
+      autoLan=false;
+      setLan("", "直连设备不匹配，已切回服务器，请核对地址。");
+      return;
+    }
+    if (!directState && remoteStatus && s.epoch!==remoteStatus.epoch) {
+      localKey="";keyAt=0;
+      checkedAt=0;
+      throw new Error("等待车端同步");
+    }
+    if (s.lan_control && !localKey) void getLanKey();
+    if (directState && directState.epoch!==s.epoch && s.lan_control) {
+      if (((s.epoch-directState.epoch)>>>0)>64) {
+        localKey="";keyAt=0;checkedAt=0;
+        throw new Error("等待车端重新上线");
+      }
+      void getLanKey();
+    }
+    directState = s;
+    directAt = Date.now();
+    lanFailures = 0;
+    $("lanInfo").textContent = "车况直连 · " + Math.round(performance.now()-start) + " ms · " + (localKey && s.lan_control ? "局域网控制" : "服务器控制");
+  } catch (error) {
+    if (generation !== lanGeneration || !paired) return;
+    ++lanFailures;
+    directState = undefined;
+    const wait = Math.min(6000, 180 * 2 ** Math.min(5,lanFailures-1));
+    checkedAt = 0;
+    retryAt = Date.now() + wait;
+    let denied=false;
+    if (error.name==="TypeError" && navigator.permissions) {
+      try {denied=(await navigator.permissions.query({name:"local-network-access"})).state==="denied";} catch {}
+      if (generation!==lanGeneration || !paired) return;
+    }
+    const reason = denied ? "请在本站权限中允许访问本地网络" :
+      error.name === "TimeoutError" ? "直连超时" :
+      error.message.startsWith("HTTP ") ? "车端返回 " + error.message : "直连暂不可用";
+    $("lanInfo").textContent = reason + "，暂用云控并自动重试。" +
+      (lanFailures >= 3 ? "请确认同一 Wi-Fi 及浏览器的本地网络权限。" : "");
+  } finally {
+    if (generation === lanGeneration) probePending = false;
+  }
+}
+async function readCloud() {
+  cloudPending = true;
+  checkedAt = Date.now();
+  try {
+    remoteStatus = await request("/api/status", {timeout:2300});
+    cloudAt = Date.now();
+    syncLan(remoteStatus);
+  } catch(error) {
+    if (error.status===503) cloudAt=0;
+  }
+  finally { cloudPending = false; }
+}
+async function poll() {
+  if (!paired) return;
+  const now = Date.now();
+  if (lanEnabled && !probePending && now >= retryAt) void readLan(lanGeneration);
+  usingLan = !!directState && now - directAt < 1300;
+  if (!cloudPending && now-checkedAt >= (usingLan ? 3200 : 330)) void readCloud();
+  const snapshot = usingLan ? directState : now - cloudAt < 2600 ? remoteStatus : undefined;
+  // During LAN/cloud handover a relay snapshot can predate the last local fix.
+  if(snapshot?.path?.[0] && snapshot.path[0]===latest?.path?.[0] &&
+      snapshot.epoch===latest.epoch && snapshot.path[1]<latest.path[1] && !snapshot.ready){
+    setTimeout(poll,230);
+    return;
+  }
+  if (snapshot && snapshot.api_version !== 2) {
+    // A server restarted before the previous firmware reconnected.
+    location.reload();
+    return;
+  }
+  latest = snapshot;
+  if(snapshot?.firmware && !liveOnly(snapshot) && !restored){
+    restored=true;
+    try{lapBook=JSON.parse(localStorage.getItem(timingKey))}catch{}
+    void restoreTiming();
+  }
+  updateView();
+  const upload = latest?.course?.[3] ?? -1;
+  if ((page === "courses" || page === "race" || page === "target") && (upload !== lastUpload || now - listedAt > 6000)) {
+    lastUpload = upload;
+    void listCourses();
+  }
+  const [mapId, mm, length] = latest?.position ?? [];
+  const activeMap = latest?.task?.[0] === 2 ? targetMap : raceMap;
+  if (latest?.course?.[0] === 32 && mapId) {
+    const select = activeMap === targetMap ? $("targetCourse") : $("raceCourse");
+    if ([...select.options].some(o => Number(o.value) === mapId)) select.value = String(mapId);
+  }
+  for (const view of [raceMap,targetMap]) {
+    if(view===activeMap && latest && latest.state!=="manual") view.record(latest);
+    if (view===targetMap && activeMap===targetMap) view.observe(latest);
+    if (view === activeMap && mapId && latest.course[0] === 32 && length > 0) {
+      void view.load(mapId);
+      const dir=latest.nav?.[0];
+      if (latest.course[1]===2 || dir) view.position(mapId,mm,length,dir||1,latest.course[1]===3);
+      else view.clearPosition();
+    } else if (latest && view!==activeMap) view.clearPosition();
+  }
+  setTimeout(poll, document.hidden ? 2600 : usingLan ? 230 : 370);
+}
+
+function updateBendHint(s) {
+  const hint=$("bendHint");
+  if (!s?.drift) {
+    hint.textContent="仅任务一 · 油门 ≥ 70% 时按弯道和车速修舵配平。";
+    return;
+  }
+  const [source,phase,brakes,exits,rejoins]=s.drift;
+  const result=brakes || exits ? "短刹 "+brakes+" 次"+(exits?" · 回线 "+rejoins+"/"+exits+" 次":"") : "";
+  const live=movingTrack(s);
+  if(live && s.task?.[0]!==1) {
+    hint.textContent="练习巡线不启用甩尾，请选择「开始竞速」。";
+    return;
+  }
+  if(!live && result){
+    hint.textContent="上次竞速 · "+result+"。"+(exits ? "回线以灰度连续居中为准。":"未检测到出线。");
+    return;
+  }
+  if(Number($("raceSpeed").value)<100){
+    hint.textContent="仅任务一 · 70% 至 99% 使用普通甩尾辅助，100% 可按弯道记录短刹内轮。";
+    return;
+  }
+  if(live && source){
+    const stage=["","内轮短刹","外轮驱动","修舵接线"][phase];
+    const mode=["","首圈记录弯道","按首圈记录预判","地图已定位","等待地图定位"][source];
+    const waiting=s.imu?.[0]!==2 ? "等待惯导" : source===1 || source===4 ? "优先保线":"等待弯道";
+    hint.textContent=mode+" · "+(stage || waiting)+(result?" · "+result:"");
+    return;
+  }
+  const route=raceSelected() ? "地图定位后，首圈即可甩尾。" :
+    Number($("raceGoal").value)<2 ? "无图单圈只记录弯道。选 2 圈以上可甩尾。" : "无图首圈记录弯道，第 2 圈起可甩尾。";
+  hint.textContent=route+"竞速油门 100%、内轮降幅 75% 时可短刹。";
+}
+function setSlider(value) {
+  selectedSpeed = true;
+  $("raceSpeed").value = value;
+  syncThrottle($("raceSpeed"),$("racePercent"));
+  updateBendHint(latest);
+  localStorage.setItem("race-speed",value);
+  if (!normalSpeedRun) return;
+  desiredSpeed = {value:Number(value),epoch:latest.epoch};
+  clearTimeout(speedTimer);
+  speedTimer = setTimeout(applySpeed,100);
+}
+async function applySpeed() {
+  if (speedBusy || !desiredSpeed) return;
+  const update = desiredSpeed;
+  desiredSpeed = null;
+  speedBusy = true;
+  try {
+    await command("speed",update.value,0,update.epoch);
+    sentSpeed = {...update,when:Date.now()};
+  }
+  catch (error) { if (movingTrack(latest)) tell(error.message,true); }
+  finally {
+    speedBusy = false;
+    if (desiredSpeed) void applySpeed();
+  }
+}
+$("raceSpeed").addEventListener("input",event => setSlider(event.target.value));
+all("[data-speed]").forEach(button => button.addEventListener("click",() => setSlider(button.dataset.speed)));
+if (localStorage.getItem("race-speed")) setSlider(localStorage.getItem("race-speed"));
+
+async function start(action, value, flags, courseId) {
+  if (!latest?.ready || changing) return;
+  const op = ++operation;
+  const epoch = latest.epoch;
+  changing = true;
+  tell("");
+  updateView();
+  try {
+    if (courseId !== undefined) {
+      const view = action === "target" ? targetMap : raceMap;
+      const selection = flags & 32 ? view.selection(courseId) : String(courseId);
+      await request("/api/course-select",{body:selection});
+    }
+    if (op !== operation) return;
+    await command(action,value,flags,epoch);
+    if (action==="track" && flags & 4) $("trace").checked = false;
+  } catch (error) { if (op === operation) tell(error.message,true); }
+  finally { if (op === operation) { changing = false; updateView(); } }
+}
+$("tail").onchange=()=>{
+  if($("tail").checked)$("differential").checked=true;
+  updateView();
+};
+$("differential").onchange=()=>{
+  if(!$("differential").checked)$("tail").checked=false;
+  updateView();
+};
+function raceStart(action) {
+  const courseId = raceSelected();
+  const trace = action === "track" && !courseId && $("trace").checked;
+  const flags = Number($("differential").checked) + 2 * Number($("ai").checked) +
+                (trace ? 4 : 0) + (courseId ? 32 : 0) + (action==="race" && $("tail").checked && $("differential").checked ? 64 : 0);
+  const v2=action==="race" && latest?.drive_v2;
+  const speed=Number($("raceSpeed").value)+(v2?100*Number($("raceGoal").value):0);
+  const stopFlags=516; // RACE_FULL, independent of legacy saved preferences
+  void start(action,speed,flags+(v2?256+stopFlags:0),courseId || undefined);
+}
+$("startRace").onclick = () => raceStart("race");
+$("startTrack").onclick = () => raceStart("track");
+const targetSpeed=$("targetSpeed");
+let targetTimer,targetPending,targetSending=false,targetSent;
+{
+  const key="raceGoal";
+  const el=$(key), saved=localStorage.getItem(key);
+  if([...el.options].some(o=>o.value===saved))el.value=saved;
+  el.onchange=()=>{
+    localStorage.setItem(key,el.value);
+    updateView();
+  };
+}
+all("[data-cruise]").forEach(button=>button.onclick=()=>{
+  targetSpeed.value=button.dataset.cruise;
+  targetSpeed.oninput();
+});
+function renderTargetSpeed(s){
+  const active=$("target").dataset.running==="true";
+  const pct=!s || (!!s.drive_v2 && (!active || s.drive_v2[1]>0));
+  const unit=pct?"pct":"cms",limit=pct?100:s?.observed?.[7];
+  if(targetSpeed.dataset.unit!==unit){
+    targetSpeed.dataset.unit=unit;
+    targetSpeed.max=limit||53;
+    targetSpeed.min=pct?12:10;
+    targetSpeed.value=localStorage.getItem("target-"+unit)||(pct?70:24);
+    $("targetVelocity").dataset.value="";
+    $("cruiseLabel").textContent=pct?"巡航油门":"巡航速度";
+    $("cruiseQuick").hidden=!pct;
+  }
+  targetSpeed.disabled=changing || !!s && (!limit || (!s.ready && !active));
+  if(limit) targetSpeed.max=limit;
+  const current=pct?s?.drive_v2?.[1]:s?.observed?.[6]/10;
+  if(targetSent && (targetSent.epoch!==s?.epoch || targetSent.value===current || Date.now()-targetSent.when>1700)) targetSent=null;
+  if(active && current && !targetPending && !targetSending && !targetSent && !targetSpeed.matches(":active")) targetSpeed.value=current;
+  syncThrottle(targetSpeed,$("targetVelocity"));
+  for(const button of all("[data-cruise]")){
+    button.disabled=targetSpeed.disabled;
+    button.setAttribute("aria-pressed",String(button.dataset.cruise===targetSpeed.value));
+  }
+  if(active && pct && s?.drive_v2?.[2] && s.map_control){
+    $("targetHint").textContent="白区 · 地图引导";return;
+  }
+  if(active && pct && s?.track_ai && !s.drive_v2?.[2]){
+    $("targetHint").textContent="AI 辅助循迹";return;
+  }
+  if(s?.ir_burst && $("fixedIr").checked){
+    $("targetHint").textContent=s.imu?.[0]!==2?"请保持静止，等待惯导就绪":
+      active ? (s.pivot?.[4]?"直行接线":(["巡线","十字直行","停稳确认","满舵转向","到位停留",s.task?.[5]===2?"右满舵倒车回线":"左满舵回线"][s.task?.[1]]||"巡线"))+" · 航向变化 "+(s.pivot?.[2]??0)+"°":
+      "十字左转补角，双横杠右转 · 陀螺仪回正";
+    return;
+  }
+  if(s?.pivot){
+    const [left,right,yaw,,rejoin]=s.pivot;
+    const state=s.task?.[1];
+    $("targetHint").textContent=s.imu?.[0]!==2?"等待惯导校零，请保持静止":
+      active && rejoin?"低速接线 · 灰度稳定后恢复巡航":
+      active && [3,5].includes(state)?(state===3?"原地转向":"原地回正")+" · 当前 "+yaw+"° · 误差 "+s.imu[3]+"°":
+      active && state===2?"停车确认 · 记录航向和轮程":
+      active && state===4?"计分编码已发送 · 准备回正":
+      active && s.drive_v2?.[2]?"通过补丁 · 保持赛道方向":
+      "左 "+left+"°　右 +"+right+"° · 可在设置中搜索「原地转角」";
+    return;
+  }
+  if(active && s?.drive_v2?.[2]){
+    $("targetHint").textContent=s.map_control?"白区 · 地图引导过弯":"白区 · 保持进入方向";
+    return;
+  }
+  if($("fixedIr").checked){
+    $("targetHint").textContent=s?.imu?.[0]!==2?(active?"惯导复核中":"请平放小车，等待惯导校零"):active && [3,5].includes(s.task[1])?`剩余转角 ${s.imu[3]}°` : "到靶停车 · 车身转向，回正后继续";
+    return;
+  }
+  if(["1.6.50-g2","1.6.51-g2","1.6.52-g2"].includes(s?.firmware) && $("irBurst").checked && s.ir_burst){
+    $("targetHint").textContent="每靶最多三发，收到回执即发车";
+    return;
+  }
+  if(s?.firmware==="1.6.52-g2" && pct && !$("irBurst").checked){
+    $("targetHint").textContent=active ? "常规循迹 · 航向修正" : "单发不停 · 靶区和白区用常规循迹与航向修正";
+    return;
+  }
+  const pause=active ? s?.path?.[5] : $("targetWait").checked;
+  $("targetHint").textContent=s&&!limit?"当前固件不支持任务调速":pause?"到位短停 · 按标定速度转动":pct?"随行快转 · 白区保持巡航油门":`识别横杠后半速通行 · ${targetSpeed.value/2} cm/s`;
+}
+for(const id of ["fixedIr","irBurst","prepan","targetWait","targetMulti","targetLaps"]) $(id).onchange=()=>updateView();
+async function sendTargetSpeed(){
+  if(targetSending || !targetPending) return;
+  const update=targetPending;
+  targetPending=null;
+  if(latest?.epoch!==update.epoch || latest?.task?.[0]!==2 || latest.ready) return;
+  targetSending=true;
+  try {
+    await command("speed",update.value,update.kind,update.epoch);
+    targetSent={...update,when:Date.now()};
+  } catch(error){if(latest?.epoch===update.epoch)tell(error.message,true)}
+  finally {targetSending=false;if(targetPending)void sendTargetSpeed()}
+}
+targetSpeed.oninput=()=>{
+  localStorage.setItem("target-"+targetSpeed.dataset.unit,targetSpeed.value);
+  if($("target").dataset.running==="true" && latest?.observed?.[7]){
+    targetPending={epoch:latest.epoch,value:targetSpeed.valueAsNumber,kind:targetSpeed.dataset.unit==="pct"?3:2};
+    clearTimeout(targetTimer);
+    targetTimer=setTimeout(sendTargetSpeed,100);
+  }
+  renderTargetSpeed(latest);
+};
+$("startTarget").onclick = () => {
+  const id = Number($("targetCourse").value);
+  const speed=latest?.drive_v2 ? 2*targetSpeed.valueAsNumber : latest?.observed?.[7] ? 10*targetSpeed.valueAsNumber : 0;
+  const fixed=!!latest?.pivot || $("fixedIr").checked;
+  if(fixed && latest?.imu?.[0]!==2)return tell("请等待惯导就绪",true);
+  const options=latest?.path ? (fixed?128:(latest.firmware==="1.6.52-g2" ? ($("irBurst").checked ? 64:0) : $("targetWait").checked?64:0))+($("targetMulti").checked?Number($("targetLaps").value)-1:0) : 0;
+  const repeat=latest?.ir_burst && $("irBurst").checked ? 512 : 0;
+  const prepan=!fixed && latest?.drive_v2 && Array.isArray(latest.prepan) && $("prepan").checked ? 8 : 0;
+  const left=Number($("leftAddr").value),right=Number($("rightAddr").value);
+  if(!latest?.ir_codes_v2 && left===right)return tell("当前固件尚不支持左右相同发送码，请先更新固件",true);
+  const payload=latest?.ir_codes_v2 ? 1000+4*targetSpeed.valueAsNumber+2*(left-1)+(right-1) : speed+left;
+  void start("target",payload,options+repeat+prepan+(id ? 32 : 0)+(latest?.drive_v2 ? 256 : 0),id || undefined);
+};
+const setAddresses = (left,right) => {
+  $("leftAddr").value = left;
+  $("rightAddr").value = right;
+  localStorage.setItem("left-address",left);
+  localStorage.setItem("right-address",right);
+};
+const savedLeft=Number(localStorage.getItem("left-address"))===2?2:1;
+setAddresses(savedLeft,localStorage.getItem("right-address")===null?3-savedLeft:Number(localStorage.getItem("right-address"))===1?1:2);
+$("swapAddr").onclick = () => setAddresses(Number($("rightAddr").value),Number($("leftAddr").value));
+$("toCourses").onclick = () => buttons.find(button=>button.dataset.page==="courses").click();
+$("leftAddr").onchange = $("rightAddr").onchange = () => setAddresses(Number($("leftAddr").value),Number($("rightAddr").value));
+
+async function loadIrHistory() {
+  const host=$("irHistoryRows");
+  try {
+    const rows=await request("/api/ir-events");
+    host.replaceChildren();
+    if(!rows.length){host.textContent="暂无记录。试跑后的发送与回执将保存在服务器。";return}
+    const labels={ir_begin:"开始发送",ir_ack:"收到回执",ir_rx:"串口数据",ir_end:"发送结束"};
+    for(const row of rows.slice(0,60)) {
+      const item=document.createElement("p");
+      const side=row.side<0?"左靶":row.side>0?"右靶":"靶位未知";
+      const at=new Date(row.server_received_unix_ms).toLocaleString();
+      const raw=row.event==="ir_end"?(row.bound?"本次已回执":"本次未收到回执"):row.raw;
+      item.textContent=at+" 入库 · 车端 "+(row.ms/1000).toFixed(3)+" s · "+
+        side+" · 第 "+row.lap+" 圈 · "+(labels[row.event]||row.event)+" "+
+        String(row.addr).padStart(2,"0")+" "+raw+
+        (row.event==="ir_ack"&&!row.bound?" · 未关联当前发送":"");
+      host.append(item);
+    }
+  } catch(error){host.textContent=error.message}
+}
+$("refreshIr").onclick=loadIrHistory;
+$("irHistory").ontoggle=()=>{if($("irHistory").open)void loadIrHistory()};
+
+async function stopCar() {
+  const op = ++operation;
+  clearTimeout(targetTimer);
+  targetPending=targetSent=null;
+  clearTimeout(speedTimer);
+  desiredSpeed = null;
+  changing = true;
+  tell("");
+  updateView();
+  try { await command("stop"); }
+  catch (error) { tell(error.message,true); }
+  finally { if (op === operation) { changing = false; updateView(); } }
+}
+$("stop").onclick = () => manual ? finishManual() : stopCar();
+
+function keepManual(active) {
+  if (manual !== active) return;
+  void command("keep",0,0,active.epoch).catch(() => {});
+  active.keep = setTimeout(() => keepManual(active),250);
+}
+function startManual(button) {
+  if (manual || !latest?.ready || changing || button.disabled) return;
+  const active = {button,epoch:latest.epoch,keep:0};
+  manual = active;
+  $("manualSpeed").disabled=true;
+  button.classList.add("held");
+  const duty = Number($("manualSpeed").value) * (button.hasAttribute("data-reverse") ? -1 : 1);
+  void command("move",duty,Number(button.dataset.motion),active.epoch)
+    .catch(error => { if (manual === active) { finishManual(); tell(error.message,true); } });
+  // Renewal uses the same epoch and route. Don't wait two WAN round trips.
+  active.keep = setTimeout(() => keepManual(active),200);
+}
+function finishManual(quiet = false) {
+  if (!manual) return;
+  clearTimeout(manual.keep);
+  manual.button.classList.remove("held");
+  manual = null;
+  $("manualSpeed").disabled=false;
+  void command("stop").catch(error => { if (!quiet) tell(error.message,true); });
+}
+const pad = document.querySelector("#manual .pad");
+for (const type of ["selectstart","contextmenu","dragstart","touchstart"]) {
+  pad.addEventListener(type, event => {
+    if (event.cancelable) event.preventDefault();
+  },{passive:false});
+}
+all("[data-motion]").forEach(button => {
+  button.oncontextmenu = event => event.preventDefault();
+  button.ondragstart = event => event.preventDefault();
+  button.onpointerdown = event => {
+    if (event.button !== 0 || !event.isPrimary || manual) return;
+    event.preventDefault();
+    window.getSelection()?.removeAllRanges();
+    button.setPointerCapture(event.pointerId);
+    startManual(button);
+    if (manual?.button===button) manual.pointer=event.pointerId;
+  };
+  for (const event of ["pointerup","pointercancel","lostpointercapture"]) {
+    button.addEventListener(event,e => {
+      if (manual?.button===button && manual.pointer===e.pointerId) finishManual();
+    });
+  }
+  button.onkeydown = event => {
+    if (event.key === " " || event.key === "Enter") {
+      event.preventDefault();
+      if (!event.repeat) startManual(button);
+    }
+  };
+  button.onkeyup = event => { if (event.key === " " || event.key === "Enter") finishManual(); };
+  button.onblur = () => { if (manual?.button === button) finishManual(); };
+});
+document.addEventListener("visibilitychange",() => { if (document.hidden && manual) finishManual(true); });
+window.addEventListener("blur",() => { if (manual) finishManual(true); });
+window.addEventListener("pagehide",() => { if (manual) finishManual(true); });
+$("manualSpeed").oninput = () => syncThrottle($("manualSpeed"),$("manualPercent"));
+$("manualSpeed").oninput();
+
+all("[data-servo]").forEach(button => button.onclick = async () => {
+  const [axis,value] = button.dataset.servo.split(",");
+  try { await command(axis,value,0); } catch (error) { tell(error.message,true); }
+});
+all("[data-fire]").forEach(button => button.onclick = async () => {
+  try { await command("ir",button.dataset.fire,0); } catch (error) { tell(error.message,true); }
+});
+
+async function listCourses(selectId) {
+  listedAt = Date.now();
+  try {
+    const list = await request("/api/courses");
+    list.sort((a,b)=>Number(b.id===12)-Number(a.id===12));
+    if (JSON.stringify(list) === JSON.stringify(courses) && !selectId) return;
+    courses = list;
+    for (const [id,first] of [["raceCourse","不使用赛道"],["targetCourse","不使用赛道"],["learnCourse","选择赛道"]]) {
+      const select = $(id);
+      const previous = id === "learnCourse" && selectId ? selectId : Number(select.value) ||
+        (id === "learnCourse" ? 0 : Number(localStorage.getItem(id === "raceCourse" ? "race-course" : "target-course")));
+      const options = list.filter(course => id === "learnCourse" || course.verified);
+      select.replaceChildren(new Option(first,0),...options.map(course =>
+        new Option(course.name + (course.length_mm ? " · " + (course.length_mm / 1000).toFixed(1) + " m" : ""),course.id)));
+      select.value = options.some(course => course.id === previous) ? previous : 0;
+    }
+    updateView();
+    refreshMaps(true);
+  } catch { /* The current list stays available while the server reconnects. */ }
+}
+$("raceCourse").onchange = () => { localStorage.setItem("race-course",raceSelected()); updateBendHint(latest); refreshMaps(); };
+$("targetCourse").onchange = () => { localStorage.setItem("target-course",$("targetCourse").value); refreshMaps(); };
+$("learnCourse").onchange = () => { updateView(); refreshMaps(); };
+$("learnLap").onclick = () => {
+  const c = selectedLearn();
+  if (c && (!c.verified || latest?.auto_laps===2)) {
+    const verify = c.verified || c.next_step === "verify";
+    const options=Number($("differential").checked)+2*Number($("ai").checked);
+    void start("track",verify ? 50 : 30,(verify ? 16 : 8)+options,c.id);
+  }
+};
+async function manageCourse(id,action,extra) {
+  if(changing || (latest && !latest.ready))return;
+  changing=true;updateView();
+  try {
+    await request("/api/course-manage/"+id,{json:true,body:JSON.stringify({action,extra})});
+    if(action==="delete") {
+      for(const key of ["race-course","target-course"]) if(Number(localStorage.getItem(key))===id)localStorage.removeItem(key);
+      $("learnCourse").value="0";
+    }
+    await listCourses(action==="delete"?0:id);
+    tell(action==="include"?"已重新合并赛道":action==="discard"?"本圈不计入":"已删除赛道");
+  } catch(e){tell(e.message,true);}
+  finally{changing=false;updateView();}
+}
+$("removeCourse").onclick=()=>{
+  const c=selectedLearn();
+  if(c && confirm("删除赛道「"+c.name+"」及其地图和记录？")) void manageCourse(c.id,"delete");
+};
+function showExtras(c,busy) {
+  const node=$("courseExtras");
+  const key=JSON.stringify([c?.id,c?.extras]);
+  if(node.dataset.key!==key) {
+    node.dataset.key=key;node.replaceChildren();
+    (c?.extras||[]).forEach((item,i)=>{
+      const row=document.createElement("div");row.className="row";
+      const name=document.createElement("span");
+      name.textContent="补录 "+item.id+" · 见线 "+item.quality+"%";
+      row.append(name);
+      for (const [action,text] of [["include","合并"],["discard","不计入"]]) {
+        const button=document.createElement("button");
+        button.type="button";button.textContent=text;
+        button.onclick=()=>manageCourse(c.id,action,item.id); row.append(button);
+      }
+      node.append(row);
+    });
+  }
+  node.querySelectorAll("button").forEach(b=>b.disabled=busy);
+}
+$("newCourse").onsubmit = async event => {
+  event.preventDefault();
+  const inputs = ["longStraight","shortStraight","radius"].map(key => $(key).value);
+  if (inputs.some(Boolean) && !inputs.every(Boolean)) return tell("请填全三个尺寸，或全部留空。",true);
+  const submit = event.submitter;
+  submit.disabled = true;
+  try {
+    const created = await request("/api/courses",{json:true,
+      body:JSON.stringify({name:$("courseName").value,dimensions:inputs.every(Boolean) ? inputs.map(Number) : null})});
+    event.target.reset();
+    await listCourses(created.id);
+    tell("赛道已创建");
+  } catch (error) { tell(error.message,true); }
+  finally { submit.disabled = false; }
+};
+
+const metres = mm => (mm / 1000).toFixed(2) + " m";
+const patchNames = {"?":"类型待定", A:"A · 左", B:"B · 右", C:"C · 白区"};
+const wrap = (x, length) => (x % length + length) % length;
+
+function canvasMap(prefix) {
+  const canvas = $(prefix+"Map"), empty = $(prefix+"Empty"), editor = $(prefix+"Editor");
+  const context = canvas.getContext("2d");
+  const rotate=document.createElement("button");
+  rotate.className="rotate-map";
+  rotate.type="button";
+  rotate.hidden=true;
+  rotate.title="顺时针旋转地图 90°";
+  rotate.setAttribute("aria-label",rotate.title);
+  // Lucide rotate-cw, shared with the existing inline icon style.
+  rotate.innerHTML='<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9 9 9 0 0 1 6.74 3.03L21 8"/><path d="M21 3v5h-5"/></svg>';
+  canvas.closest(".map-card").querySelector(".map-tools .expand").before(rotate);
+  const viewKey=()=>"map-landscape-"+id;
+  function orientation(){
+    const saved=localStorage.getItem(viewKey());
+    if(saved!==null) return Number(saved)&3;
+    if(!map?.points?.length) return 0;
+    const longest=map.sections.filter(s=>!s.radius_mm).sort((a,b)=>b.length_mm-a.length_mm)[0];
+    if(!longest) return map.span_mm[0]>=map.span_mm[1]?0:1;
+    const pt=mm=>map.points[Math.floor(wrap(mm,map.length_mm)*(map.points.length-1)/map.length_mm)];
+    const [x,y]=pt(longest.start_mm),[u,v]=pt(longest.start_mm+longest.length_mm);
+    const turn=Math.abs(u-x)>=Math.abs(v-y)?0:1;
+    const [sx,sy]=pt(0);
+    const ys=map.points.map(p=>turn?p[0]:p[1]);
+    return turn+((turn?sx:sy)<(Math.max(...ys)+Math.min(...ys))/2?2:0);
+  }
+  rotate.onclick=()=>{
+    if (!map || pointer!=null) return;
+    localStorage.setItem(viewKey(),(orientation()+1)%4);
+    window.dispatchEvent(new Event("course-view-changed"));
+  };
+  window.addEventListener("course-view-changed",()=>{screen=[];schedule()});
+  const isTarget = prefix === "target";
+  let id = 0, map, fetching = 0, dot, anim = 0, screen = [];
+  let direction=1, estimated=false, observations=[], observationRun, anchor;
+  const colors=["#1c58ca","#b84324","#007860"];
+  let pathRun, trail=[], finish=-1, lastFix, activeLap=0, showPath=false;
+  let fitted, fitAt=0, fitPending=false, finalAttempts=0, candidate;
+  // A partial fourth turn can briefly fit a different perimeter. Use the
+  // same accepted period for timing and display, waiting for more travel.
+  function stableFit(next,ready){
+    if(!next.period){candidate=undefined;return fitted?.period?null:next}
+    if(next.period===fitted?.period){
+      candidate=undefined;
+      if(Math.cos((next.points[0][3]-fitted.points[0][3])/1000)<0)return null;
+      return next;
+    }
+    if(!candidate || Math.abs(candidate.period-next.period)>next.period*.035)
+      candidate={period:next.period,at:next.source};
+    const distance=next.source-candidate.at;
+    const changing=!!fitted?.period;
+    const known=courses.some(c=>c.verified && Math.abs(c.length_mm-next.period)<next.period*.025);
+    const minTravel=known?1200:Math.max(2000,next.period*.24);
+    if(next.source<next.period || (!ready && next.source<next.period*1.28 &&
+      distance<minTravel))return null;
+    if(changing && !ready && distance<2000)return null;
+    candidate=undefined;
+    return next;
+  }
+  async function refreshFit(run,ready){
+    if((!showPath && isTarget) || fitPending || Date.now()<fitAt || (ready && finalAttempts>=3))return;
+    fitAt=Date.now()+950;
+    fitPending=true;
+    if(ready)finalAttempts++;
+    try {
+      // Direct LAN polling and control never wait for the cloud overlay.
+      const reply=await request("/api/live-fit",{timeout:2200});
+      if(pathRun!==run || reply?.run!==run || reply.source<(fitted?.source||0))return;
+      const next=showPath && reply.points?.length ? stableFit(reply,ready) : null;
+      if(!isTarget && latest?.path?.[0]===run)
+        updateTiming(latest,{times:reply.times,period:next?.period||fitted?.period});
+      if(!next){if(candidate && !fitted?.period)schedule();return}
+      fitted=next;
+      schedule();
+    }catch{}finally{fitPending=false}
+  }
+  const caption=document.createElement("span");
+  caption.className="trail-caption";
+  caption.hidden=true;
+  canvas.parentNode.append(caption);
+  function patchGlyph(item,x,y,angle,w,h){
+    const {index,dir=1,number}=item;
+    const c=context;
+    c.save();
+    c.translate(x,y);c.rotate(angle);
+    const factor=Math.min(.8,Math.max(.52,Math.min(w,h)/530));c.scale(factor,factor);
+    c.fillStyle="white";c.strokeStyle=index>=2?"#ed4051":"#a5b9d4";
+    c.lineWidth=1.4;
+    c.beginPath();c.roundRect(-13,-13,26,26,4);c.fill();c.stroke();
+    c.fillStyle="#172842";
+    if(index===0){c.fillRect(-13,-2,26,4);c.fillRect(-2,-11,4,22)}
+    if(index===1){
+      c.fillRect(-13,-2,7,4);c.fillRect(6,-2,7,4);
+      for(const dx of [-8,4]) c.fillRect(dx,-11,4,22);
+    }
+    if(index>=2){
+      c.fillStyle="#f04455";c.fillRect(-10,-11,20,22);
+      c.fillStyle="white";
+      if(index===2)c.fillRect(-3,-10,6,20);
+      else for(let a=0;a<4;a++)for(let b=0;b<4;b++)if((a+b)%2)c.fillRect(a*5-10,b*5-10,5,5);
+    }
+    c.restore();
+    if(index>1)return;
+    const side=(index===0?-1:1)*dir;
+    const offset=46*factor;
+    const tx=Math.max(15,Math.min(w-15,x-Math.sin(angle)*side*offset));
+    const ty=Math.max(14,Math.min(h-17,y+Math.cos(angle)*side*offset));
+    c.save();c.strokeStyle=colors[index];c.lineWidth=1.6;
+    c.beginPath();c.moveTo(x+(tx-x)*.32,y+(ty-y)*.32);c.lineTo(tx,ty);c.stroke();
+    c.translate(tx,ty);c.scale(factor,factor);
+    c.fillStyle="#536277";c.fillRect(-2,9,4,10);c.fillRect(-10,17,20,3);
+    for(const [radius,color] of [[16,"#233349"],[14,"white"],[11,"#253b52"],[8,"#2b81c4"],[5,"#db3b43"],[2,"#f5bf42"]]){
+      c.beginPath();c.arc(0,0,radius,0,Math.PI*2);c.fillStyle=color;c.fill();
+    }
+    c.fillStyle=colors[index];c.beginPath();c.arc(12,-11,8,0,Math.PI*2);c.fill();
+    c.fillStyle="white";c.font="bold 11px Arial";c.textAlign="center";c.textBaseline="middle";c.fillText(number,12,-11);
+    c.restore();
+  }
+  function observedPins(w,h) {
+    if (editing()) return;
+    for (const item of observations) {
+      if (item.mm==null || item.id!==id) continue;
+      patchGlyph(item,...at(item.mm),w,h);
+    }
+    if(finish>=0 && lastFix?.id===id)
+      patchGlyph({index:3},...at(wrap(lastFix.mm+lastFix.dir*(finish-lastFix.distance),map.length_mm)),w,h);
+  }
+  let draftOnly=false, dragFrom;
+  let marks, dirty = false, saving = false, running = false, selected = -1, pointer;
+  function schedule() { if (!anim) anim = requestAnimationFrame(draw); }
+  function at(mm) {
+    const index = wrap(mm,map.length_mm) / map.length_mm * (screen.length-1);
+    const i = Math.floor(index);
+    const [x,y] = screen[i], [u,v] = screen[i+1];
+    return [x + (index-i)*(u-x), y + (index-i)*(v-y), Math.atan2(v-y,u-x)];
+  }
+  function bottomStraight() {
+    const straights = map.sections.filter(s => !s.radius_mm);
+    if (!screen.length) return;
+    const horizontal = straights.filter(s => s.length_mm >= 400 &&
+      Math.abs(Math.sin(at(s.start_mm+s.length_mm/2)[2])) < .7);
+    return (horizontal.length ? horizontal : straights).sort((a,b) => {
+      const y = s => at(s.start_mm + s.length_mm/2)[1];
+      return (b.length_mm - a.length_mm) / map.length_mm + (y(b)-y(a))/canvas.clientHeight;
+    })[0];
+  }
+  function showInfo() {
+    const info = $(prefix+"Info");
+    info.replaceChildren();
+    if (prefix === "course") {
+      $("mapSource").textContent = ({draft:"尺寸草图",observed:"实测待验证",verified:"实测已验证"})[map?.source] ?? "";
+      $("courseDetails").replaceChildren();
+    }
+    if (!map?.points?.length) return;
+    const span = map.span_mm.map(mm => (mm/1000).toFixed(2)).join(" × ");
+    const widths = map.widths.filter(Boolean);
+    const length = document.createElement("strong");
+    length.textContent = "周长 " + metres(map.length_mm);
+    const size = document.createElement("span");
+    size.textContent = span + " m";
+    info.append(length,size);
+    if (widths.length) {
+      const width = document.createElement("span");
+      const lo = Math.min(...widths), hi = Math.max(...widths);
+      width.textContent = "黑线 " + (lo === hi ? lo : lo + "–" + hi) + " 路";
+      info.append(width);
+    }
+    if (prefix === "course") {
+      const list = document.createElement("ol");
+      for (const section of map.sections) {
+        const item = document.createElement("li");
+        item.textContent = section.radius_mm ? "弧长 " + metres(section.length_mm) +
+          " · 等效半径 " + metres(section.radius_mm) : "直道 " + metres(section.length_mm);
+        list.append(item);
+      }
+      $("courseDetails").append(list);
+    }
+  }
+  const pins={"起":"#007960",A:"#2358bd",B:"#aa451c",C:"#7040ad"};
+  function straightCenters(){
+    return map.sections.filter(s=>!s.radius_mm && s.length_mm>=260).map(s=>({
+      mm:wrap(Math.round(s.start_mm+s.length_mm/2),map.length_mm),
+      range:Math.min(145,s.length_mm*.22)
+    }));
+  }
+  function snap(mm){
+    const n=map.length_mm;
+    return straightCenters().find(s=>Math.abs(wrap(mm-s.mm+n/2,n)-n/2)<=s.range)?.mm??mm;
+  }
+  function centerPlan(reset){
+    const n=map.length_mm, turn=orientation();
+    const pts=map.points.map(([x,y])=>turn===1?[-y,x]:turn===2?[-x,-y]:turn===3?[y,-x]:[x,y]);
+    const points=straightCenters().map(s=>s.mm);
+    const position=mm=>pts[Math.round(mm/n*(pts.length-1))];
+    const used=reset?[]:[marks.start,...marks.patches.map(p=>p.mm)].filter(x=>x!=null);
+    const available=x=>used.every(y=>Math.abs(wrap(x-y+n/2,n)-n/2)>Math.min(440,n*.1));
+    function take(axis,sign){
+      const rank=(a,b)=>sign*(position(b)[axis]-position(a)[axis]);
+      const mm=points.filter(available).sort(rank)[0] ??
+        pts.slice(0,-1).map((_,i)=>Math.floor(i*n/(pts.length-1))).filter(available).sort(rank)[0];
+      used.push(mm);
+      return mm;
+    }
+    if(reset)marks.patches=[];
+    if(reset || marks.start==null)marks.start=take(1,1);
+    for(const [kind,axis,sign] of [["A",0,1],["B",0,-1],["C",1,-1]]){
+      if(marks.patches.length<3 && !marks.patches.some(p=>p.kind===kind))
+        marks.patches.push({kind,mm:take(axis,sign)});
+    }
+    selected=-1;
+  }
+  function editing() {
+    return editor && editor.firstElementChild?.open && !running && !saving;
+  }
+  function selectHandle(index) {
+    selected = index;
+    editor.querySelectorAll("[data-handle]").forEach(button =>
+      button.setAttribute("aria-pressed",String(+button.dataset.handle === index)));
+    schedule();
+  }
+  function renderEditor(open = false) {
+    if (!editor) return;
+    editor.replaceChildren();
+    canvas.classList.remove("editing");
+    if (map?.source !== "verified") return;
+    const detail = document.createElement("details");
+    detail.className = "editor";
+    detail.open = isTarget || open;
+    canvas.classList.toggle("editing",detail.open && !running && !saving);
+    detail.ontoggle = () => {
+      canvas.classList.toggle("editing",editing());
+      schedule();
+    };
+    const summary = document.createElement("summary");
+    const start = marks.start === null ? "自动定位" : "起点 " + metres(marks.start);
+    summary.textContent = start + (isTarget ? " · 预标 " + marks.patches.length + " 处" : "") +
+      (dirty ? " · 待保存" : " · 编辑");
+    if(isTarget) summary.textContent=dirty?"位置待保存":"标记位置";
+    detail.append(summary);
+    const help = document.createElement("p");
+    help.className = "hint";
+    help.textContent = "选择标记后点赛道，或直接拖动标记。";
+    if(isTarget) help.textContent="拖到直道中间自动居中，两个补丁叠放可交换位置。";
+    detail.append(help);
+    function row() {
+      const el = document.createElement("div");
+      el.className = "row";
+      detail.append(el);
+      return el;
+    }
+    function button(parent,text,action) {
+      const el = document.createElement("button");
+      el.type = "button";
+      el.textContent = text;
+      el.onclick = action;
+      el.disabled = saving;
+      parent.append(el);
+      return el;
+    }
+    function replaceStart(mm) {
+      marks.start = mm;
+      selected = -1;
+      changed();
+    }
+    const presets = row();
+    if(isTarget){
+      for(const h of handles()){
+        const el=button(presets, h.i<0?"起点":h.label==="C"?"C 白区":h.label==="A"?"A 单杠":h.label==="B"?"B 双杠":h.label,
+          ()=>selectHandle(h.i));
+        el.dataset.handle=h.i;
+        el.style.setProperty("--pin",pins[h.label]||"#465e80");
+        el.title=metres(h.mm);
+        el.setAttribute("aria-label",el.textContent+" "+el.title);
+      }
+      if(marks.patches.some(p=>p.kind==="?")){
+        for(const [i,p] of marks.patches.entries())if(p.kind==="?"){
+          const kind=document.createElement("select");
+          kind.setAttribute("aria-label","补丁 "+(i+1)+" 类型");
+          for(const [key,label] of Object.entries(patchNames))
+            if(key==="?" || !marks.patches.some(x=>x.kind===key))kind.add(new Option(label,key));
+          kind.onchange=()=>{p.kind=kind.value;changed()};
+          kind.disabled=saving;
+          detail.append(kind);
+        }
+      }
+    }else{
+    button(presets,"起点",() => selectHandle(-1)).dataset.handle = -1;
+    for (const [name,ratio] of [["出弯",.06],["正中",.5],["入弯",.94]]) {
+      button(presets,name,() => {
+        const section = bottomStraight();
+        if (!section) return tell("未识别到直道，请手动点选起点",true);
+        replaceStart(wrap(Math.round(section.start_mm+section.length_mm*ratio),map.length_mm));
+      });
+    }
+    button(presets,"清除起点",() => replaceStart(null));
+    }
+    const actions = row();
+    if(isTarget)button(actions,"四边居中",()=>{centerPlan(true);changed()});
+    button(actions,"重新载入",() => { dirty = false; void view.load(id,true); });
+    const save = button(actions,saving ? "保存中" : "保存标记",async () => {
+      saving = true;
+      const current = id;
+      renderEditor(true);
+      try {
+        const result = await request("/api/course-marks/"+current,{json:true,body:JSON.stringify(marks)});
+        if (id === current) {
+          marks = map.marks = result;
+          dirty = false;
+          tell("赛道标记已保存");
+        }
+        const other = isTarget ? raceMap : targetMap;
+        other.refreshSaved(current);
+      } catch (error) { tell(error.message,true); }
+      finally { saving = false; renderEditor(dirty); schedule(); }
+    });
+    save.className = "primary";
+    save.disabled = saving || !dirty;
+    editor.append(detail);
+    editor.hidden = running;
+    selectHandle(selected);
+  }
+  function changed() {
+    draftOnly=false;
+    dirty = true;
+    renderEditor(true);
+  }
+  function handles() {
+    const list = marks.start === null ? [] : [{mm:marks.start, label:"起", i:-1}];
+    if (isTarget) marks.patches.forEach((patch,i) =>
+      list.push({mm:patch.mm, label:patch.kind === "?" ? String(i+1) : patch.kind,i}));
+    return list;
+  }
+  function pointerPosition(event) {
+    const rect = canvas.getBoundingClientRect();
+    return [event.clientX-rect.left,event.clientY-rect.top];
+  }
+  function moveHandle(event) {
+    if (pointer !== event.pointerId || !editing()) return;
+    const [x,y] = pointerPosition(event);
+    let best = Infinity, position;
+    for (let i = 0; i < screen.length-1; ++i) {
+      const [ax,ay] = screen[i], [bx,by] = screen[i+1];
+      const dx = bx-ax, dy = by-ay;
+      const t = Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy || 1)));
+      const distance = Math.hypot(ax+t*dx-x,ay+t*dy-y);
+      if (distance < best) { best = distance; position = i+t; }
+    }
+    if (best > 50) return;
+    let mm = wrap(Math.round(position/(screen.length-1)*map.length_mm),map.length_mm);
+    if(isTarget)mm=snap(mm);
+    if (selected < 0) marks.start = mm;
+    else marks.patches[selected].mm = mm;
+    draftOnly=false;
+    dirty = true;
+    schedule();
+  }
+  canvas.onpointerdown = event => {
+    if (!editing() || !screen.length || !event.isPrimary) return;
+    pointer = event.pointerId;
+    canvas.setPointerCapture(pointer);
+    const [x,y] = pointerPosition(event);
+    const hits = handles().map(h => {
+      const [u,v] = at(h.mm);
+      return {i:h.i,d:Math.hypot(x-u,y-v)};
+    }).sort((a,b) => a.d-b.d);
+    if (hits[0]?.d < (isTarget?24:18)) {
+      const active = hits.find(hit => hit.i === selected && hit.d < 12);
+      selectHandle(active?.i ?? hits[0].i);
+    }
+    dragFrom=isTarget && selected>=0 ? marks.patches[selected].mm : undefined;
+    if (!(hits[0]?.d < (isTarget?24:18))) moveHandle(event);
+  };
+  canvas.onpointermove = moveHandle;
+  canvas.onlostpointercapture = event => {
+    if (event.pointerId !== pointer) return;
+    pointer=undefined;
+    if(editing() && dragFrom!=null && selected>=0 && marks.patches[selected].mm!==dragFrom){
+      const here=marks.patches[selected], n=map.length_mm;
+      const other=marks.patches.find(p=>p!==here && Math.abs(wrap(p.mm-here.mm+n/2,n)-n/2)<105);
+      if(other){here.mm=other.mm;other.mm=dragFrom}
+    }
+    dragFrom=undefined;
+    renderEditor(true);
+  };
+  // A single movable SVG. No trail pixels or secondary drawing surface.
+  const pointerNode=document.createElement("div");
+  pointerNode.className="nav-pointer";
+  pointerNode.setAttribute("aria-hidden","true");
+  pointerNode.hidden=true;
+  pointerNode.innerHTML='<svg viewBox="-17 -17 34 34" aria-hidden="true"><path d="M14 0 -10.5 -10.5 -6.5 0 -10.5 10.5Z" fill="currentColor" stroke="#061323" stroke-width="5" stroke-linejoin="round"/><path d="M14 0 -10.5 -10.5 -6.5 0 -10.5 10.5Z" fill="currentColor" stroke="white" stroke-width="2.2" stroke-linejoin="round"/><path d="M11 0 -6.5 0 -8.5 8.4Z" fill="#003649" opacity=".26"/></svg>';
+  canvas.after(pointerNode);
+  let pointerW=0,pointerH=0;
+
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+  let motionFrame=0, pose, motion, stepMs=300, lastPacket=0, lastMark;
+  function resetCar(){
+    cancelAnimationFrame(motionFrame);motionFrame=0;
+    pose=motion=lastMark=undefined;
+    lastPacket=0;
+    pointerNode.hidden=true;
+  }
+  function renderCar(now){
+    motionFrame=0;
+    if(!motion)return;
+    const {from,to,at,duration,coast,follow}=motion;
+    const t=Math.min(1,Math.max(0,(now-at)/duration));
+    pose=follow?follow(t):[from[0]+(to[0]-from[0])*t,from[1]+(to[1]-from[1])*t,
+      from[2]+Math.atan2(Math.sin(to[2]-from[2]),Math.cos(to[2]-from[2]))*t];
+    const [x,y,a]=pose;
+    pointerNode.style.transform="translate3d("+x+"px,"+y+"px,0) rotate("+a+"rad)";
+    pointerNode.hidden=false;
+    if(t<1&&!document.hidden)motionFrame=requestAnimationFrame(renderCar);
+  }
+  function drawCar(x,y,angle,coast,mark,locate){
+    const now=performance.now(), prev=motion;
+    const resized=pointerW!==canvas.clientWidth||pointerH!==canvas.clientHeight;
+    pointerW=canvas.clientWidth;pointerH=canvas.clientHeight;
+    pointerNode.classList.toggle("coast",!!coast);
+    if(!resized && prev && mark===lastMark && Math.hypot(x-prev.to[0],y-prev.to[1])<.15 && coast===prev.coast){
+      if(!document.hidden && !motionFrame)renderCar(now);
+      return;
+    }
+    if(mark!==lastMark){
+      const dt=now-lastPacket;
+      if(lastPacket && dt>80 && dt<1200)stepMs=stepMs*.52+dt*.48;
+      lastPacket=now;
+    }
+    const target=[x,y,angle];
+    // On a reprojection the previous coordinate frame is no longer valid.
+    // Transport the old distance onto the revised line instead of traversing the infield.
+    const origin=locate && Number.isFinite(lastMark)?locate(lastMark):null;
+    const jump=resized||!pose||reduced.matches||!origin||
+      Math.hypot(x-pose[0],y-pose[1])>canvas.clientWidth*.48;
+    if(!jump && Math.hypot(origin[0]-pose[0],origin[1]-pose[1])>8)pose=origin;
+    if(jump)lastMark=undefined;
+    const duration=jump?1:Math.min(650,Math.max(130,stepMs*1.08));
+    let follow;
+    if(!jump && locate && Number.isFinite(lastMark)){
+      const origin=lastMark, delta=mark-origin, p=locate(origin);
+      if(Math.hypot(p[0]-pose[0],p[1]-pose[1])<35){
+        const dx=pose[0]-p[0],dy=pose[1]-p[1],da=Math.atan2(Math.sin(pose[2]-p[2]),Math.cos(pose[2]-p[2]));
+        follow=t=>{const a=locate(origin+delta*t);return [a[0]+dx*(1-t),a[1]+dy*(1-t),a[2]+da*(1-t)]};
+      }
+    }
+    lastMark=mark;
+    motion={from:jump?target:pose,to:target,at:now,duration,coast,follow};
+    cancelAnimationFrame(motionFrame);renderCar(now);
+  }
+  function paintCircuit(points,closed,draft=false,start=0,dir=1){
+    if(points.length<2)return;
+    const c=context,w=canvas.clientWidth,h=canvas.clientHeight;
+    const compact=w<425 || h<260, size=compact?5.6:Math.min(10,h*.019);
+    c.save();c.lineJoin="round";c.lineCap="round";
+    const path=new Path2D();
+    path.moveTo(...points[0]);
+    for(let i=1;i<points.length;i++)path.lineTo(...points[i]);
+    if(closed)path.closePath();
+    if(draft)c.setLineDash([7,6]);
+    c.strokeStyle="#050d1b";c.lineWidth=size+4;c.stroke(path);
+    c.strokeStyle=draft?"#97acc1":"#f4f8ff";c.lineWidth=size;c.stroke(path);
+    if(!closed || draft){c.restore();return}
+    const n=points.length-1;
+    const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
+    const x0=Math.min(...xs),y0=Math.min(...ys),x1=Math.max(...xs),y1=Math.max(...ys);
+    const cx=(x1+x0)/2,cy=(y1+y0)/2;
+    const corners=[];
+    // Locate the four outermost apexes on the actual projected line. Do not
+    // substitute a template circuit for recorded geometry.
+    for(const u of [-1,1])for(const v of [-1,1]){
+      let best=-Infinity,index=0;
+      for(let i=0;i<n;i++){
+        const [x,y]=points[i],score=u*(x-cx)+v*(y-cy);
+        if(score>best){best=score;index=i}
+      }
+      corners.push({u,v,index,order:wrap(dir*(index-start),n)});
+    }
+    corners.sort((a,b)=>a.order-b.order);
+    const point=i=>points[wrap(i,n)];
+    const kerb=(i)=>{
+      const a=point(i-1),b=point(i+1),p=point(i);
+      const dx=b[1]-a[1],dy=a[0]-b[0];
+      const gap=(size*.5+(compact?3.8:5.2))*Math.sign((p[0]-cx)*dx+(p[1]-cy)*dy)/Math.max(.1,Math.hypot(dx,dy));
+      return [p[0]+dx*gap,p[1]+dy*gap];
+    };
+    corners.forEach(({u,v,index},i)=>{
+      const k=kerb(index),maxLen=Math.min(compact?16:31,(y1-y0)*.155);
+      const trace=new Path2D();
+      let arc=[k];
+      for(const sign of [-1,1]){
+        let len=0,prev=k;
+        for(let j=1;j<n && len<maxLen;j++){
+          const q=kerb(index+sign*j);
+          len+=Math.hypot(q[0]-prev[0],q[1]-prev[1]);
+          if(sign<0)arc.unshift(q);else arc.push(q);
+          prev=q;
+        }
+      }
+      trace.moveTo(...arc[0]);
+      for(const p of arc.slice(1))trace.lineTo(...p);
+      c.lineCap="butt";c.lineWidth=compact?2.7:3.7;
+      c.strokeStyle="#fafbff";c.stroke(trace);
+      c.setLineDash(compact?[4,4]:[6,6]);c.strokeStyle="#ff454e";c.stroke(trace);c.setLineDash([]);
+      if(isTarget || editing() || h<195)return;
+      const tx=k[0]+u*(compact?15:23),ty=k[1]+v*(compact?13:19);
+      if(tx<10||tx>w-10||ty<8||ty>h-8)return;
+      c.fillStyle="#b7cbe1";c.textAlign="center";c.textBaseline="middle";
+      c.font="italic 700 "+(compact?10:12)+"px Arial";
+      c.fillText("T"+(i+1),tx,ty);
+    });
+    c.restore();
+  }
+  function startStripe(x,y,angle){
+    const c=context;
+    c.save();c.translate(x,y);c.rotate(angle);
+    const cell=canvas.clientWidth<425?2.6:3.25;
+    c.fillStyle="#fff";c.fillRect(-cell*1.5-1,-3*cell-1,3*cell+2,6*cell+2);
+    for(let i=0;i<3;i++)for(let j=0;j<6;j++){
+      c.fillStyle=(i+j)%2?"#fff":"#081222";c.fillRect((i-1.5)*cell,(j-3)*cell,cell+.14,cell+.14);
+    }
+    c.restore();
+    if(isTarget || editing())return;
+    const w=canvas.clientWidth,h=canvas.clientHeight;
+    const vertical=Math.abs(Math.sin(angle))>.707;
+    const tx=vertical?x+Math.sign(x-w/2)*25:x,ty=vertical?y:y+Math.sign(y-h/2)*21;
+    c.save();c.textAlign="center";c.textBaseline="middle";c.font="italic 700 10px Arial";
+    c.fillStyle="#fff";c.fillText("S/F",Math.min(w-13,Math.max(13,tx)),Math.max(9,Math.min(h-9,ty)));c.restore();
+  }
+  function circuitReadout(x,y,width,height,title,value,progress){
+    if(width<124||height<92 || isTarget || editing())return;
+    const c=context;
+    const compact=width<185||height<138;
+    c.save();c.textAlign="center";c.textBaseline="middle";
+    c.font="500 "+(compact?10:12)+"px sans-serif";c.fillStyle="#a8bfd8";
+    c.fillText(title,x,y-(compact?15:23));
+    c.fillStyle="#f3f8ff";c.font="italic 700 "+(compact?19:Math.min(34,height*.14))+"px Arial";
+    c.fillText(value,x,y+3);
+    if(progress!=null){
+      const bar=Math.min(width*.52,122),top=y+(compact?22:30);
+      for(let i=0;i<24;i++){
+        c.fillStyle=i/24<progress?"#2be2bd":"#31445b";
+        c.fillRect(x-bar/2+bar*i/24,top,bar/24-1.3,compact?3:4);
+      }
+    }
+    c.restore();
+  }
+
+
+  function correctedTrail(){
+    if(!fitted || !showPath || !trail.length)return trail;
+    const {points,period,source}=fitted, end=trail.at(-1).mm;
+    // Keep one circuit and the current lap. Distances stay in the same
+    // odometer frame as A/B/C, even if the phone rejoined mid-run.
+    const base=period ? Math.max(0,Math.floor(end/period)-1)*period : 0;
+    const limit=period?end:Math.min(end,source);
+    const result=[];
+    let raw=0;
+    function append(mm,x,y,angle){
+      while(raw+1<trail.length && trail[raw].mm<mm)raw++;
+      const p=trail[raw];
+      result.push({mm,x,y,angle,width:p.width??1,gap:p.gap && mm>=trail[0].mm});
+    }
+    for(let start=base;start<=limit;start+=period||limit+1){
+      for(let i=0;i<points.length;i++){
+        const [d,x,y,a]=points[i], mm=start+d;
+        if(!i && start>base)continue;
+        if(mm>limit){
+          const [prev,u,v,b]=points[i-1];
+          const t=(limit-start-prev)/(d-prev);
+          if(t>0)append(limit,u+t*(x-u),v+t*(y-v),(b+t*(a-b))/1000);
+          break;
+        }
+        append(mm,x,y,a/1000);
+      }
+    }
+    // The samples that arrived since the last revision continue from its tangent.
+    if(!period && end>source){
+      const pivot=result.at(-1);
+      let i=trail.findIndex(p=>p.mm>source);
+      const p=trail[Math.max(0,i-1)],q=trail[i];
+      const offset=pivot.angle-p.angle-(q.angle-p.angle)*Math.max(0,source-p.mm)/Math.max(1,q.mm-p.mm);
+      for(;i<trail.length;i++){
+        const next=trail[i],last=result.at(-1),ds=next.mm-last.mm;
+        const angle=next.angle+offset, mid=(last.angle+angle)/2;
+        result.push({...next,x:last.x+ds*Math.cos(mid),y:last.y+ds*Math.sin(mid),angle});
+      }
+    }
+    return result;
+  }
+  function drawTrail(w,h,trail=correctedTrail()){
+    const c=context;
+    const xs=trail.map(p=>p.x),ys=trail.map(p=>p.y);
+    const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
+    const pad=isTarget?Math.min(128,h*.46):Math.min(112,Math.max(80,h*.24));
+    const scale=Math.max(.01,Math.min((w-pad)/Math.max(1200,maxX-minX),(h-pad)/Math.max(900,maxY-minY)));
+    const project=p=>[w/2+(p.x-(minX+maxX)/2)*scale,h/2+6+(p.y-(minY+maxY)/2)*scale];
+    const end=trail.at(-1),period=fitted?.period;
+    const points=period?fitted.points.map(([,x,y])=>project({x,y})):trail.map(project);
+    paintCircuit(points,!!period);
+    const locate=mm=>{
+      let lo=0,hi=trail.length-1;
+      while(lo<hi){const mid=(lo+hi)>>1;if(trail[mid].mm<mm)lo=mid+1;else hi=mid}
+      const b=trail[lo],a=trail[Math.max(0,lo-1)],t=Math.max(0,Math.min(1,(mm-a.mm)/Math.max(1,b.mm-a.mm)));
+      const angle=a.angle+t*Math.atan2(Math.sin(b.angle-a.angle),Math.cos(b.angle-a.angle));
+      return [...project({x:a.x+t*(b.x-a.x),y:a.y+t*(b.y-a.y)}),angle];
+    };
+    if(trail[0].mm===0||period)startStripe(...locate(trail[0].mm));
+    for(const item of [...observations,{index:3,distance:finish}]){
+      if(item.distance<trail[0].mm || item.distance>end.mm) continue;
+      const i=trail.findIndex(p=>p.mm>=item.distance);
+      const b=trail[i],a=trail[Math.max(0,i-1)];
+      const t=(item.distance-a.mm)/Math.max(1,b.mm-a.mm);
+      const pos={x:a.x+t*(b.x-a.x),y:a.y+t*(b.y-a.y)};
+      patchGlyph({...item,dir:1},...project(pos),b.angle,w,h);
+    }
+    if(period)circuitReadout(w/2,h/2+6,(maxX-minX)*scale,(maxY-minY)*scale,"已行驶",metres(end.mm),(end.mm%period)/period);
+    drawCar(...locate(end.mm),false,end.mm,locate);
+    caption.textContent=fitted?.period?"闭环估算 · "+metres(fitted.period)+" / 圈":
+      candidate?"闭环校正中 · "+metres(end.mm):
+      fitted?"轨迹校正 · "+fitted.corners+" 弯 · "+metres(end.mm):"实时轨迹 · "+metres(end.mm);
+  }
+  function draw(now) {
+    anim = 0;
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
+    if (!w || !h) return;
+    const dpi = Math.max(1,Math.min(2,devicePixelRatio||1));
+    if (canvas.width !== Math.round(w*dpi) || canvas.height !== Math.round(h*dpi)) {
+      canvas.width = Math.round(w*dpi); canvas.height = Math.round(h*dpi);
+    }
+    context.resetTransform();
+    context.clearRect(0,0,canvas.width,canvas.height);
+    context.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);
+    caption.hidden=true;
+    if(prefix!=="course" && (!map || showPath) && trail.length){
+      rotate.hidden=empty.hidden=true;
+      caption.hidden=false;
+      drawTrail(w,h);
+      return;
+    }
+    const turns=orientation();
+    const pts = turns ? map?.points?.map(([x,y])=>turns===1 ? [-y,x] : turns===2 ? [-x,-y] : [y,-x]) : map?.points;
+    rotate.hidden=!pts?.length;
+    empty.hidden = !!pts?.length;
+    if (!pts?.length){resetCar();return;}
+    const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+    const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+    const padding=isTarget ? Math.min(130,w*.40,h*.43) : Math.min(106,Math.max(70,h*.22));
+    const scale = Math.min((w-padding)/Math.max(1,maxX-minX),(h-padding)/Math.max(1,maxY-minY));
+    const point = p => [w/2 + (p[0]-(maxX+minX)/2)*scale,h/2 + (p[1]-(maxY+minY)/2)*scale];
+    screen = pts.map(point);
+    context.lineCap = "round";
+    context.lineJoin = "round";
+    const start=marks?.start??0;
+    paintCircuit(screen,true,map.source==="draft",start*(screen.length-1)/map.length_mm,direction);
+    if(map.source!=="draft") startStripe(...at(start));
+    if(!editing())circuitReadout(w/2,h/2,(maxX-minX)*scale,(maxY-minY)*scale,
+      "赛道全长",metres(map.length_mm),dot===undefined?null:wrap(direction*(dot-start/map.length_mm),1));
+    context.font = "600 12px Arial, sans-serif";
+    context.textAlign = "center";
+    context.textBaseline = "middle";
+
+    for (const section of map.sections) {
+      if (section.radius_mm || section.length_mm < 400) continue;
+      const [x,y,angle] = at(section.start_mm + section.length_mm/2);
+      context.save();
+      const vertical = Math.abs(Math.sin(angle)) > .7;
+      const nearest=observations.find(it=>it.id===id && it.mm!=null && Math.abs(wrap(it.mm-section.start_mm-section.length_mm/2+map.length_mm/2,map.length_mm)-map.length_mm/2)*scale<47);
+      let offset=isTarget?-27:21;
+      if(nearest && nearest.index<2){
+        const [px,py,a]=at(nearest.mm),side=(nearest.index===0?-1:1)*nearest.dir;
+        const inside=((w/2-px)*-Math.sin(a)+(h/2-py)*Math.cos(a))*side>0;
+        offset=inside?-27:27;
+      }
+      context.translate(x+(vertical ? Math.sign(w/2-x)*offset : 0),y+(vertical ? 0 : Math.sign(h/2-y)*offset));
+      if (vertical) context.rotate(-Math.PI/2);
+      context.fillStyle = "#c6d8f0";
+      context.fillText(metres(section.length_mm),0,0);
+      context.restore();
+    }
+    if (editing() && dot === undefined && marks?.start != null) {
+      const [x,y,angle] = at(marks.start);
+      context.save();
+      context.translate(x,y);
+      context.rotate(angle);
+      context.fillStyle = "#009d79";
+      context.beginPath();
+      context.moveTo(24,0);
+      context.lineTo(15,-5);
+      context.lineTo(15,5);
+      context.fill();
+      context.restore();
+    }
+    if (editor) for (const marker of handles().sort((a,b)=>(a.i===selected)-(b.i===selected))) {
+      if(!editing() && (marker.i<0 || observations.some(p=>p.kind===marker.label)))continue;
+      const [x,y] = at(marker.mm);
+      context.beginPath();
+      context.arc(x,y,editing()?(isTarget?15:11):8,0,Math.PI*2);
+      context.fillStyle = isTarget && editing()?pins[marker.label]||"#465e80":marker.i < 0 ? "#009d79" : "#1f45aa";
+      context.fill();
+      context.lineWidth = 2;
+      context.strokeStyle = editing() && selected === marker.i ? "#ffa42e" : "#fff";
+      context.stroke();
+      context.fillStyle = "#fff";
+      context.fillText(marker.label,x,y+1);
+    }
+    observedPins(w,h);
+    if(dot!==undefined){
+      const locate=pos=>{const [x,y,a]=at(pos*map.length_mm);return [x,y,a+(direction<0?Math.PI:0)]};
+      drawCar(...locate(dot),estimated,dot,locate);
+    }else resetCar();
+  }
+  new ResizeObserver(schedule).observe(canvas);
+  const view = {
+    record(s){
+      if(liveOnly(s)){
+        if(trail.length || showPath){trail=[];showPath=false;lastFix=fitted=candidate=undefined;schedule()}
+        return;
+      }
+      if(!s.path?.[0] || (s.ready && s.path[0]!==pathRun && !(s.task?.[0]===1 && s.path[1] && !id)))return;
+      const [run,mm,yaw,gate]=s.path;
+      if(run!==pathRun){
+        resetCar();pathRun=run;lastFix=undefined;trail=[];finish=-1;
+        fitted=candidate=undefined;fitAt=finalAttempts=0;
+        dot=undefined;
+        showPath=s.course?.[0]!==32;
+        if(showPath && id && !s.ready)void view.load(0);
+      }
+      if(s.course?.[0]===32 && s.nav?.[0]){
+        lastFix={id:s.position[0],mm:s.position[1],dir:s.nav[0],distance:mm};
+        showPath=false;
+      }
+      const angle=Math.PI+yaw/1000;
+      const prev=trail.at(-1);
+      if(!prev)trail.push({x:0,y:0,mm,angle});
+      else if(mm>prev.mm){
+        const ds=mm-prev.mm, mid=(angle+prev.angle)/2;
+        trail.push({x:prev.x+ds*Math.cos(mid),y:prev.y+ds*Math.sin(mid),angle,mm,
+          width:s.line_width||Number(!!s.track),gap:ds>1050});
+        if(trail.length>2400)trail.splice(0,400);
+      }
+      if(gate>=0) finish=gate;
+      if((showPath||!isTarget) && mm>=200 && !document.hidden)void refreshFit(run,s.ready);
+      schedule();
+    },
+    observe(s) {
+      if(!isTarget || !s) return;
+      const list=$("observedList");
+      if(!s.observed || s.task?.[0]!==2){
+        if(observations.length){observations=[];list.replaceChildren();list.hidden=true;schedule()}
+        observationRun=anchor=undefined;
+        return;
+      }
+      const [run,travel,a,b,c,left]=s.observed;
+      const [course,mm,length]=s.position||[];
+      const dir=s.nav?.[0];
+      if(run!==observationRun){anchor=undefined;observationRun=run;observations=[];list.replaceChildren();list.hidden=true;schedule()}
+      if(course && length && dir && s.course?.[0]===32){
+        const origin=wrap(mm-travel*dir,length);
+        anchor={origin,dir,id:course,length};
+      }
+      const lap=Math.min(s.task[3],Math.max(0,s.task[6]-1));
+      if(activeLap!==lap){observations=[];activeLap=lap;list.hidden=true;list.replaceChildren();schedule()}
+      const items=[a,b,c].map((distance,index)=>({distance,index,kind:"ABC"[index],
+        number:index===0?left:3-left,id:anchor?.id,dir:anchor?.dir,verified:index===1 && s.observed[8],
+        mm:anchor?wrap(anchor.origin+anchor.dir*distance,anchor.length):null
+      })).filter(x=>x.distance>=0).sort((a,b)=>a.distance-b.distance);
+      for(const item of items){
+        const prev=observations.find(p=>p.kind===item.kind);
+        if(prev?.mm!=null && prev.id===item.id && item.distance===prev.distance) item.mm=prev.mm;
+      }
+      if(JSON.stringify(items)===JSON.stringify(observations))return;
+      observations=items;
+      list.replaceChildren();list.hidden=!items.length;
+      for(const p of items){
+        const cell=document.createElement("div"), label=document.createElement("strong");
+        cell.style.setProperty("--marker",colors[p.index]);
+        label.textContent=patchNames[p.kind]+(p.index<2?"靶 "+p.number:"")+(p.verified?" ✓":"");
+        cell.append(label,(p.mm==null?"起跑 +":"图上 ")+metres(p.mm??p.distance));
+        list.append(cell);
+      }
+      schedule();
+    },
+    selection(courseId) {
+      if (dirty || saving) throw new Error("请先保存标记或重新载入赛道");
+      if (id !== courseId || !map || !marks) throw new Error("请等待地图载入");
+      if (!latest?.map_marks) {
+        if (isTarget || marks.start !== null) throw new Error("使用标记需要升级车端固件至 1.4.31");
+        return String(courseId);
+      }
+      return courseId + ":" + marks.revision;
+    },
+    refreshSaved(course) {
+      if(id===course && (!dirty || draftOnly) && !saving){
+        dirty=false;
+        void view.load(id,true);
+      }
+    },
+    setRunning(value) {
+      running = value;
+      if (editor) editor.hidden = running;
+      canvas.classList.toggle("editing",Boolean(editing()));
+    },
+    async load(course,refresh) {
+      if(course && !running)showPath=false;
+      if(!course && !running && lastFix && !showPath){trail=[];finish=-1;lastFix=undefined;pathRun=undefined}
+      if (course === id && (!refresh || dirty || saving)) { schedule(); return; }
+      if (!running && course !== id && (dirty || saving) && !(isTarget && draftOnly && !saving)) {
+        $(prefix+"Course").value = id;
+        localStorage.setItem(prefix+"-course",id);
+        tell("请先保存当前赛道标记，或点「重新载入」放弃修改。",true);
+        return;
+      }
+      selected = -1;
+      dirty = false;
+      screen = [];
+      draftOnly=false;
+      if (course !== id) {
+        map = marks = dot = undefined;
+        if(isTarget)$("upcoming").textContent="";
+        renderEditor();
+        showInfo();
+        schedule();
+      }
+      id = course;
+      const requestId = ++fetching;
+      if (id) {
+        try {
+          const result = await request("/api/course-map/" + id);
+          if (requestId !== fetching || dirty || saving) return;
+          map = result;
+        } catch {
+          if (requestId !== fetching) return;
+          map = undefined;
+          id = 0;
+          tell("地图加载失败，请重新选择赛道",true);
+        }
+      }
+      if (!id) map = undefined;
+      marks = map?.marks;
+      if(isTarget && !running && map?.source==="verified" && marks &&
+         (marks.start==null || marks.patches.length<3)){
+        marks={...marks,patches:marks.patches.map(p=>({...p}))};
+        centerPlan(false);
+        draftOnly=true;
+        dirty=true;
+      }
+      showInfo();
+      renderEditor();
+      schedule();
+    },
+    position(course,mm,length,dir=1,coast=false) {
+      if (id !== course || mm < 0) return;
+      if (isTarget && marks) {
+        const near = marks.patches.map(p => ({kind:p.kind, distance:wrap(dir*(p.mm-mm),length)}))
+          .sort((a,b) => a.distance-b.distance)[0];
+        $("upcoming").textContent = near ? "前方 " + metres(near.distance) + " · " + patchNames[near.kind] + "（预判）" : "";
+      }
+      const next = (mm/length)%1;
+      if (dot===undefined || direction!==dir) dot=next;
+      direction=dir;
+      estimated=coast;
+      let delta=wrap(next-dot+.5,1)-.5;
+      // Don't animate a false half-lap when a previously ambiguous start is corrected.
+      if (Math.abs(delta)*length>1350) { dot=next; delta=0; }
+      dot+=delta;
+      schedule();
+    },
+    clearPosition() {
+      if (isTarget) $("upcoming").textContent = "";
+      if (dot !== undefined) { dot = undefined; schedule(); }
+    }
+  };
+  return view;
+}
+const raceMap = canvasMap("race");
+const targetMap = canvasMap("target");
+const courseMap = canvasMap("course");
+function refreshMaps(refresh = false) {
+  const active = latest?.course?.[0] === 32 ? latest.position[0] : 0;
+  const target = latest?.task?.[0] === 2;
+  if (page === "race") void raceMap.load((!target && active) || raceSelected(),refresh);
+  if (page === "target") void targetMap.load((target && active) || Number($("targetCourse").value),refresh);
+  if (page === "courses") void courseMap.load(Number($("learnCourse").value),refresh);
+}
+
+$("lan").onclick = () => {
+  if (lanEnabled) {
+    autoLan=false;
+    setLan("", "本页已关闭直连，刷新后自动重试。");
+  } else {
+    autoLan=true;
+    syncLan(remoteStatus || latest);
+    if(!cloudPending) void readCloud();
+  }
+  updateView();
+};
+$("downloadTrace").onclick = async () => {
+  if (!usingLan) return;
+  const address = "http://" + laneIp;
+  const options = {cache:"no-store",credentials:"omit",targetAddressSpace:"local",signal:AbortSignal.timeout(4500)};
+  try {
+    const catalog = await fetch(address + "/api/trace-ready",options);
+    if (!catalog.ok) throw new Error("无法读取车端录制记录。");
+    const run = (await catalog.json()).runs[0];
+    if (!run) throw new Error("请先录制一趟练习巡线。");
+    const response = await fetch(address + "/api/trace-" + (run.ai ? "ai" : "classic") + "?epoch=" + run.epoch,options);
+    if (!response.ok) throw new Error("录制已更新，请重试。");
+    const url = URL.createObjectURL(await response.blob());
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `trail-${run.ai ? "ai" : "classic"}-${run.speed}-${run.epoch}.tcr`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url),1000);
+  } catch (error) { tell(error.message,true); }
+};
+const groupNames = {pivot:"任务二 · 定向同轴校准",race:"比赛配置",line:"光学与横杠",lap:"终点与里程",patch:"补丁和云台",
+  speed:"任务二行驶",servo:"舵机脉宽",wheels:"电机和编码器",test_line:"黑线识别",
+  test_speed:"巡线速度",test_steer:"巡线转向",test_preview:"预转向"};
+const booleanParams = {ir_evaluated:["未接评测 · 01","比赛评测 · 51"],dark_high:["低电平","高电平"],reverse_sensors:["正常","反向"],
+  lap_source:["识别白线","按里程"],launch_on_white:["关闭","开启"]};
+for (let i=1;i<=8;i++) {
+  const cell = document.createElement("span");
+  cell.className = "sensor";
+  cell.textContent = i;
+  $("sensors").append(cell);
+}
+$("fieldSearch").oninput = () => {
+  const query=$("fieldSearch").value.trim().toLowerCase();
+  let count=0;
+  for(const group of all(".param-group")){
+    const heading=group.querySelector("summary").textContent;
+    if(query && !group.dataset.filtering) group.dataset.filtering=group.open?"open":"closed";
+    const fields=[...group.querySelectorAll("label")];
+    for(const field of fields) {
+      const name=field.querySelector("input,select").name;
+      field.hidden=!(heading+field.textContent+name).toLowerCase().includes(query);
+    }
+    group.hidden=fields.every(field=>field.hidden);
+    if(query)group.open=!group.hidden;
+    else if(group.dataset.filtering) {
+      group.open=group.dataset.filtering==="open";
+      delete group.dataset.filtering;
+    }
+    if(!group.hidden)count++;
+  }
+  $("noMatches").hidden=count>0;
+};
+$("fieldSearch").onkeydown=e=>{ if(e.key==="Enter")e.preventDefault(); };
+$("configForm").addEventListener("invalid",e=>{
+  $("fieldSearch").value="";
+  $("fieldSearch").oninput();
+  e.target.closest("details").open=true;
+},true);
+let configAt=0, savingConfig=false;
+let finishNotice="", finishError=false, finishAck=null;
+const finishInput=$("finishDistance");
+function renderFinish(s,ready){
+  const supported=Number.isInteger(s?.finish_extra_cm);
+  if(finishAck && (s?.finish_extra_cm===finishAck.cm || Date.now()>finishAck.until))finishAck=null;
+  const cm=finishAck?.cm ?? s?.finish_extra_cm ?? 0;
+  if(supported && (finishInput.dataset.saved===undefined || finishInput.value===finishInput.dataset.saved))
+    finishInput.value=String(cm);
+  if(supported && finishInput.dataset.saved!==String(cm) && !finishError)finishNotice="";
+  if(supported)finishInput.dataset.saved=String(cm);
+  const changed=finishInput.value!==finishInput.dataset.saved;
+  finishInput.disabled=!supported || !ready || savingConfig || panBusy;
+  $("finishSave").disabled=finishInput.disabled || !changed || $("loadConfig").disabled;
+  $("finishResult").dataset.error=String(finishError);
+  $("finishResult").textContent=!s ? "连接小车后读取 · 0–500 厘米" : !supported ?
+    "车端需升级至 1.6.46" : finishNotice || (!ready ? "停车后可修改" :
+     (changed ? "尚未保存 · " : "")+(cm ? "当前满圈后续行 "+cm+" 厘米" : "当前满圈即停")+" · 可设 0–500 厘米");
+  return cm;
+}
+finishInput.oninput=()=>{finishNotice="";finishError=false;updateView()};
+$("finishCard").onsubmit=async event=>{
+  event.preventDefault();
+  if($("finishSave").disabled || !latest?.ready || !finishInput.reportValidity())return;
+  const cm=finishInput.valueAsNumber;
+  const previous=Number(finishInput.dataset.saved);
+  savingConfig=true;finishNotice="正在核对车端参数…";finishError=false;updateView();
+  try {
+    const current=await request("/api/config");
+    const value=c=>c.params.find(p=>p.key==="finish_extra_cm")?.value;
+    if(value(current)!==previous)throw new Error("车端位置已变化，请核对后再保存");
+    if(!latest?.ready)throw new Error("请停车后保存");
+    try {await request("/api/config",{body:"revision="+current.revision+"&finish_extra_cm="+cm})}
+    catch(e){if(e.status && ![409,503,504].includes(e.status))throw e}
+    const saved=await request("/api/config");
+    if(value(saved)!==cm)throw new Error("未确认位置，输入已保留，请重试");
+    if(revision===current.revision && saved.revision===((current.revision+1)>>>0))revision=saved.revision;
+    finishInput.value=finishInput.dataset.saved=String(cm);
+    finishAck={cm,until:Date.now()+4500};
+    finishNotice=cm ? "已保存 · 满圈后续行 "+cm+" 厘米" : "已保存 · 满圈即停";
+  }catch(e){finishError=true;finishNotice=e.message}
+  finally{savingConfig=false;updateView()}
+};
+const angleInputs=[$("panLeftDeg"),$("panRightDeg")], angleKeys=["pan_left_deg","pan_right_deg"];
+let panBusy=false,panSaved=null;
+function panChanged(){
+  return angleInputs.some(el=>el.value!==el.dataset.saved);
+}
+function renderPanAngles(s,ready,fixed){
+  const supported=Array.isArray(s?.pan_deg);
+  $("panAngles").hidden=fixed || !supported;
+  if(!supported) for(const sign of [-1,1])
+    document.querySelector('[data-servo="pan,'+sign+'"]').textContent=sign<0?"左":"右";
+  if(supported && !panBusy){
+    if(panSaved && (Date.now()>panSaved.until || panSaved.every((v,i)=>s.pan_deg[i]===v)))panSaved=null;
+    const values=panSaved || s.pan_deg;
+    // Mirror only acknowledged values, never unsaved inputs.
+    for(const [i,side] of ["左","右"].entries()){
+      const button=document.querySelector('[data-servo="pan,'+(i?1:-1)+'"]');
+      button.textContent=side+" "+values[i]+"°";
+    }
+    angleInputs.forEach((el,i)=>{
+      if(el.dataset.saved===undefined || el.value===el.dataset.saved)
+        el.value=el.dataset.saved=String(values[i]);
+    });
+  }
+  angleInputs.forEach(el=>el.disabled=!ready || panBusy || savingConfig);
+  $("savePan").disabled=!ready || panBusy || savingConfig || !panChanged();
+  $("savePan").textContent=panBusy?"保存中…":"保存角度";
+  $("panResult").textContent=panBusy?"正在核对车板参数":panChanged()?"有未保存的角度":$("targetWait").checked?"短停 · 标定转速":"随行 · 快速转动";
+  if(panBusy || (supported && !fixed && panChanged()))$("startTarget").disabled=true;
+}
+for(const el of angleInputs)el.oninput=()=>updateView();
+$("savePan").onclick=async()=>{
+  if(panBusy || savingConfig || !latest?.ready || !panChanged())return;
+  if(!angleInputs.every(el=>el.reportValidity()))return;
+  if(editedFields().some(el=>angleKeys.includes(el.name)))return tell("请先保存设置页里修改的云台角度",true);
+  const values=angleInputs.map(el=>el.valueAsNumber);
+  panBusy=true;updateView();
+  try{
+    const cfg=await request("/api/config");
+    const read=c=>angleKeys.map(key=>c.params.find(p=>p.key===key)?.value);
+    if(!read(cfg).every((v,i)=>v===Number(angleInputs[i].dataset.saved))){
+      angleInputs.forEach((el,i)=>el.dataset.saved=String(read(cfg)[i]));
+      throw new Error("车端角度有变化，请核对后再保存");
+    }
+    if(!latest?.ready)throw new Error("请停车后保存");
+    const body="revision="+cfg.revision+"&"+angleKeys.map((key,i)=>key+"="+values[i]).join("&");
+    try{await request("/api/config",{body})}
+    catch(e){if(e.status && ![503,504].includes(e.status))throw e}
+    const saved=await request("/api/config");
+    if(!read(saved).every((v,i)=>v===values[i]))throw new Error("车端尚未确认角度，已保留输入");
+    panSaved=Object.assign(values,{until:Date.now()+3000});
+    angleInputs.forEach((el,i)=>el.value=el.dataset.saved=String(values[i]));
+    if(revision===cfg.revision && saved.revision===((cfg.revision+1)>>>0)){
+      revision=saved.revision;
+      for(const el of all("#fields input")){
+        const i=angleKeys.indexOf(el.name);
+        if(i>=0 && el.value===el.dataset.saved)el.value=el.dataset.saved=String(values[i]);
+      }
+    }
+    tell("已保存并回读云台角度");
+  }catch(e){tell(e.message,true)}
+  finally{panBusy=false;updateView()}
+};
+const editedFields = () => all("#fields input, #fields select").filter(x => x.value !== x.dataset.saved);
+function showEdits() {
+  const fields=editedFields();
+  $("save").classList.toggle("pending",!!fields.length);
+  $("save").textContent=savingConfig?"保存中…":fields.length?"保存 "+fields.length+" 项修改":"保存修改";
+}
+$("fields").addEventListener("input",event=>{
+  const field=event.target;
+  field.toggleAttribute("data-edited",field.value!==field.dataset.saved);
+  showEdits();
+});
+$("loadConfig").onclick = async () => {
+  if (savingConfig || $("loadConfig").disabled) return;
+  configAt=Date.now();
+  $("configState").textContent="正在读取车端参数…";
+  $("loadConfig").disabled = true;
+  try {
+    const config = await request("/api/config");
+    // Re-reading after a conflict must not discard unsaved values.
+    const draft=new Map(editedFields().map(x=>[x.name,x.value]));
+    revision = config.revision;
+    const groups = {};
+    $("fields").replaceChildren();
+    const visibleParams=config.params.filter(p=>!["tail_clear_mm","tail_offset_mm","finish_extra_cm"].includes(p.key));
+    for (const field of visibleParams) {
+      if (field.key==="gate_max_mm") field.label="任务一补丁与任务二全白续行上限";
+      if (field.key === "steer_center_us" && !latest?.auto_laps) field.readOnly=true;
+      if (!Object.hasOwn(groups,field.group)) {
+        const detail = document.createElement("details");
+        detail.className = "param-group";
+        const heading = document.createElement("summary");
+        heading.textContent = groupNames[field.group] ?? field.group;
+        const grid = document.createElement("div");
+        grid.className = "form-grid";
+        detail.append(heading,grid);
+        $("fields").append(detail);
+        groups[field.group] = grid;
+      }
+      const label = document.createElement("label");
+      label.className = "field";
+      label.append(field.label + (field.unit ? " · " + field.unit : ""));
+      const choices = booleanParams[field.key];
+      const input = document.createElement(choices ? "select" : "input");
+      if (choices) input.replaceChildren(...choices.map((name,i) => new Option(name,i)));
+      else Object.assign(input,{type:"number",min:field.min,max:field.max,required:true,inputMode:field.min<0?"text":"numeric"});
+      if(field.step===0.01){
+        input.step="0.01";
+        input.inputMode="decimal";
+        if(["pair_search_q","cross_search_q"].includes(field.key))input.min="0.01";
+        input.title="1 格为四分之一圈，可填 3.5、2.4 等，最多两位小数";
+      }
+      input.readOnly=!!field.readOnly;
+      input.name = field.key;
+      input.value = field.value;
+      input.dataset.saved = input.value;
+      if (!input.readOnly && draft.has(field.key)) {
+        input.value = draft.get(field.key);
+        input.toggleAttribute("data-edited",input.value!==input.dataset.saved);
+      }
+      label.append(input);
+      groups[field.group].append(label);
+    }
+    $("configForm").hidden = false;
+    showEdits();
+    $("configState").textContent=editedFields().length ? "已读取车端参数，保留本机未保存的修改" : visibleParams.length+" 项参数 · 停车后可保存";
+    $("fieldSearch").oninput();
+    tell("");
+  } catch (error) { $("configState").textContent="读取失败 · "+error.message; }
+  finally { $("loadConfig").disabled = false; updateView(); }
+};
+$("configForm").onsubmit = async event => {
+  event.preventDefault();
+  if (panBusy || savingConfig || $("loadConfig").disabled || !latest?.ready) return;
+  const edited=editedFields().map(input=>({input,value:input.value}));
+  if (!edited.length) return tell("参数没有修改。");
+  savingConfig=true;
+  $("save").disabled=$("loadConfig").disabled=true;
+  showEdits();
+  const base=revision;
+  try {
+    const body="revision="+base+"&"+edited.map(({input,value})=>input.name+"="+(input.step==="0.01"?Number(value).toFixed(2):value)).join("&");
+    try {
+      await request("/api/config",{body});
+      // Successful writes increment the firmware revision exactly once.
+      revision=(base+1)>>>0;
+    } catch (error) {
+      if (error.status && ![409,503,504].includes(error.status)) throw error;
+      // A response may be lost after NVS commit. Read back, never repeat a write.
+      const current=await request("/api/config");
+      const values=new Map(current.params.map(p=>[p.key,String(p.value)]));
+      if (!edited.every(({input,value})=>values.get(input.name)===String(Number(value))))
+        throw new Error("车端未确认修改，请读取参数后再保存。已保留输入。");
+      for (const input of all("#fields input, #fields select")) {
+        if (input.value===input.dataset.saved && values.has(input.name))
+          input.value=input.dataset.saved=values.get(input.name);
+      }
+      revision=current.revision;
+    }
+    for (const {input,value} of edited) {
+      input.dataset.saved=value;
+      input.toggleAttribute("data-edited",input.value!==value);
+    }
+    $("configState").textContent="已保存 "+edited.length+" 项 · 版本 "+revision;
+    tell("车辆参数已保存");
+  } catch (error) {
+    $("configState").textContent="未确认保存 · 已保留输入";
+    tell(error.message,true);
+  } finally {
+    savingConfig=false;
+    $("loadConfig").disabled=false;
+    showEdits();
+    updateView();
+  }
+};
+go(buttons.some(button => button.dataset.page === location.hash.slice(1)) ? location.hash.slice(1) : "race");
+async function connectController() {
+  if (location.hash.startsWith("#pair=")) {
+    const key = location.hash.slice(6);
+    history.replaceState(null, "", location.pathname);
+    visitor("正在配对这台设备…");
+    try {
+      if (!/^[A-Za-z0-9_-]{43}$/.test(key)) throw new Error();
+      await request("/api/pair", {body:key});
+      location.replace(location.pathname + "#race");
+      location.reload();
+    } catch {
+      visitor("配对失败，请检查网络并重新打开完整专属链接");
+    }
+  } else if (paired) {
+    $("ai").checked=false;
+    void poll();
+  }
+  else visitor();
+}
+window.addEventListener("hashchange", () => {
+  if (location.hash.startsWith("#pair=")) void connectController();
+});
+void connectController();
+</script>
+</html>

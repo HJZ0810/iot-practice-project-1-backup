@@ -1,0 +1,388 @@
+PASS A classification survives a shoulder sample after its pair gap.
+PASS white timing survives black reacquiring from the shoulder.
+PASS a centered approach can cross an angled white entrance.
+PASS the race traverses a broken-center B marker without sending IR.
+PASS B can be approached on the shoulder while a narrow main line is still visible.
+PASS moving pan repeats during slew without braking.
+PASS one completed lap with no transmissions is recorded as partial.
+PASS settings reject a disabled drive and sub-sample marker widths.
+PASS six patch orders, both target-number draws, a four-probe center line and the blank B gap.
+PASS path side=-1 q=4/2 pct=30 lag=70 bias=+0.00 L/R=72.7/205.7 reverse=-54.3/-19.2 return=-89.5/-253.6 yaw=-44.06 rejoin=-1.13 frames=40
+PASS path side=+1 q=3/2 pct=30 lag=70 bias=+0.00 L/R=153.6/54.3 reverse=-36.0/-101.8 return=-202.1/-71.4 yaw=43.25 rejoin=9.11 frames=40
+0 regression failures
+PASS front MCPWM starts centered and updates at frame zero. Pan stays on LEDC and motors stay off.
+PASS simulated HC165 all 256 masks, GPIO0 BOOT, encoder reads and UART payloads 01/02.
+PASS independent braking on both bridges and global brake priority
+PASS DRV wake, positive/negative slow-decay duty, brake, and coast patterns.
+PASS failed PWM update and failed driver stop still detach all four GPIOs and latch off.
+PASS independent timer detaches motors at missed heartbeat and stays latched.
+PASS single-wheel brake keeps drive watchdog armed.
+side -1 map 0 first 9 last 45 active 37 peak 0.160
+side -1 map 1 first 13 last 39 active 27 peak 0.190
+side -1 map 2 first 4 last 40 active 37 peak 0.160
+side -1 return steer -0.204 vs -0.021, high -0.001
+side +1 map 0 first 9 last 45 active 37 peak 0.120
+side +1 map 1 first 13 last 39 active 27 peak 0.167
+side +1 map 2 first 4 last 40 active 37 peak 0.120
+side +1 return steer 0.215 vs 0.022, high 0.001
+PASS timed differential on both sides, locked and blended maps, cooldown, return, dropout and gyro fallback
+PASS rejected first lap, clean relearn, later failure, skip, reset and both signs
+side 1 pulse 0.214 0.060 split 18.826 3.277
+PASS centre pulse, full straight, fresh bend, yaw excess, rapid return and loss
+side -1 pulse -0.204 -0.060 split 15.417 3.277
+PASS centre pulse, full straight, fresh bend, yaw excess, rapid return and loss
+side -1 mode 0 request 100 corner 96.00
+high yaw steering 0.348 split 13.45, low yaw 0.705 split 21.74
+side -1 mode 1 request 100 corner 100.00
+side -1 mode 2 request 100 corner 100.00
+side -1 mode 3 request 100 corner 100.00
+side -1 mode 4 request 100 corner 100.00
+side -1 mode 0 request 96 corner 96.00
+high yaw steering 0.348 split 13.45, low yaw 0.705 split 21.74
+side +1 mode 0 request 100 corner 96.00
+high yaw steering 0.348 split 15.56, low yaw 0.705 split 25.08
+side +1 mode 1 request 100 corner 100.00
+side +1 mode 2 request 100 corner 100.00
+side +1 mode 3 request 100 corner 100.00
+side +1 mode 4 request 100 corner 100.00
+side +1 mode 0 request 96 corner 96.00
+high yaw steering 0.348 split 15.56, low yaw 0.705 split 25.08
+PASS fast bend ceiling, straight recovery, turn direction, search release and fallback
+arc +1 mode 0 retained 0.118 split 0.079 duty 100.0
+arc -1 mode 0 retained 0.118 split 0.079 duty 100.0
+arc +1 mode 1 retained 0.050 split 0.047 duty 100.0
+arc -1 mode 1 retained 0.050 split 0.047 duty 100.0
+arc +1 mode 2 retained 0.112 split 0.127 duty 100.0
+arc -1 mode 2 retained -0.012 split -0.125 duty 100.0
+arc +1 mode 3 retained 0.118 split 0.079 duty 100.0
+arc -1 mode 3 retained 0.118 split 0.079 duty 100.0
+PASS long arc, steady shoulder, centre release, with and without hint, map and sensor fallback
+yaw side +1, second reversal, PWM 90.00, remaining 0.100
+loss protection after 5.000 s of loss (5000 ms including crossing)
+yaw side -1, second reversal, PWM 90.00, remaining 0.100
+loss protection after 5.000 s of loss (5000 ms including crossing)
+PASS alternating yaw, single turn, gyro and patch veto, mapped bend veto, 5 s loss timeout
+race=1 request=100 speed_model=1 half=245 ms full=485 ms
+race=1 request=100 speed_model=0 half=245 ms full=485 ms
+race=1 request=60 speed_model=1 half=640 ms full=910 ms
+race=0 request=100 speed_model=1 half=820 ms full=1275 ms
+PASS one launch per start, stripe, loss, edge, yaw, invalid sensors and stalled encoder
+Double stripe, 10 ms centre and 10 ms edge: 29/30 bridge frames
+Double stripe, 15 ms mixed gap: 28/28 bridge frames, PWM 100.0
+Settled rejoin 65 to 100: 220 ms
+Straight model 90%: peak 1021.5 final 1021.5 mm/s, PWM 90.00
+Straight model 100%: peak 1130.5 final 1110.4 mm/s, PWM 97.83
+PASS stripe boundary, real loss, settled acceleration, speed trim and corner release
+direction +1 active 862 scale 0.99081 mark updates 4 phase 70.8
+direction -1 active 862 scale 0.99081 mark updates 4 phase 70.8
+PASS first lap silent, both directions, scale tracking, no blind authority, bad odometry and reset
+exit -1 variation 1.0205 reverse 0.0893
+exit +1 variation 1.0298 reverse 0.0875
+settled rejoin 65 to 100 = 220ms
+PASS lap 1..8 incl. patch at finish, bounded mark correction
+stripe + 5ms edge + blank: active 48/48 outer 100.0
+stripe + 5ms edge + blank: active 48/48 outer 100.0
+diff=0 request=50 black+white race=1 min_outer=50.0 brake_frames=0
+diff=0 request=50 white race=1 min_outer=50.0 brake_frames=0
+diff=0 request=100 black+white race=1 min_outer=100.0 brake_frames=0
+diff=0 request=100 white race=1 min_outer=100.0 brake_frames=0
+diff=1 request=50 black+white race=1 min_outer=50.0 brake_frames=0
+diff=1 request=50 white race=1 min_outer=50.0 brake_frames=0
+diff=1 request=100 black+white race=1 min_outer=100.0 brake_frames=0
+diff=1 request=100 white race=1 min_outer=100.0 brake_frames=0
+diff=1 request=100 black+white race=0 min_outer=0.0 brake_frames=36
+PASS short patches, practice isolation, sustained loss
+gap routed to white gate = 0
+straight ramp 100 = 705 ms (simulated odometry)
+80 ms edge loss: mapped 100.0, fallback 90.4
+course 13 direction -1: trusted 3500/5940, curve 1580, straight 1671
+side -1 sprint 0 map 0 command variation 1.836
+side -1 sprint 1 map 0 command variation 0.985
+side -1 sprint 1 map 1 command variation 0.975
+exit -1 steering + split: original 0.167, free 0.055, map 0.050
+course 13 direction +1: trusted 3821/5940, curve 1754, straight 1885
+side +1 sprint 0 map 0 command variation 1.738
+side +1 sprint 1 map 0 command variation 0.996
+side +1 sprint 1 map 1 command variation 0.987
+exit +1 steering + split: original 0.158, free 0.056, map 0.050
+PASS sprint: short loss, lock veto, timeout, mirrored exits and signed map replay
+PASS split replies, reply edge reset, equal left/right codes, acknowledgement stops repeat without stopping mission
+PASS two laps first=-1 pause=0 repeat=0 prepan=0
+PASS two laps first=1 pause=0 repeat=0 prepan=0
+PASS two laps first=-1 pause=1 repeat=0 prepan=0
+PASS two laps first=1 pause=1 repeat=0 prepan=0
+PASS two laps first=-1 pause=0 repeat=1 prepan=0
+PASS two laps first=1 pause=0 repeat=1 prepan=0
+PASS two laps first=-1 pause=1 repeat=1 prepan=0
+PASS two laps first=1 pause=1 repeat=1 prepan=0
+PASS two laps first=-1 pause=0 repeat=0 prepan=1
+PASS two laps first=1 pause=0 repeat=0 prepan=1
+PASS two laps first=-1 pause=1 repeat=0 prepan=1
+PASS two laps first=1 pause=1 repeat=0 prepan=1
+PASS two laps first=-1 pause=0 repeat=1 prepan=1
+PASS two laps first=1 pause=0 repeat=1 prepan=1
+PASS two laps first=-1 pause=1 repeat=1 prepan=1
+PASS two laps first=1 pause=1 repeat=1 prepan=1
+PASS seq 147 side -1 travel 589.0 mm yaw 4 mask 0c -> follow
+PASS seq 209 side -1 travel 485.1 mm yaw 7 mask 0c -> follow
+PASS seq 0 side 1 travel 741.9 mm yaw -7 mask 30 -> follow
+PASS transient blank, wide stripe, split mask and shoulder after old travel cutoff
+PASS temporary track loss and wide patch continue, sustained loss bounded
+PASS simulation -1  20 0 exit yaw=-0.7 y=78.1 final yaw=-5.9 ok dY29.8 X225.0
+PASS simulation -1  40 0 exit yaw=-1.4 y=76.4 final yaw=-5.6 ok dY26.8 X241.3
+PASS simulation -1  60 0 exit yaw=-1.4 y=76.9 final yaw=-5.4 ok dY22.9 X273.8
+PASS simulation -1  80 0 exit yaw=-1.3 y=76.9 final yaw=-5.4 ok dY21.9 X287.7
+PASS simulation -1 100 0 exit yaw=-1.5 y=76.7 final yaw=-5.4 ok dY22.2 X285.6
+PASS simulation  1  20 0 exit yaw=+9.1 y=-75.6 final yaw=+5.9 ok dY-29.7 X197.5
+PASS simulation  1  40 0 exit yaw=+8.8 y=-74.3 final yaw=+5.6 ok dY-26.7 X213.1
+PASS simulation  1  60 0 exit yaw=+8.8 y=-73.6 final yaw=+5.4 ok dY-23.1 X235.9
+PASS simulation  1  80 0 exit yaw=+8.7 y=-73.8 final yaw=+5.4 ok dY-22.3 X244.3
+PASS simulation  1 100 0 exit yaw=+8.7 y=-73.5 final yaw=+5.3 ok dY-21.9 X247.8
+PASS simulation -1  20 1 exit yaw=+0.1 y=81.0 final yaw=-5.9 ok dY29.7 X239.6
+PASS simulation -1  40 1 exit yaw=+0.3 y=81.4 final yaw=-5.6 ok dY27.3 X262.9
+PASS simulation -1  60 1 exit yaw=+1.0 y=82.6 final yaw=-5.4 ok dY23.7 X299.1
+PASS simulation -1  80 1 exit yaw=+0.9 y=83.2 final yaw=-5.4 ok dY23.1 X312.0
+PASS simulation -1 100 1 exit yaw=+0.8 y=83.7 final yaw=-5.3 ok dY22.3 X327.4
+PASS simulation  1  20 1 exit yaw=+10.0 y=-80.5 final yaw=+5.9 ok dY-29.7 X214.5
+PASS simulation  1  40 1 exit yaw=+10.3 y=-80.1 final yaw=+5.6 ok dY-27.4 X228.7
+PASS simulation  1  60 1 exit yaw=+10.3 y=-80.1 final yaw=+5.4 ok dY-24.1 X252.8
+PASS simulation  1  80 1 exit yaw=+10.6 y=-80.0 final yaw=+5.3 ok dY-23.6 X257.2
+PASS simulation  1 100 1 exit yaw=+10.7 y=-80.1 final yaw=+5.3 ok dY-22.9 X263.7
+PASS pan single-frame pause=0, 60 deg, sent at +170 ms
+PASS pan single-frame pause=1, 60 deg, sent at +755 ms
+PASS recognized plain and double stripe white at cruise
+PASS return pattern 0, 700 ms blank, interrupted center and stable handoff
+PASS return pattern 1, 700 ms blank, interrupted center and stable handoff
+PASS return pattern 2, 700 ms blank, interrupted center and stable handoff
+PASS return pattern 3, 700 ms blank, interrupted center and stable handoff
+PASS return pattern 4, 700 ms blank, interrupted center and stable handoff
+PASS IMU, encoders, heading, distance and time guards remain active
+PASS 31% replay L/R=117/262 ticks, short reverse -> right reverse -> white restart
+PASS 31% replay L/R=120/262 ticks, short reverse -> right reverse -> white restart
+PASS shared acknowledgement, split 3 and 5 byte replies
+PASS duty=31% brake=74 ms travel=157.6 / 53.8 / 205.2 mm
+PASS duty=31% brake=85 ms travel=158.5 / 54.5 / 204.7 mm
+PASS duty=31% brake=25 ms travel=153.6 / 49.9 / 198.9 mm
+PASS duty=33% brake=74 ms travel=157.4 / 53.5 / 204.3 mm
+PASS duty=33% brake=85 ms travel=158.5 / 54.4 / 205.3 mm
+PASS duty=33% brake=25 ms travel=153.6 / 50.1 / 199.3 mm
+PASS duty=64% brake=74 ms travel=157.2 / 53.8 / 204.7 mm
+PASS duty=64% brake=85 ms travel=158.1 / 54.4 / 205.1 mm
+PASS duty=64% brake=25 ms travel=153.8 / 50.1 / 200.5 mm
+PASS duty=100% brake=74 ms travel=157.5 / 53.8 / 204.5 mm
+PASS duty=100% brake=85 ms travel=158.3 / 56.6 / 205.2 mm
+PASS duty=100% brake=25 ms travel=153.7 / 50.2 / 200.8 mm
+PASS duty=20% brake=74 ms travel=157.3 / 53.7 / 204.4 mm
+PASS duty=20% brake=85 ms travel=158.1 / 54.5 / 205.1 mm
+PASS duty=20% brake=25 ms travel=153.8 / 50.2 / 200.4 mm
+PASS mask=0 slider=33% 3.50/2.40/4.00 reverse=201.6 mm, white -> bar -> follow
+PASS mask=0 slider=100% 3.50/2.40/4.00 reverse=201.7 mm, white -> bar -> follow
+PASS mask=1 slider=33% 3.50/2.40/4.00 reverse=201.6 mm, white -> bar -> follow
+PASS mask=1 slider=100% 3.50/2.40/4.00 reverse=201.7 mm, white -> bar -> follow
+PASS mask=2 slider=33% 3.50/2.40/4.00 reverse=201.6 mm, white -> bar -> follow
+PASS mask=2 slider=100% 3.50/2.40/4.00 reverse=201.7 mm, white -> bar -> follow
+PASS mask=3 slider=33% 3.50/2.40/4.00 reverse=201.6 mm, white -> bar -> follow
+PASS mask=3 slider=100% 3.50/2.40/4.00 reverse=201.7 mm, white -> bar -> follow
+PASS mask=4 slider=33% 3.50/2.40/4.00 reverse=201.6 mm, white -> bar -> follow
+PASS mask=4 slider=100% 3.50/2.40/4.00 reverse=201.7 mm, white -> bar -> follow
+PASS pair 3/1/4, slider=20%, peak=20/20/20, return=200.4 mm, time=4800 ms, start=00, repeat=1, black to line
+PASS pair 3/1/4, slider=20%, peak=20/20/20, return=200.4 mm, time=4800 ms, start=ff, repeat=0, black to line
+PASS pair 3/1/4, slider=20%, peak=20/20/20, return=200.4 mm, time=4800 ms, start=18, repeat=1, black to line
+PASS pair 3/1/4, slider=50%, peak=50/50/50, return=200.0 mm, time=2990 ms, start=00, repeat=1, black to line
+PASS pair 3/1/4, slider=50%, peak=50/50/50, return=200.0 mm, time=2990 ms, start=ff, repeat=0, black to line
+PASS pair 3/1/4, slider=50%, peak=50/50/50, return=200.0 mm, time=2990 ms, start=18, repeat=1, black to line
+PASS pair 3/1/4, slider=70%, peak=70/70/70, return=199.7 mm, time=2835 ms, start=00, repeat=1, black to line
+PASS pair 3/1/4, slider=70%, peak=70/70/70, return=199.7 mm, time=2835 ms, start=ff, repeat=0, black to line
+PASS pair 3/1/4, slider=70%, peak=70/70/70, return=199.7 mm, time=2835 ms, start=18, repeat=1, black to line
+PASS pair 3/1/4, slider=100%, peak=100/100/100, return=200.8 mm, time=2800 ms, start=00, repeat=1, black to line
+PASS pair 3/1/4, slider=100%, peak=100/100/100, return=200.8 mm, time=2800 ms, start=ff, repeat=0, black to line
+PASS pair 3/1/4, slider=100%, peak=100/100/100, return=200.8 mm, time=2800 ms, start=18, repeat=1, black to line
+PASS MG996R side=-1 pause=0 slew=900 target=1833 us reached=70 sent=0 centered=315 ms
+PASS MG996R side=-1 pause=0 slew=500 target=1833 us reached=70 sent=0 centered=315 ms
+PASS MG996R side=-1 pause=1 slew=900 target=1833 us reached=370 sent=0 centered=1005 ms
+PASS MG996R side=-1 pause=1 slew=500 target=1833 us reached=665 sent=0 centered=1510 ms
+PASS MG996R side=+1 pause=0 slew=900 target=1167 us reached=70 sent=0 centered=315 ms
+PASS MG996R side=+1 pause=0 slew=500 target=1167 us reached=70 sent=0 centered=315 ms
+PASS MG996R side=+1 pause=1 slew=900 target=1167 us reached=370 sent=0 centered=1005 ms
+PASS MG996R side=+1 pause=1 slew=500 target=1167 us reached=670 sent=0 centered=1515 ms
+PASS coast 41.45 mm side=-1 repeated frame count=38, settled before restart
+PASS coast 43.23 mm side=-1 repeated frame count=38, settled before restart
+PASS coast 41.45 mm side=+1 repeated frame count=37, settled before restart
+PASS coast 43.23 mm side=+1 repeated frame count=37, settled before restart
+PASS free quarter-turn inputs for four legs
+PASS side=-1 mid-reverse wheel jam stopped
+PASS side=+1 mid-reverse wheel jam stopped
+PASS side=-1 leg=0: 10 cutoffs, throttle reduction and IMU pause
+PASS side=-1 leg=1: 10 cutoffs, throttle reduction and IMU pause
+PASS side=-1 leg=2: 10 cutoffs, throttle reduction and IMU pause
+PASS side=+1 leg=0: 10 cutoffs, throttle reduction and IMU pause
+PASS side=+1 leg=1: 10 cutoffs, throttle reduction and IMU pause
+PASS side=+1 leg=2: 10 cutoffs, throttle reduction and IMU pause
+REPLAY right, white 55.6 mm, steering at 100 ms -0.780, result follow
+PASS bounded search, encoder/IMU faults, mapped bend, no turn before second bar
+PASS side -1: centered bypass, edge priority, dropout, split marks, 40 ms stable center
+PASS model offset -10 mm lag 55 ms: center at 24.8 mm, sensor -4.8 mm, yaw +1.5 deg, next 1m peak 6.0 mm
+PASS model offset -10 mm lag 100 ms: center at 27.6 mm, sensor -4.8 mm, yaw +1.6 deg, next 1m peak 6.3 mm
+PASS model offset -20 mm lag 55 ms: center at 47.3 mm, sensor -4.8 mm, yaw +4.2 deg, next 1m peak 6.4 mm
+PASS model offset -20 mm lag 100 ms: center at 47.9 mm, sensor -4.5 mm, yaw +4.3 deg, next 1m peak 7.3 mm
+PASS model offset -30 mm lag 55 ms: center at 63.8 mm, sensor -4.6 mm, yaw +6.7 deg, next 1m peak 7.5 mm
+PASS model offset -30 mm lag 100 ms: center at 63.8 mm, sensor -4.4 mm, yaw +6.9 deg, next 1m peak 9.3 mm
+PASS model offset -40 mm lag 55 ms: center at 80.8 mm, sensor -4.4 mm, yaw +9.0 deg, next 1m peak 9.0 mm
+PASS model offset -40 mm lag 100 ms: center at 80.8 mm, sensor -4.1 mm, yaw +9.2 deg, next 1m peak 13.1 mm
+PASS model offset -50 mm lag 55 ms: center at 96.8 mm, sensor -4.3 mm, yaw +11.1 deg, next 1m peak 14.6 mm
+PASS model offset -50 mm lag 100 ms: center at 96.8 mm, sensor -4.0 mm, yaw +11.4 deg, next 1m peak 15.1 mm
+PASS model offset -60 mm lag 55 ms: center at 116.6 mm, sensor -4.2 mm, yaw +13.1 deg, next 1m peak 15.0 mm
+PASS model offset -60 mm lag 100 ms: center at 116.6 mm, sensor -3.9 mm, yaw +13.4 deg, next 1m peak 16.0 mm
+PASS side +1: centered bypass, edge priority, dropout, split marks, 40 ms stable center
+PASS model offset +10 mm lag 55 ms: center at 24.8 mm, sensor +4.8 mm, yaw -1.5 deg, next 1m peak 5.9 mm
+PASS model offset +10 mm lag 100 ms: center at 27.6 mm, sensor +4.8 mm, yaw -1.6 deg, next 1m peak 6.3 mm
+PASS model offset +20 mm lag 55 ms: center at 47.3 mm, sensor +4.8 mm, yaw -4.2 deg, next 1m peak 6.4 mm
+PASS model offset +20 mm lag 100 ms: center at 47.9 mm, sensor +4.5 mm, yaw -4.3 deg, next 1m peak 7.3 mm
+PASS model offset +30 mm lag 55 ms: center at 63.8 mm, sensor +4.6 mm, yaw -6.7 deg, next 1m peak 7.5 mm
+PASS model offset +30 mm lag 100 ms: center at 63.8 mm, sensor +4.4 mm, yaw -6.9 deg, next 1m peak 9.3 mm
+PASS model offset +40 mm lag 55 ms: center at 80.8 mm, sensor +4.4 mm, yaw -9.0 deg, next 1m peak 9.0 mm
+PASS model offset +40 mm lag 100 ms: center at 80.8 mm, sensor +4.1 mm, yaw -9.2 deg, next 1m peak 13.0 mm
+PASS model offset +50 mm lag 55 ms: center at 96.8 mm, sensor +4.3 mm, yaw -11.1 deg, next 1m peak 14.5 mm
+PASS model offset +50 mm lag 100 ms: center at 96.8 mm, sensor +4.0 mm, yaw -11.4 deg, next 1m peak 15.1 mm
+PASS model offset +60 mm lag 55 ms: center at 116.6 mm, sensor +4.2 mm, yaw -13.1 deg, next 1m peak 14.9 mm
+PASS model offset +60 mm lag 100 ms: center at 116.6 mm, sensor +3.9 mm, yaw -13.4 deg, next 1m peak 16.0 mm
+PASS path side=-1 q=4/2 pct=20 lag=55 bias=-0.08 L/R=62.3/205.6 reverse=-56.1/-23.4 return=-78.7/-259.7 yaw=-44.39 rejoin=-0.72 frames=56
+PASS path side=-1 q=4/2 pct=60 lag=55 bias=-0.08 L/R=61.6/205.6 reverse=-54.6/-22.6 return=-76.9/-256.8 yaw=-43.85 rejoin=-1.15 frames=30
+PASS path side=-1 q=4/2 pct=100 lag=55 bias=-0.08 L/R=61.5/205.4 reverse=-55.1/-22.8 return=-76.7/-256.5 yaw=-43.85 rejoin=-1.40 frames=28
+PASS path side=-1 q=4/2 pct=20 lag=100 bias=-0.08 L/R=62.3/205.6 reverse=-59.7/-24.9 return=-79.8/-263.2 yaw=-44.43 rejoin=-0.68 frames=57
+PASS path side=-1 q=4/2 pct=60 lag=100 bias=-0.08 L/R=61.6/205.6 reverse=-65.0/-26.9 return=-80.1/-267.5 yaw=-44.03 rejoin=-1.66 frames=31
+PASS path side=-1 q=4/2 pct=100 lag=100 bias=-0.08 L/R=61.5/205.4 reverse=-66.3/-27.4 return=-82.2/-274.9 yaw=-43.89 rejoin=-1.38 frames=29
+PASS path side=-1 q=4/2 pct=20 lag=55 bias=+0.00 L/R=73.2/205.5 reverse=-53.7/-19.1 return=-91.0/-255.6 yaw=-44.33 rejoin=-0.67 frames=58
+PASS path side=-1 q=4/2 pct=60 lag=55 bias=+0.00 L/R=72.4/205.7 reverse=-52.1/-18.4 return=-88.4/-251.7 yaw=-43.81 rejoin=-1.29 frames=30
+PASS path side=-1 q=4/2 pct=100 lag=55 bias=+0.00 L/R=72.2/205.4 reverse=-52.6/-18.5 return=-88.5/-252.3 yaw=-43.82 rejoin=-1.40 frames=28
+PASS path side=-1 q=4/2 pct=20 lag=100 bias=+0.00 L/R=73.2/205.5 reverse=-57.6/-20.5 return=-92.2/-258.9 yaw=-44.39 rejoin=-0.67 frames=58
+PASS path side=-1 q=4/2 pct=60 lag=100 bias=+0.00 L/R=72.4/205.7 reverse=-62.2/-21.9 return=-92.8/-264.2 yaw=-43.99 rejoin=-1.42 frames=31
+PASS path side=-1 q=4/2 pct=100 lag=100 bias=+0.00 L/R=72.2/205.4 reverse=-63.4/-22.3 return=-94.5/-269.1 yaw=-43.85 rejoin=-1.54 frames=29
+PASS path side=-1 q=4/2 pct=20 lag=55 bias=+0.08 L/R=85.8/205.2 reverse=-50.8/-15.4 return=-104.9/-251.0 yaw=-44.30 rejoin=-0.64 frames=60
+PASS path side=-1 q=4/2 pct=60 lag=55 bias=+0.08 L/R=84.8/205.4 reverse=-48.9/-14.7 return=-101.5/-246.0 yaw=-43.75 rejoin=-1.41 frames=31
+PASS path side=-1 q=4/2 pct=100 lag=55 bias=+0.08 L/R=84.8/205.5 reverse=-48.8/-14.7 return=-101.7/-247.0 yaw=-43.75 rejoin=-1.47 frames=28
+PASS path side=-1 q=4/2 pct=20 lag=100 bias=+0.08 L/R=85.8/205.2 reverse=-55.1/-16.7 return=-106.4/-254.6 yaw=-44.39 rejoin=-0.59 frames=60
+PASS path side=-1 q=4/2 pct=60 lag=100 bias=+0.08 L/R=84.8/205.4 reverse=-58.3/-17.5 return=-106.2/-257.5 yaw=-43.85 rejoin=-1.53 frames=31
+PASS path side=-1 q=4/2 pct=100 lag=100 bias=+0.08 L/R=84.8/205.5 reverse=-59.3/-17.8 return=-109.2/-265.0 yaw=-43.90 rejoin=-1.41 frames=29
+PASS path side=-1 q=3/3 pct=30 lag=70 bias=+0.00 L/R=54.3/153.6 reverse=-98.3/-34.8 return=-86.0/-243.6 yaw=-42.38 rejoin=-1.18 frames=39
+PASS path side=+1 q=3/2 pct=20 lag=55 bias=-0.08 L/R=153.7/64.2 reverse=-30.9/-101.8 return=-201.9/-84.4 yaw=43.90 rejoin=8.80 frames=56
+PASS path side=+1 q=3/2 pct=60 lag=55 bias=-0.08 L/R=153.5/63.4 reverse=-30.6/-101.8 return=-201.3/-83.1 yaw=43.49 rejoin=8.88 frames=33
+PASS path side=+1 q=3/2 pct=100 lag=55 bias=-0.08 L/R=153.7/63.5 reverse=-30.6/-102.1 return=-201.4/-83.1 yaw=43.51 rejoin=9.05 frames=31
+PASS path side=+1 q=3/2 pct=20 lag=100 bias=-0.08 L/R=153.7/64.2 reverse=-30.9/-101.8 return=-201.9/-84.4 yaw=43.27 rejoin=8.66 frames=56
+PASS path side=+1 q=3/2 pct=60 lag=100 bias=-0.08 L/R=153.5/63.4 reverse=-30.6/-101.8 return=-201.3/-83.1 yaw=41.60 rejoin=8.96 frames=33
+PASS path side=+1 q=3/2 pct=100 lag=100 bias=-0.08 L/R=153.7/63.5 reverse=-30.6/-102.1 return=-201.4/-83.1 yaw=41.41 rejoin=9.53 frames=31
+PASS path side=+1 q=3/2 pct=20 lag=55 bias=+0.00 L/R=153.8/54.8 reverse=-36.3/-101.9 return=-201.7/-71.8 yaw=43.73 rejoin=9.31 frames=54
+PASS path side=+1 q=3/2 pct=60 lag=55 bias=+0.00 L/R=153.5/54.0 reverse=-35.9/-101.8 return=-201.0/-70.7 yaw=43.30 rejoin=9.38 frames=32
+PASS path side=+1 q=3/2 pct=100 lag=55 bias=+0.00 L/R=153.7/54.0 reverse=-35.9/-101.9 return=-201.7/-70.9 yaw=43.24 rejoin=9.37 frames=31
+PASS path side=+1 q=3/2 pct=20 lag=100 bias=+0.00 L/R=153.8/54.8 reverse=-36.3/-101.9 return=-201.7/-71.8 yaw=43.11 rejoin=9.20 frames=54
+PASS path side=+1 q=3/2 pct=60 lag=100 bias=+0.00 L/R=153.5/54.0 reverse=-35.9/-101.8 return=-201.0/-70.7 yaw=41.40 rejoin=9.50 frames=32
+PASS path side=+1 q=3/2 pct=100 lag=100 bias=+0.00 L/R=153.7/54.0 reverse=-35.9/-101.9 return=-201.7/-70.9 yaw=41.12 rejoin=9.82 frames=31
+PASS path side=+1 q=3/2 pct=20 lag=55 bias=+0.08 L/R=153.6/46.6 reverse=-42.6/-101.9 return=-200.9/-60.9 yaw=43.60 rejoin=9.83 frames=53
+PASS path side=+1 q=3/2 pct=60 lag=55 bias=+0.08 L/R=153.2/45.9 reverse=-42.0/-101.6 return=-202.4/-60.7 yaw=43.12 rejoin=9.50 frames=32
+PASS path side=+1 q=3/2 pct=100 lag=55 bias=+0.08 L/R=153.5/46.0 reverse=-42.2/-102.1 return=-201.1/-60.2 yaw=43.18 rejoin=9.93 frames=31
+PASS path side=+1 q=3/2 pct=20 lag=100 bias=+0.08 L/R=153.6/46.6 reverse=-42.6/-101.9 return=-200.9/-60.9 yaw=43.00 rejoin=9.76 frames=53
+PASS path side=+1 q=3/2 pct=60 lag=100 bias=+0.08 L/R=153.2/45.9 reverse=-42.0/-101.6 return=-202.4/-60.7 yaw=41.21 rejoin=9.63 frames=32
+PASS path side=+1 q=3/2 pct=100 lag=100 bias=+0.08 L/R=153.5/46.0 reverse=-42.2/-102.1 return=-201.1/-60.2 yaw=41.03 rejoin=10.32 frames=31
+PASS path side=+1 q=2/3 pct=30 lag=70 bias=+0.00 L/R=101.8/36.0 reverse=-54.3/-153.6 return=-202.1/-71.4 yaw=42.98 rejoin=8.83 frames=38
+PASS pivot 12 complete runs, 6 patch orders, 2 address draws, 445 mm gap and second bar
+PASS pan swapped L/C/R 2150/1720/850, steering independent
+PASS pan jog 1800/1720/1640, clipped to nearer endpoints
+pan destination 2150 us in 175 ms
+pan destination 850 us in 520 ms
+pan destination 1720 us in 350 ms
+PASS pan speed bounds, reversal, delayed tick and center return
+PASS drift side=-1 map_dir=-1 lap=1 brake=55 ms outer=100, 90 mm off, stable handover, no repeat.
+PASS drift side=-1 map_dir=0 lap=2 brake=55 ms outer=100, 90 mm off, stable handover, no repeat.
+PASS drift side=-1 map_dir=1 lap=1 brake=55 ms outer=100, 90 mm off, stable handover, no repeat.
+PASS drift side=1 map_dir=-1 lap=1 brake=55 ms outer=100, 90 mm off, stable handover, no repeat.
+PASS drift side=1 map_dir=0 lap=2 brake=55 ms outer=100, 90 mm off, stable handover, no repeat.
+PASS drift side=1 map_dir=1 lap=1 brake=55 ms outer=100, 90 mm off, stable handover, no repeat.
+PASS drift 16 entry vetoes and reduced split mode
+PASS drift brake released on gap, sensor failure, timeout, yaw error and flickering line
+PASS drift 44 dps sweep across center vetoes false white, settled center restores white gate
+PASS drift edge rejection, centered white parking, mirrored brakes and stop override
+PASS side=-1 outer=100.0 inner=35.0 peak=65.0% duration=115 ms, center release.
+PASS side=-1 outer=100.0 inner=52.0 peak=48.0% duration=110 ms, center release.
+PASS side=1 outer=100.0 inner=35.0 peak=65.0% duration=110 ms, center release.
+PASS side=1 outer=100.0 inner=52.0 peak=48.0% duration=110 ms, center release.
+PASS ordinary split on opt-out, offline sensors or recording; sharp outward loss vs mapped gap.
+PASS 7 degree overshoot either side: stop and settle before opposite correction.
+PASS 36 high-slip simulated U-turns, 24/100% command, both directions, settled within 3 deg.
+PASS both race bends: sustained corner trigger, outer drive, dedicated race split and exit release.
+PASS spinning tyres without chassis progress stop; gyro gap estimate fades.
+PASS 240 mixed laps: random/absent strips, 5 start modes, 1-8 laps, 100% duty.
+PASS 42 real-entry scenarios: 0x30 at 8210/8238 mm, 2-8 laps, both rear bumper references.
+PASS no-paint 9.90 m deadline with recovered gyro, lap two remains active.
+PASS independent wheel turn corroboration during missing IMU data.
+PASS 445 mm blank after 0x0c or 0x30 within bar rearm range; no duplicate event.
+PASS repeated 50 ms gyro gaps, stationary hold, stale yaw exclusion and persistent outage stop.
+PASS opposed rear motor commands in both directions, linkage lead and same-direction fault.
+PASS 64 race cases: CW/CCW, 1-8 laps, 445 mm parking/through and unpainted closure.
+PASS straight distance alone cannot impersonate a circuit.
+PASS full-lap mode ignores a late 445 mm strip and stops at 19800 mm.
+PASS forward/reverse curved 445 mm blank, map wrap, recovery and odometry veto.
+PASS two bars separated by 445 mm with and without a stop.
+PASS sustained blank exceeds 600 mm and stops.
+PASS path side=-1 q=4/2 pct=30 lag=80 bias=+0.05 L/R=80.3/205.5 reverse=-53.3/-17.1 return=-98.2/-251.5 yaw=-43.95 rejoin=-1.10 frames=41
+PASS path side=+1 q=3/2 pct=30 lag=80 bias=+0.05 L/R=153.6/49.1 reverse=-39.7/-101.7 return=-201.0/-64.3 yaw=42.96 rejoin=9.56 frames=39
+PASS fixed optical module, asymmetric wheel feedback, return to original heading.
+PASS held U-turn limits, automatic stop, dropout and stall, full reverse range.
+PASS 712 race command combinations, invalid fields and stationary mount checks.
+PASS G2 map yaw sign and invalid gyro fallback.
+PASS G2 mirrored straights, forward/reverse local guidance without false lock.
+PASS G2 marked lap continuity and optical veto on blank.
+PASS G2 inner bridge assignment, both directions and reverse
+PASS G2 intermittent ready bit and vertical impact age limit
+PASS G2 independent left/right PCNT and clockwise yaw sign
+PASS G2 forward/reverse defaults and encoder polarity
+PASS G2 gyro gap, tilt, saturation and four-sample moving recovery
+PASS G2 256 masks, spikes, sweep, bar, gap and timestamp rollover
+PASS G2 odometry mismatch, differential exclusion and recovery
+PASS 12 runs: six A/B/C orders, both address assignments, B blank gap, one attempt per marker.
+PASS bounded lost-line approach, verified-stop timeout and explicit all-white launch.
+PASS short gap outside the gate window does not count, and no finish paint keeps race active.
+MODEL R=0.40m pitch=9mm servo-lag=55ms odo=+0.0% laps=2 error_max=18.2mm finished
+MODEL R=0.50m pitch=8mm servo-lag=85ms odo=+2.0% laps=2 error_max=16.4mm finished
+MODEL R=0.62m pitch=10mm servo-lag=100ms odo=-2.5% laps=2 error_max=18.2mm finished
+PASS three synthetic bicycle-model runs with sampled eight-bit optics and noisy masks.
+PASS G2 shared split cap on both sides, tail release, AI and classic settled agreement.
+PASS G2 signed gyro turn relief, right-biased axle assistance and optical fallback.
+PASS stationary acquisition and steering from the outermost sensor.
+PASS eight-channel observation, symmetric steering, corner PWM, braking and smooth reacquisition.
+PASS live duty reaches the selected limit with a ramp, and lower settings cap both wheels.
+PASS high-speed jump confirmation, automatic deceleration, differential-only turns and loss braking.
+PASS thin-line transitions, short gaps, outer-channel turns in both directions, and tight-turn limits.
+PASS 5-second loss window, resumption after 1 second, and stable opposite-side confirmation.
+PASS raw edge sweep, straight-run readiness, bounded recovery, early steering and no blind acceleration.
+PASS independent servo center, both endpoint orders, and valid PWM frame bounds.
+PASS 100% center chatter, confirmed 90/78/65 tiers, deceleration slew and distance preview reset.
+PASS encoder-speed steering, 65% search, 5-second stop, and staged rejoin.
+PASS opposite loss after a fast return softens only the initial impulse.
+PASS both modes hold 65% with repeated loss and no confirmed line.
+PASS inward raw sweep releases old steering and differential before confirmed reacquisition.
+PASS repeated quick steering reversals reduce duty to 65%, with faster acceleration after settling.
+PASS right-only steering compensation, exact left behavior, and calibrated end limit.
+PASS adjacent raw sweep leads the filter, AI can confirm the first step, and isolated spikes are ignored.
+PASS high-speed inner-wheel assist in both directions, full outer duty, and smooth unwind.
+PASS 30% left and right rear assist on bends and loss, quiet straight.
+PASS differential speed feedback, invalid-encoder fallback, and adjustable rear assist.
+PASS AI inference on a central transition and history reset after a capture gap.
+PASS no-map return releases both axles, rejects single spikes and preserves bounded settling credit.
+MODEL path k=2.5, line 17 mm, pitch 9 mm, servo lag 55 ms: 4.00 m elapsed 11.51 s, max sensor offset 6.1 mm.
+MODEL path k=3.7, line 19 mm, pitch 10 mm, servo lag 78 ms: 4.00 m elapsed 14.41 s, max sensor offset 16.6 mm.
+MODEL path k=4.5, line 21 mm, pitch 11 mm, servo lag 100 ms: 4.00 m elapsed 15.34 s, max sensor offset 23.1 mm.
+MODEL path k=2.5, line 17 mm, pitch 9 mm, servo lag 55 ms: 4.00 m elapsed 5.98 s, max sensor offset 9.1 mm.
+MODEL path k=2.5, line 17 mm, pitch 9 mm, servo lag 55 ms: 8.00 m elapsed 4.94 s, max sensor offset 16.9 mm.
+MODEL path k=3.7, line 19 mm, pitch 10 mm, servo lag 75 ms: 8.01 m elapsed 5.18 s, max sensor offset 29.6 mm.
+MODEL path k=2.8, line 19 mm, pitch 10 mm, servo lag 85 ms: 8.00 m elapsed 4.99 s, max sensor offset 26.7 mm.
+MODEL path k=2.5, line 17 mm, pitch 9 mm, servo lag 60 ms: 8.00 m elapsed 4.94 s, max sensor offset 17.7 mm.
+PASS eight eight-channel bicycle-model runs, including four at 100% pure differential.
+MODEL path k=2.5, line 25 mm, pitch 8 mm, servo lag 55 ms: 8.00 m elapsed 6.59 s, max sensor offset 12.0 mm.
+PASS 25 mm line with four centered probes, 70% pure algorithm, AI and map disabled.
+PASS speed-scaled bend lead and sustained wheel mismatch fallback.
+PASS marked start, lap wrap, optional patch prediction and sustained swing fallback.
+PASS 30% lap capture, distinct 50% localization, arbitrary start, 100% release and lost odometry fallback.
+PASS map owns steering and rear split across transient opposing optics and white gaps, then falls back to 50%; live speed and independent tail work.
+PASS no high speed or false position lock on an indistinguishable repeated track.
+PASS map sweep handoff, no blind launch, warm-up odometry and stable relock.
+PASS unmapped tail requires sustained turn and cancels at center.

@@ -1,0 +1,3 @@
+PASS 390 first field, bounds, revision, 80 cm, lap clock, 0 cm, legacy fallback
+PASS 1536 first field, bounds, revision, 80 cm, lap clock, 0 cm, legacy fallback
+PASS 320 first field, bounds, revision, 80 cm, lap clock, 0 cm, legacy fallback

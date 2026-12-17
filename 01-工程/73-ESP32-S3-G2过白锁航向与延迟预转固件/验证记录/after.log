@@ -1,0 +1,3 @@
+d40592482b14 1.6.51-g2 ota_0 d48df8e50f7b0386c721f57242348ec5f3796249f8fd9292e6d190e311d324a6 age 5 pending False
+('{"start": 250, "patches": [{"mm": 7700, "kind": "A"}, {"mm": 2750, "kind": "B"}, {"mm": 5250, "kind": "C"}]}',)
+PASS OTA image, web and empty mailbox

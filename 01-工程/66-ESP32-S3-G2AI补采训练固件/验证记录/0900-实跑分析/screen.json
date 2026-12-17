@@ -1,0 +1,1664 @@
+[
+  {
+    "id": "132d8070-00000001",
+    "serial": 1,
+    "req": 70,
+    "tail": false,
+    "params": "c4e5a659e8ac1e59",
+    "sha256": "c93840cee6f63fc4235af407f8235f2408ee4a43d02bf41a1472a8ebbde31279",
+    "policy": "base",
+    "laps": [
+      14755,
+      28595
+    ],
+    "frames": 5720,
+    "clean_segments": 38,
+    "hz": 200.0,
+    "raw": 28600,
+    "miss": 0,
+    "late": 0,
+    "loss_ms": 0.0,
+    "preview_applied": 0,
+    "label_candidates": 4256,
+    "preview_in_candidates": 0,
+    "candidate_ranges": [
+      [
+        334,
+        828
+      ],
+      [
+        890,
+        934
+      ],
+      [
+        999,
+        1330
+      ],
+      [
+        1390,
+        1442
+      ],
+      [
+        1494,
+        2220
+      ],
+      [
+        2277,
+        2814
+      ],
+      [
+        2875,
+        2938
+      ],
+      [
+        2973,
+        3582
+      ],
+      [
+        3642,
+        3684
+      ],
+      [
+        3750,
+        4080
+      ],
+      [
+        4139,
+        4179
+      ],
+      [
+        4243,
+        4282
+      ],
+      [
+        4348,
+        4372
+      ],
+      [
+        4430,
+        4743
+      ],
+      [
+        4914,
+        5070
+      ],
+      [
+        5127,
+        5545
+      ],
+      [
+        5603,
+        5641
+      ]
+    ],
+    "quarantine_ranges": [],
+    "exits": [
+      {
+        "lap": 1,
+        "start": 1611,
+        "time_ms": 8055.08,
+        "pos": 5134,
+        "speed": 739,
+        "start_yaw": 21.6,
+        "min_yaw": -8.3,
+        "max_yaw": 21.6,
+        "span": 29.900000000000002,
+        "min_pulse": 1633,
+        "max_pulse": 1775,
+        "min_diff": -14,
+        "max_diff": 0,
+        "applied": 0,
+        "loss_ms": 0.0,
+        "severe": false,
+        "late": 0,
+        "missed": 0,
+        "first_reverse_ms": null,
+        "first_reverse_ai": null
+      },
+      {
+        "lap": 2,
+        "start": 4357,
+        "time_ms": 21784.92,
+        "pos": 5055,
+        "speed": 713,
+        "start_yaw": 67.7,
+        "min_yaw": -50.7,
+        "max_yaw": 67.7,
+        "span": 118.4,
+        "min_pulse": 1390,
+        "max_pulse": 1936,
+        "min_diff": -17,
+        "max_diff": 0,
+        "applied": 0,
+        "loss_ms": 0.0,
+        "severe": false,
+        "late": 0,
+        "missed": 0,
+        "first_reverse_ms": 170.4,
+        "first_reverse_ai": false
+      }
+    ]
+  },
+  {
+    "id": "132d8070-00000002",
+    "serial": 2,
+    "req": 70,
+    "tail": false,
+    "params": "c4e5a659e8ac1e59",
+    "sha256": "3b0eb61a4ad080d24bd04622c0024ba768da685869ce516c8096a65066eaf871",
+    "policy": "base",
+    "laps": [
+      15034,
+      28834
+    ],
+    "frames": 5767,
+    "clean_segments": 37,
+    "hz": 199.97,
+    "raw": 28839,
+    "miss": 1,
+    "late": 0,
+    "loss_ms": 30.1,
+    "preview_applied": 0,
+    "label_candidates": 4168,
+    "preview_in_candidates": 0,
+    "candidate_ranges": [
+      [
+        345,
+        725
+      ],
+      [
+        931,
+        1040
+      ],
+      [
+        1096,
+        1347
+      ],
+      [
+        1405,
+        2296
+      ],
+      [
+        2353,
+        2442
+      ],
+      [
+        2499,
+        2784
+      ],
+      [
+        2844,
+        2888
+      ],
+      [
+        2953,
+        2994
+      ],
+      [
+        3028,
+        3628
+      ],
+      [
+        3691,
+        3737
+      ],
+      [
+        3801,
+        4117
+      ],
+      [
+        4176,
+        4218
+      ],
+      [
+        4275,
+        4797
+      ],
+      [
+        4963,
+        5009
+      ],
+      [
+        5068,
+        5187
+      ],
+      [
+        5247,
+        5583
+      ],
+      [
+        5641,
+        5692
+      ]
+    ],
+    "quarantine_ranges": [
+      [
+        763,
+        769
+      ]
+    ],
+    "exits": [
+      {
+        "lap": 1,
+        "start": 1640,
+        "time_ms": 8200.0,
+        "pos": 5022,
+        "speed": 733,
+        "start_yaw": 26.7,
+        "min_yaw": -11.2,
+        "max_yaw": 27.9,
+        "span": 39.099999999999994,
+        "min_pulse": 1600,
+        "max_pulse": 1805,
+        "min_diff": -16,
+        "max_diff": 0,
+        "applied": 0,
+        "loss_ms": 0.0,
+        "severe": false,
+        "late": 0,
+        "missed": 0,
+        "first_reverse_ms": null,
+        "first_reverse_ai": null
+      },
+      {
+        "lap": 2,
+        "start": 4393,
+        "time_ms": 21965.07,
+        "pos": 4986,
+        "speed": 713,
+        "start_yaw": 33.1,
+        "min_yaw": -7.8,
+        "max_yaw": 33.1,
+        "span": 40.9,
+        "min_pulse": 1638,
+        "max_pulse": 1773,
+        "min_diff": -16,
+        "max_diff": 0,
+        "applied": 0,
+        "loss_ms": 0.0,
+        "severe": false,
+        "late": 0,
+        "missed": 0,
+        "first_reverse_ms": null,
+        "first_reverse_ai": null
+      }
+    ]
+  },
+  {
+    "id": "132d8070-00000003",
+    "serial": 3,
+    "req": 70,
+    "tail": true,
+    "params": "c4e5a659e8ac1e59",
+    "sha256": "2bb8ca29d7251dbf73e9597091264acac9872d3a063fe88fedc3612f80321adb",
+    "policy": "base",
+    "laps": [
+      15059,
+      29179
+    ],
+    "frames": 5835,
+    "clean_segments": 35,
+    "hz": 199.93,
+    "raw": 29183,
+    "miss": 2,
+    "late": 0,
+    "loss_ms": 74.6,
+    "preview_applied": 0,
+    "label_candidates": 4345,
+    "preview_in_candidates": 0,
+    "candidate_ranges": [
+      [
+        339,
+        701
+      ],
+      [
+        932,
+        1383
+      ],
+      [
+        1442,
+        1501
+      ],
+      [
+        1560,
+        2759
+      ],
+      [
+        2815,
+        2885
+      ],
+      [
+        3032,
+        3535
+      ],
+      [
+        3759,
+        4019
+      ],
+      [
+        4266,
+        4331
+      ],
+      [
+        4390,
+        5589
+      ],
+      [
+        5644,
+        5821
+      ]
+    ],
+    "quarantine_ranges": [
+      [
+        736,
+        743
+      ],
+      [
+        3571,
+        3579
+      ]
+    ],
+    "exits": [
+      {
+        "lap": 1,
+        "start": 1625,
+        "time_ms": 8124.3,
+        "pos": 4982,
+        "speed": 751,
+        "start_yaw": 8.6,
+        "min_yaw": -17.1,
+        "max_yaw": 19.6,
+        "span": 36.7,
+        "min_pulse": 1558,
+        "max_pulse": 1811,
+        "min_diff": -17,
+        "max_diff": 0,
+        "applied": 0,
+        "loss_ms": 0.0,
+        "severe": false,
+        "late": 0,
+        "missed": 0,
+        "first_reverse_ms": null,
+        "first_reverse_ai": null
+      },
+      {
+        "lap": 2,
+        "start": 4459,
+        "time_ms": 22304.3,
+        "pos": 5013,
+        "speed": 756,
+        "start_yaw": 9.0,
+        "min_yaw": -14.8,
+        "max_yaw": 16.2,
+        "span": 31.0,
+        "min_pulse": 1600,
+        "max_pulse": 1807,
+        "min_diff": -16,
+        "max_diff": 0,
+        "applied": 0,
+        "loss_ms": 0.0,
+        "severe": false,
+        "late": 0,
+        "missed": 0,
+        "first_reverse_ms": null,
+        "first_reverse_ai": null
+      }
+    ]
+  },
+  {
+    "id": "132d8070-00000004",
+    "serial": 4,
+    "req": 70,
+    "tail": true,
+    "params": "c4e5a659e8ac1e59",
+    "sha256": "4fe65acd1293e95ec796892a861c54fc5accbee740816e2ae968592387edfa04",
+    "policy": "base",
+    "laps": [
+      15109,
+      29219
+    ],
+    "frames": 5844,
+    "clean_segments": 33,
+    "hz": 199.97,
+    "raw": 29223,
+    "miss": 2,
+    "late": 0,
+    "loss_ms": 75.1,
+    "preview_applied": 0,
+    "label_candidates": 4132,
+    "preview_in_candidates": 0,
+    "candidate_ranges": [
+      [
+        350,
+        591
+      ],
+      [
+        1000,
+        1904
+      ],
+      [
+        2075,
+        2271
+      ],
+      [
+        2328,
+        3009
+      ],
+      [
+        3043,
+        3421
+      ],
+      [
+        3926,
+        4193
+      ],
+      [
+        4249,
+        5061
+      ],
+      [
+        5118,
+        5678
+      ],
+      [
+        5737,
+        5830
+      ]
+    ],
+    "quarantine_ranges": [
+      [
+        717,
+        724
+      ],
+      [
+        3559,
+        3567
+      ]
+    ],
+    "exits": []
+  },
+  {
+    "id": "132d8070-00000005",
+    "serial": 5,
+    "req": 90,
+    "tail": false,
+    "params": "c4e5a659e8ac1e59",
+    "sha256": "180511c3f768916c829c36630e971c9334e51fafff31a89c8bef9abb79d26e4f",
+    "policy": "base",
+    "laps": [
+      11774,
+      23090
+    ],
+    "frames": 4614,
+    "clean_segments": 30,
+    "hz": 199.78,
+    "raw": 23085,
+    "miss": 11,
+    "late": 1,
+    "loss_ms": 419.9,
+    "preview_applied": 0,
+    "label_candidates": 2159,
+    "preview_in_candidates": 0,
+    "candidate_ranges": [
+      [
+        282,
+        469
+      ],
+      [
+        749,
+        960
+      ],
+      [
+        1025,
+        1140
+      ],
+      [
+        1312,
+        1664
+      ],
+      [
+        1743,
+        1778
+      ],
+      [
+        2109,
+        2139
+      ],
+      [
+        2278,
+        2338
+      ],
+      [
+        2372,
+        2655
+      ],
+      [
+        2938,
+        2974
+      ],
+      [
+        3453,
+        3826
+      ],
+      [
+        3860,
+        3944
+      ],
+      [
+        4021,
+        4058
+      ],
+      [
+        4121,
+        4314
+      ],
+      [
+        4380,
+        4491
+      ],
+      [
+        4548,
+        4600
+      ]
+    ],
+    "quarantine_ranges": [
+      [
+        553,
+        560
+      ],
+      [
+        2752,
+        2759
+      ],
+      [
+        3142,
+        3194
+      ],
+      [
+        3242,
+        3259
+      ]
+    ],
+    "exits": [
+      {
+        "lap": 1,
+        "start": 1268,
+        "time_ms": 6349.95,
+        "pos": 4893,
+        "speed": 954,
+        "start_yaw": 19.0,
+        "min_yaw": -37.3,
+        "max_yaw": 24.5,
+        "span": 61.8,
+        "min_pulse": 1521,
+        "max_pulse": 1857,
+        "min_diff": -23,
+        "max_diff": 0,
+        "applied": 0,
+        "loss_ms": 0.0,
+        "severe": false,
+        "late": 0,
+        "missed": 0,
+        "first_reverse_ms": null,
+        "first_reverse_ai": null
+      },
+      {
+        "lap": 2,
+        "start": 3539,
+        "time_ms": 17719.91,
+        "pos": 4937,
+        "speed": 924,
+        "start_yaw": 26.0,
+        "min_yaw": -38.5,
+        "max_yaw": 26.0,
+        "span": 64.5,
+        "min_pulse": 1521,
+        "max_pulse": 1863,
+        "min_diff": -23,
+        "max_diff": 0,
+        "applied": 0,
+        "loss_ms": 0.0,
+        "severe": false,
+        "late": 0,
+        "missed": 0,
+        "first_reverse_ms": null,
+        "first_reverse_ai": null
+      }
+    ]
+  },
+  {
+    "id": "132d8070-00000006",
+    "serial": 6,
+    "req": 90,
+    "tail": false,
+    "params": "c4e5a659e8ac1e59",
+    "sha256": "e3e08a8d125581ce547dc08b797edf30ea9465a42f857de71840679090d9cf8c",
+    "policy": "base",
+    "laps": [
+      11459,
+      22279
+    ],
+    "frames": 4454,
+    "clean_segments": 32,
+    "hz": 199.87,
+    "raw": 22279,
+    "miss": 7,
+    "late": 1,
+    "loss_ms": 79.9,
+    "preview_applied": 0,
+    "label_candidates": 2375,
+    "preview_in_candidates": 0,
+    "candidate_ranges": [
+      [
+        234,
+        422
+      ],
+      [
+        725,
+        876
+      ],
+      [
+        957,
+        994
+      ],
+      [
+        1055,
+        1583
+      ],
+      [
+        1662,
+        1696
+      ],
+      [
+        1761,
+        1957
+      ],
+      [
+        2182,
+        2279
+      ],
+      [
+        2313,
+        2597
+      ],
+      [
+        2870,
+        3057
+      ],
+      [
+        3121,
+        3155
+      ],
+      [
+        3213,
+        3387
+      ],
+      [
+        3525,
+        3758
+      ],
+      [
+        3834,
+        3914
+      ],
+      [
+        4061,
+        4129
+      ],
+      [
+        4196,
+        4225
+      ],
+      [
+        4282,
+        4337
+      ]
+    ],
+    "quarantine_ranges": [
+      [
+        484,
+        492
+      ],
+      [
+        2670,
+        2678
+      ]
+    ],
+    "exits": [
+      {
+        "lap": 1,
+        "start": 1165,
+        "time_ms": 5824.54,
+        "pos": 4682,
+        "speed": 924,
+        "start_yaw": 32.7,
+        "min_yaw": -38.0,
+        "max_yaw": 32.7,
+        "span": 70.7,
+        "min_pulse": 1527,
+        "max_pulse": 1835,
+        "min_diff": -23,
+        "max_diff": 0,
+        "applied": 0,
+        "loss_ms": 0.0,
+        "severe": false,
+        "late": 0,
+        "missed": 0,
+        "first_reverse_ms": null,
+        "first_reverse_ai": null
+      },
+      {
+        "lap": 2,
+        "start": 3338,
+        "time_ms": 16690.21,
+        "pos": 4715,
+        "speed": 904,
+        "start_yaw": 47.4,
+        "min_yaw": -43.0,
+        "max_yaw": 47.4,
+        "span": 90.4,
+        "min_pulse": 1527,
+        "max_pulse": 1854,
+        "min_diff": -23,
+        "max_diff": 0,
+        "applied": 0,
+        "loss_ms": 0.0,
+        "severe": false,
+        "late": 1,
+        "missed": 3,
+        "first_reverse_ms": null,
+        "first_reverse_ai": null
+      }
+    ]
+  },
+  {
+    "id": "132d8070-00000007",
+    "serial": 7,
+    "req": 90,
+    "tail": true,
+    "params": "c4e5a659e8ac1e59",
+    "sha256": "9d03e96dff58d4d2e75acafe8a721bafe039d3c70e6bd89b8088219eba95ca4b",
+    "policy": "base",
+    "laps": [
+      11334,
+      22240
+    ],
+    "frames": 4448,
+    "clean_segments": 33,
+    "hz": 199.95,
+    "raw": 22244,
+    "miss": 1,
+    "late": 0,
+    "loss_ms": 79.6,
+    "preview_applied": 0,
+    "label_candidates": 2052,
+    "preview_in_candidates": 0,
+    "candidate_ranges": [
+      [
+        199,
+        377
+      ],
+      [
+        848,
+        890
+      ],
+      [
+        1026,
+        1530
+      ],
+      [
+        1608,
+        1630
+      ],
+      [
+        1691,
+        1714
+      ],
+      [
+        1776,
+        1913
+      ],
+      [
+        1973,
+        2000
+      ],
+      [
+        2131,
+        2254
+      ],
+      [
+        2288,
+        2569
+      ],
+      [
+        2857,
+        3017
+      ],
+      [
+        3097,
+        3131
+      ],
+      [
+        3268,
+        3582
+      ],
+      [
+        3775,
+        3804
+      ],
+      [
+        4118,
+        4162
+      ],
+      [
+        4300,
+        4434
+      ]
+    ],
+    "quarantine_ranges": [
+      [
+        417,
+        424
+      ],
+      [
+        2621,
+        2630
+      ]
+    ],
+    "exits": [
+      {
+        "lap": 1,
+        "start": 1110,
+        "time_ms": 5550.01,
+        "pos": 4557,
+        "speed": 911,
+        "start_yaw": 45.7,
+        "min_yaw": -40.3,
+        "max_yaw": 46.9,
+        "span": 87.19999999999999,
+        "min_pulse": 1521,
+        "max_pulse": 1870,
+        "min_diff": -24,
+        "max_diff": 0,
+        "applied": 0,
+        "loss_ms": 0.0,
+        "severe": false,
+        "late": 0,
+        "missed": 0,
+        "first_reverse_ms": null,
+        "first_reverse_ai": null
+      },
+      {
+        "lap": 2,
+        "start": 3293,
+        "time_ms": 16465.22,
+        "pos": 4568,
+        "speed": 920,
+        "start_yaw": 65.0,
+        "min_yaw": -47.1,
+        "max_yaw": 65.0,
+        "span": 112.1,
+        "min_pulse": 1540,
+        "max_pulse": 1872,
+        "min_diff": -34,
+        "max_diff": 0,
+        "applied": 0,
+        "loss_ms": 0.0,
+        "severe": false,
+        "late": 0,
+        "missed": 0,
+        "first_reverse_ms": null,
+        "first_reverse_ai": null
+      }
+    ]
+  },
+  {
+    "id": "132d8070-00000008",
+    "serial": 8,
+    "req": 90,
+    "tail": true,
+    "params": "c4e5a659e8ac1e59",
+    "sha256": "20c0f69375d2c5b11ff99532be916e0fcab76c3b56566c1e486f4d2ed2b3ce53",
+    "policy": "base",
+    "laps": [
+      11840,
+      23080
+    ],
+    "frames": 4614,
+    "clean_segments": 29,
+    "hz": 199.87,
+    "raw": 23080,
+    "miss": 5,
+    "late": 1,
+    "loss_ms": 1259.8,
+    "preview_applied": 0,
+    "label_candidates": 2087,
+    "preview_in_candidates": 0,
+    "candidate_ranges": [
+      [
+        198,
+        363
+      ],
+      [
+        706,
+        849
+      ],
+      [
+        914,
+        1555
+      ],
+      [
+        1634,
+        1663
+      ],
+      [
+        1725,
+        1749
+      ],
+      [
+        2236,
+        2354
+      ],
+      [
+        2388,
+        2668
+      ],
+      [
+        3330,
+        3653
+      ],
+      [
+        3789,
+        3886
+      ],
+      [
+        4025,
+        4050
+      ],
+      [
+        4220,
+        4263
+      ],
+      [
+        4343,
+        4383
+      ],
+      [
+        4440,
+        4599
+      ]
+    ],
+    "quarantine_ranges": [
+      [
+        399,
+        406
+      ],
+      [
+        412,
+        446
+      ],
+      [
+        474,
+        544
+      ],
+      [
+        1935,
+        1959
+      ],
+      [
+        2710,
+        2718
+      ],
+      [
+        3088,
+        3197
+      ]
+    ],
+    "exits": [
+      {
+        "lap": 1,
+        "start": 1130,
+        "time_ms": 5655.48,
+        "pos": 4448,
+        "speed": 883,
+        "start_yaw": 56.4,
+        "min_yaw": -42.6,
+        "max_yaw": 56.4,
+        "span": 99.0,
+        "min_pulse": 1536,
+        "max_pulse": 1854,
+        "min_diff": -27,
+        "max_diff": 0,
+        "applied": 0,
+        "loss_ms": 0.0,
+        "severe": false,
+        "late": 0,
+        "missed": 0,
+        "first_reverse_ms": null,
+        "first_reverse_ai": null
+      },
+      {
+        "lap": 2,
+        "start": 3465,
+        "time_ms": 17330.22,
+        "pos": 4566,
+        "speed": 861,
+        "start_yaw": 51.5,
+        "min_yaw": -40.9,
+        "max_yaw": 51.5,
+        "span": 92.4,
+        "min_pulse": 1527,
+        "max_pulse": 1862,
+        "min_diff": -31,
+        "max_diff": 0,
+        "applied": 0,
+        "loss_ms": 0.0,
+        "severe": false,
+        "late": 0,
+        "missed": 0,
+        "first_reverse_ms": null,
+        "first_reverse_ai": null
+      }
+    ]
+  },
+  {
+    "id": "132d8070-00000009",
+    "serial": 9,
+    "req": 90,
+    "tail": true,
+    "params": "c4e5a659e8ac1e59",
+    "sha256": "3cf140394df7df0676b5625389d4258ea75ec1fc30b73403e66a307a9d34cafd",
+    "policy": "base",
+    "laps": [
+      12160,
+      23070
+    ],
+    "frames": 4612,
+    "clean_segments": 30,
+    "hz": 199.87,
+    "raw": 23071,
+    "miss": 4,
+    "late": 0,
+    "loss_ms": 585.0,
+    "preview_applied": 0,
+    "label_candidates": 2016,
+    "preview_in_candidates": 0,
+    "candidate_ranges": [
+      [
+        312,
+        391
+      ],
+      [
+        833,
+        968
+      ],
+      [
+        1046,
+        1145
+      ],
+      [
+        1288,
+        1674
+      ],
+      [
+        1852,
+        2053
+      ],
+      [
+        2116,
+        2149
+      ],
+      [
+        2206,
+        2238
+      ],
+      [
+        2299,
+        2418
+      ],
+      [
+        2452,
+        2723
+      ],
+      [
+        3027,
+        3160
+      ],
+      [
+        3302,
+        3341
+      ],
+      [
+        3399,
+        3435
+      ],
+      [
+        3572,
+        3646
+      ],
+      [
+        3921,
+        3946
+      ],
+      [
+        4006,
+        4240
+      ],
+      [
+        4305,
+        4337
+      ],
+      [
+        4394,
+        4433
+      ],
+      [
+        4490,
+        4514
+      ],
+      [
+        4572,
+        4597
+      ]
+    ],
+    "quarantine_ranges": [
+      [
+        509,
+        517
+      ],
+      [
+        519,
+        551
+      ],
+      [
+        578,
+        646
+      ],
+      [
+        2758,
+        2767
+      ]
+    ],
+    "exits": [
+      {
+        "lap": 1,
+        "start": 1256,
+        "time_ms": 6285.67,
+        "pos": 4446,
+        "speed": 918,
+        "start_yaw": 35.4,
+        "min_yaw": -40.1,
+        "max_yaw": 35.6,
+        "span": 75.7,
+        "min_pulse": 1539,
+        "max_pulse": 1857,
+        "min_diff": -23,
+        "max_diff": 0,
+        "applied": 0,
+        "loss_ms": 0.0,
+        "severe": false,
+        "late": 0,
+        "missed": 0,
+        "first_reverse_ms": null,
+        "first_reverse_ai": null
+      },
+      {
+        "lap": 2,
+        "start": 3442,
+        "time_ms": 17220.5,
+        "pos": 4478,
+        "speed": 935,
+        "start_yaw": 34.7,
+        "min_yaw": -42.1,
+        "max_yaw": 34.7,
+        "span": 76.80000000000001,
+        "min_pulse": 1534,
+        "max_pulse": 1856,
+        "min_diff": -26,
+        "max_diff": 0,
+        "applied": 0,
+        "loss_ms": 0.0,
+        "severe": false,
+        "late": 0,
+        "missed": 2,
+        "first_reverse_ms": null,
+        "first_reverse_ai": null
+      }
+    ]
+  },
+  {
+    "id": "132d8070-0000000a",
+    "serial": 10,
+    "req": 100,
+    "tail": false,
+    "params": "c4e5a659e8ac1e59",
+    "sha256": "c73d810a6eedf6b489ca108eec6b603921c76d9eeab3607c12d634daa029100f",
+    "policy": "preview",
+    "laps": [
+      11174,
+      22229
+    ],
+    "frames": 4440,
+    "clean_segments": 19,
+    "hz": 199.69,
+    "raw": 22221,
+    "miss": 12,
+    "late": 3,
+    "loss_ms": 1934.5,
+    "preview_applied": 1785,
+    "label_candidates": 650,
+    "preview_in_candidates": 433,
+    "candidate_ranges": [
+      [
+        216,
+        286
+      ],
+      [
+        1576,
+        1614
+      ],
+      [
+        1692,
+        1744
+      ],
+      [
+        1875,
+        1959
+      ],
+      [
+        2036,
+        2073
+      ],
+      [
+        2628,
+        2653
+      ],
+      [
+        2864,
+        3052
+      ],
+      [
+        3128,
+        3161
+      ],
+      [
+        3217,
+        3244
+      ],
+      [
+        3634,
+        3659
+      ],
+      [
+        3813,
+        3847
+      ],
+      [
+        3902,
+        3939
+      ]
+    ],
+    "quarantine_ranges": [
+      [
+        468,
+        542
+      ],
+      [
+        1082,
+        1449
+      ],
+      [
+        2227,
+        2608
+      ],
+      [
+        2689,
+        2697
+      ],
+      [
+        3263,
+        3613
+      ],
+      [
+        4096,
+        4242
+      ]
+    ],
+    "exits": [
+      {
+        "lap": 1,
+        "start": 1132,
+        "time_ms": 5679.82,
+        "pos": 4839,
+        "speed": 999,
+        "start_yaw": 83.1,
+        "min_yaw": -94.9,
+        "max_yaw": 83.1,
+        "span": 178.0,
+        "min_pulse": 1313,
+        "max_pulse": 2540,
+        "min_diff": -25,
+        "max_diff": 20,
+        "applied": 0,
+        "loss_ms": 299.47,
+        "severe": true,
+        "late": 0,
+        "missed": 0,
+        "first_reverse_ms": 70.2,
+        "first_reverse_ai": false
+      },
+      {
+        "lap": 2,
+        "start": 3313,
+        "time_ms": 16589.98,
+        "pos": 4925,
+        "speed": 999,
+        "start_yaw": 81.7,
+        "min_yaw": -89.8,
+        "max_yaw": 81.7,
+        "span": 171.5,
+        "min_pulse": 1317,
+        "max_pulse": 2515,
+        "min_diff": -26,
+        "max_diff": 21,
+        "applied": 36,
+        "loss_ms": 114.92,
+        "severe": true,
+        "late": 0,
+        "missed": 0,
+        "first_reverse_ms": 65.0,
+        "first_reverse_ai": false
+      }
+    ]
+  },
+  {
+    "id": "132d8070-0000000b",
+    "serial": 11,
+    "req": 100,
+    "tail": false,
+    "params": "c4e5a659e8ac1e59",
+    "sha256": "cb6b37683c2bb7cd4954b203b3b08872edf59591dc224a64bfaec729959a12e6",
+    "policy": "preview",
+    "laps": [
+      10964,
+      21984
+    ],
+    "frames": 4395,
+    "clean_segments": 25,
+    "hz": 199.86,
+    "raw": 21986,
+    "miss": 5,
+    "late": 1,
+    "loss_ms": 1764.3,
+    "preview_applied": 1633,
+    "label_candidates": 989,
+    "preview_in_candidates": 498,
+    "candidate_ranges": [
+      [
+        193,
+        353
+      ],
+      [
+        600,
+        634
+      ],
+      [
+        1530,
+        1578
+      ],
+      [
+        1643,
+        1672
+      ],
+      [
+        1752,
+        1922
+      ],
+      [
+        2063,
+        2118
+      ],
+      [
+        2581,
+        2636
+      ],
+      [
+        2945,
+        3070
+      ],
+      [
+        3232,
+        3259
+      ],
+      [
+        3725,
+        3803
+      ],
+      [
+        3881,
+        3964
+      ],
+      [
+        4026,
+        4151
+      ]
+    ],
+    "quarantine_ranges": [
+      [
+        445,
+        453
+      ],
+      [
+        800,
+        851
+      ],
+      [
+        1085,
+        1433
+      ],
+      [
+        2189,
+        2495
+      ],
+      [
+        2672,
+        2680
+      ],
+      [
+        2683,
+        2741
+      ],
+      [
+        3275,
+        3625
+      ]
+    ],
+    "exits": [
+      {
+        "lap": 1,
+        "start": 1134,
+        "time_ms": 5675.0,
+        "pos": 4833,
+        "speed": 956,
+        "start_yaw": 77.0,
+        "min_yaw": -95.9,
+        "max_yaw": 83.5,
+        "span": 179.4,
+        "min_pulse": 1311,
+        "max_pulse": 2524,
+        "min_diff": -25,
+        "max_diff": 30,
+        "applied": 72,
+        "loss_ms": 330.0,
+        "severe": true,
+        "late": 1,
+        "missed": 4,
+        "first_reverse_ms": 135.2,
+        "first_reverse_ai": true
+      },
+      {
+        "lap": 2,
+        "start": 3324,
+        "time_ms": 16635.0,
+        "pos": 4953,
+        "speed": 988,
+        "start_yaw": 82.8,
+        "min_yaw": -104.3,
+        "max_yaw": 91.2,
+        "span": 195.5,
+        "min_pulse": 1314,
+        "max_pulse": 2600,
+        "min_diff": -25,
+        "max_diff": 29,
+        "applied": 27,
+        "loss_ms": 374.72,
+        "severe": true,
+        "late": 0,
+        "missed": 0,
+        "first_reverse_ms": 110.0,
+        "first_reverse_ai": false
+      }
+    ]
+  },
+  {
+    "id": "132d8070-0000000c",
+    "serial": 12,
+    "req": 100,
+    "tail": true,
+    "params": "c4e5a659e8ac1e59",
+    "sha256": "a9bbe82c22f9ecd3580a9a298f7b65c9cfd1ec78d118a9c4d055b5229634f656",
+    "policy": "preview_tail",
+    "laps": [
+      10950,
+      21320
+    ],
+    "frames": 4255,
+    "clean_segments": 23,
+    "hz": 199.53,
+    "raw": 21304,
+    "miss": 21,
+    "late": 4,
+    "loss_ms": 1210.0,
+    "preview_applied": 1676,
+    "label_candidates": 1151,
+    "preview_in_candidates": 624,
+    "candidate_ranges": [
+      [
+        209,
+        370
+      ],
+      [
+        629,
+        820
+      ],
+      [
+        1522,
+        1557
+      ],
+      [
+        1632,
+        1723
+      ],
+      [
+        1783,
+        1813
+      ],
+      [
+        1944,
+        1970
+      ],
+      [
+        2207,
+        2271
+      ],
+      [
+        2706,
+        2759
+      ],
+      [
+        2811,
+        2929
+      ],
+      [
+        3068,
+        3296
+      ],
+      [
+        3518,
+        3568
+      ],
+      [
+        3630,
+        3674
+      ],
+      [
+        4180,
+        4240
+      ]
+    ],
+    "quarantine_ranges": [
+      [
+        452,
+        460
+      ],
+      [
+        1028,
+        1407
+      ],
+      [
+        2561,
+        2569
+      ],
+      [
+        3908,
+        4037
+      ]
+    ],
+    "exits": [
+      {
+        "lap": 1,
+        "start": 1077,
+        "time_ms": 5395.34,
+        "pos": 4769,
+        "speed": 985,
+        "start_yaw": 84.0,
+        "min_yaw": -99.7,
+        "max_yaw": 86.8,
+        "span": 186.5,
+        "min_pulse": 1313,
+        "max_pulse": 2600,
+        "min_diff": -40,
+        "max_diff": 30,
+        "applied": 35,
+        "loss_ms": 399.89,
+        "severe": true,
+        "late": 1,
+        "missed": 2,
+        "first_reverse_ms": 114.8,
+        "first_reverse_ai": false
+      },
+      {
+        "lap": 2,
+        "start": 3186,
+        "time_ms": 15965.13,
+        "pos": 4866,
+        "speed": 1024,
+        "start_yaw": 43.3,
+        "min_yaw": -45.1,
+        "max_yaw": 43.3,
+        "span": 88.4,
+        "min_pulse": 1542,
+        "max_pulse": 1864,
+        "min_diff": -29,
+        "max_diff": 0,
+        "applied": 98,
+        "loss_ms": 0.0,
+        "severe": false,
+        "late": 1,
+        "missed": 2,
+        "first_reverse_ms": null,
+        "first_reverse_ai": null
+      }
+    ]
+  }
+]

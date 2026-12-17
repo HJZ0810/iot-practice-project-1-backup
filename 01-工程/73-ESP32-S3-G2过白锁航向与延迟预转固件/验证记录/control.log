@@ -1,0 +1,15 @@
+PASS speed=50 type=4 sign=1 map=1 fire_mm=-1.0 min_outer=50.0
+PASS speed=50 type=1 sign=1 map=1 fire_mm=10.0 min_outer=-1.0
+PASS speed=50 type=2 sign=1 map=1 fire_mm=25.0 min_outer=-1.0
+PASS speed=50 type=3 sign=-1 map=0 fire_mm=-1.0 min_outer=42.0
+PASS speed=50 type=3 sign=-1 map=1 fire_mm=-1.0 min_outer=42.0
+PASS speed=50 type=3 sign=1 map=0 fire_mm=-1.0 min_outer=42.0
+PASS speed=50 type=3 sign=1 map=1 fire_mm=-1.0 min_outer=42.0
+PASS speed=100 type=4 sign=1 map=1 fire_mm=-1.0 min_outer=100.0
+PASS speed=100 type=1 sign=1 map=1 fire_mm=10.0 min_outer=100.0
+PASS speed=100 type=2 sign=1 map=1 fire_mm=25.0 min_outer=100.0
+PASS speed=100 type=3 sign=-1 map=0 fire_mm=-1.0 min_outer=42.0
+PASS speed=100 type=3 sign=-1 map=1 fire_mm=-1.0 min_outer=42.0
+PASS speed=100 type=3 sign=1 map=0 fire_mm=-1.0 min_outer=42.0
+PASS speed=100 type=3 sign=1 map=1 fire_mm=-1.0 min_outer=42.0
+PASS 37/40/43 both sides, ACK 1/2/3 or no reply

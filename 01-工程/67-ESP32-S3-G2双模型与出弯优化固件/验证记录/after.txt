@@ -1,0 +1,5 @@
+d40592482b14 1.6.45-g2 ota_1 age 5 7457bbfd6f6b63a7bf81f26afdabc59d4b6dfe7f333ee477f6882abd826712e8
+package_pending False
+G2H5 probe 100c39d7 capacity=1966080 n=128 total_us=11558 peak_us=839 invalid=0
+last status 24 cloud_connected  [0, 0] [0.0, 0.0]
+PASS confirmed new board image

@@ -1,0 +1,18 @@
+new12 centre 5.271 4.724 pct -10.4 assist ms 1850 peak extra 0.189 pulse count 26 throttle 87.71 87.71
+active seq [ 29  37  58  67 111 119 127 128 153 183 191 200 224 242 243 263 264 286
+ 287 291 292 300 316 338 352 358 398 408 415 416 435 456]
+201 [0.113 5.663] [0.195 9.053]
+new480 centre 5.534 5.085 pct -8.1 assist ms 1410 peak extra 0.19 pulse count 19 throttle 87.292 87.292
+active seq [507 520 536 537 559 560 582 608 615 639 653 671 672 730 753 754 792 815
+ 829 855 873 914 915 931]
+561 [0.07  3.824] [ 0.204 11.052]
+673 [ 0.27  13.539] [ 0.364 18.199]
+793 [-0.025 -2.006] [0.047 2.036]
+run14 centre 3.551 3.237 pct -8.8 assist ms 560 peak extra 0.17 pulse count 9 throttle 92.052 92.052
+run2674 centre 6.267 5.375 pct -14.2 assist ms 1630 peak extra 0.169 pulse count 23 throttle 89.146 89.146
+run1771 centre 3.221 2.856 pct -11.3 assist ms 315 peak extra 0.139 pulse count 6 throttle 82.253 82.253
+run2069 centre 1.695 1.474 pct -13.0 assist ms 885 peak extra 0.178 pulse count 13 throttle 84.9 84.9
+classic33 centre 3.318 2.927 pct -11.8 assist ms 785 peak extra 0.137 pulse count 11 throttle 86.925 86.925
+trace31 centre 9.437 8.437 pct -10.6 assist ms 3675 peak extra 0.19 pulse count 44 throttle 87.479 87.479
+fast32 centre 11.393 10.172 pct -10.7 assist ms 2910 peak extra 0.172 pulse count 36 throttle 86.441 86.441
+video32 centre 10.0 8.904 pct -11.0 assist ms 2380 peak extra 0.172 pulse count 33 throttle 84.742 84.742
