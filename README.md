@@ -2,7 +2,7 @@
 
 本仓库归档 ESP32-S3 巡线固件与底板资料。下文按**从旧到新**列出全部固件版本，各版本的工程目录、文档、烧录固件与截图见后文对应章节。
 
-AI 模型文件快捷入口：[models/](models/)（`g2_preview.h` 驾驶预测模型、`gray_weights.h` 灰度识别权重、`patch_tree.h` 补丁分类决策树）。
+AI 模型（驾驶预测 / 灰度识别 / 补丁分类）的说明与文件入口见 [AI 模型](#ai-模型)。
 
 ## 全部固件版本一览（从旧到新）
 
@@ -107,6 +107,41 @@ AI 模型文件快捷入口：[models/](models/)（`g2_preview.h` 驾驶预测�
 | 84 | 1.6.62-g2 | 双弯独立计距与白区出口修复 | [v1.6.62-g2](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.6.62-g2) |
 
 注：部分快照 1.4.10 / 1.4.17 / 1.4.18 仅存局部文件，见 [01-工程/早期固件-1.1.0至1.4.26/部分快照/](01-工程/早期固件-1.1.0至1.4.26/)，无独立 Release。
+
+## AI 模型
+
+仓库包含三套端侧 AI 模型，入口文件集中在 [models/](models/)，与 [84 号归档工程（1.6.62-g2）](01-工程/84-ESP32-S3-G2双弯独立计距与白区出口修复固件/) 的 `main/` 内同名文件逐字节一致。三套模型均为纯 C 内联推理，不依赖外部推理服务。
+
+### 驾驶预测模型（智驾大模型）· [g2_preview.h](models/g2_preview.h)
+
+运行在 ESP32-S3 车端的轻量驾驶预测模型：直接读取循迹与车身状态，输出对转向舵机、双轮差速、偏航角速度与车速的实时修正量，以 5 ms 控制周期嵌入现有巡线闭环，不需要改动底层控制结构。
+
+| 项目 | 说明 |
+|---|---|
+| 权重与文件 | `g2_off`（甩尾关）/ `g2_on`（甩尾开）两套，各 **7,136 字节**（1784 个 float）；含格式化的头文件共 65,918 字节 |
+| 数据结构 | `g2_model { float w[1152], b[32], u[512], c[16], v[64], d[4], scale[4]; }` |
+| 网络结构 | 36 → 32（ReLU）→ 16（ReLU）→ 4 路输出；转向、差速两路经一阶平滑（系数 0.4） |
+| 输入（36 维） | 5 个时窗（0 / 10 / 25 / 50 / 100 ms）× 6 特征（黑线中心与宽度、舵量、差速 ÷0.42、偏航角速度 ÷120、车速 ÷1100），加 油门请求 ÷100、左右轮 tick 差 ÷300、tick 和 ÷1600、当前线位与宽度、尾段标志 |
+| 输出（4 路） | 转向、差速、偏航角速度、车速的残差（基准值 + 输出 × scale，带幅值限幅） |
+| 观测窗口 | 最近 21 个 5 ms 观测（跨度 85–115 ms）满窗后开始推理 |
+| 启用门 | `preview_selected()`：竞速、无地图、100% 油门、AI 开、差速开；另需满足 `race_preview_apply()` 内部条件（跨度 85–115 ms、车速 120–1200 mm/s、线位有效、非脉冲段等）及外部条件（无制动 / 恢复 / 丢线 / 补丁脱离，编码器与里程标定有效） |
+| 调用链 | [race_preview.c](01-工程/84-ESP32-S3-G2双弯独立计距与白区出口修复固件/main/race_preview.c) `race_preview_apply()` → `g2_preview()`；控制循环调用点在 [app_main.c](01-工程/84-ESP32-S3-G2双弯独立计距与白区出口修复固件/main/app_main.c)，返回 true 时将 steer / left / right 写回并置 `status.track_ai_used` |
+| 诊断接口 | `preview_risk()`、`preview_benchmark()`、`preview_json()`；状态字段 `track_ai_used`、`track_ai_inferred`、`track_ai_us`、`track_ai_peak_us` |
+| 训练与导出 | [model45/](01-工程/67-ESP32-S3-G2双模型与出弯优化固件/model45/)（`dataset.py`、`export.py`、`off.npz`、`on.npz`、`manifest.json`、`audit.py` 等），数据来自 1.6.42 采集的实跑双圈记录 |
+
+### 灰度识别模型 · [gray_weights.h](models/gray_weights.h)
+
+- 灰度黑线识别权重（INT8），22,904 字节；输入为 48 ms 的 8 路灰度历史（1 ms 采样、黑 = 1、OUT1 为 bit0）
+- 输出 `gray_observation_t`：可见性（NO_LINE / AMBIGUOUS / VISIBLE）、线位掩码、中心半间距、趋势（左 / 稳 / 右）及两项置信 margin
+- 调用：[gray_model.c](01-工程/84-ESP32-S3-G2双弯独立计距与白区出口修复固件/main/gray_model.c) `gray_model_predict(history)` ← [ai_track.c](01-工程/84-ESP32-S3-G2双弯独立计距与白区出口修复固件/main/ai_track.c) `ai_observer_update()`
+- 对应“仅识别模式”。
+
+### 补丁分类决策树 · [patch_tree.h](models/patch_tree.h)
+
+- 39 节点 / 156 字节，最长路径 6 次比较；由 [model57/train.py](01-工程/84-ESP32-S3-G2双弯独立计距与白区出口修复固件/model57/train.py) 从实跑与合成样本生成
+- 输出：单十字 A（左发）、双十字 B（右发）、白补丁 C（直行不发射）
+- 调用：[patch_ai.h](01-工程/84-ESP32-S3-G2双弯独立计距与白区出口修复固件/main/patch_ai.h) `patch_step()`，统一用于云台巡航打靶判定
+- 对应“识别 + 决策 + 操控模式”中的补丁识别环节。
 
 ## ESP32-S3 G2 摩擦圆漂移固件 · 1.7.0 g2
 
