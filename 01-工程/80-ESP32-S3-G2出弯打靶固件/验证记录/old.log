@@ -1,0 +1,8 @@
+request 80
+event 742 pan last 10 frames [1. 1. 1. 1. 1. 1. 1. 1. 1. 1.]
+event 1979 pan last 10 frames [-1. -1. -1. -1. -1. -1. -1. -1. -1. -1.]
+event 3133 pan last 10 frames [1. 1. 1. 1. 1. 1. 1. 1. 1. 1.]
+event 4357 pan last 10 frames [-1. -1. -1. -1. -1. -1. -1. -1. -1. -1.]
+end mm 19647.6 AI ticks [ 742 1979 3133 4357] send ticks [ 742 1979 3133 4357] classes [2. 1. 2. 1.] second lap [21784. 15664.     0.]
+events at mm [ 2801.6  7924.2 12735.4 17865. ] initial brake ticks [0 1]
+PASS recorded B/A both laps with prepan, second lap held out, no mid-lap brakes

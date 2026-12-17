@@ -1,0 +1,10 @@
+d40592482b14 1.6.58-g2 ota_0 7cd0c7e19f9e84dfff59736e34ef844a86141e0c69b6fa27afc4102fa9a724b5 age 3 pending False
+active
+dashboard.html 73a84fe7d4c68d7c3d5c789effcbe03071859ac3e836e205331a42d6eb2ae97d
+relay.py 1ae33d8faef64e5f6c80364ffd108ac6ed03b6b0037535d8225f7f3ebc586544
+backup /var/backups/trail-car-diag/pre-1659-20261217-101254
+active
+http://127.0.0.1:18765/ 200 04f52ed2e1682fcdc8ae305f4780019553a9511554c0236408e4be468e07e14d
+https://iot.luo-jin-ai.com/trail-car/ 200 04f52ed2e1682fcdc8ae305f4780019553a9511554c0236408e4be468e07e14d
+PASS dashboard local and public
+PASS server release 1.6.59-g2

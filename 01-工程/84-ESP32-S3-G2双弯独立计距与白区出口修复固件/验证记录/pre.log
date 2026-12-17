@@ -1,0 +1,9 @@
+1.6.61-g2 ota_0 29bd1abbb2d4ecdda290682e3967d5bbfb2699a54d425710f038a8dca4ee90a2 6 False
+active
+dashboard.html 6cb63ff672e415d6597cad18d4d31acef06b3da2926c01eda70326e3aaa3cda7
+relay.py c0b899d6fbf02d0de23897215a6bfa5ac2be0a93cfa43bb87ce72476e70d8f19
+http://127.0.0.1:18765/ 200 6cb63ff672e415d6597cad18d4d31acef06b3da2926c01eda70326e3aaa3cda7
+https://iot.luo-jin-ai.com/trail-car/ 200 6cb63ff672e415d6597cad18d4d31acef06b3da2926c01eda70326e3aaa3cda7
+logs (48000, '2026-12-17 11:01:53', 0)
+ir_events (1034, '2026-12-17 10:11:34', 0)
+journal {'target,': 0, 'track_ai': 0, 'exit_shot': 0, '/api/status': 19, 'Traceback': 0}

@@ -1,0 +1,8 @@
+request 80
+real input: patch mm [ 2801.6  7924.2 12735.4 17865. ] origin mm [ 2737.229  7677.373 12642.287 17596.334] aim mm [ 2932.5  7873.1 12836.  17788. ] send mm [ 2992.8  7945.5 12897.1 17860.9] sides [ 1. -1.  1. -1.]
+PASS recorded two laps, no repeat; strict distance even after crossing
+cm 0 after exit, first IR cm [6.02 7.15 5.93 7.1 ] after optical event cm [ -0.42 -17.53  -3.38 -19.77]
+cm 5 after exit, first IR cm [11.23 12.27 11.07 12.23] after optical event cm [  4.79 -12.41   1.76 -14.64]
+cm 10 after exit, first IR cm [16.08 17.03 15.87 16.98] after optical event cm [ 9.64 -7.65  6.56 -9.89]
+cm 20 after exit, first IR cm [25.56 26.81 25.48 26.46] after optical event cm [19.12  2.13 16.17 -0.41]
+PASS 144 strict distances 0/20/50, pan left 30 right 20, all orders, all speeds, both directions, white, laps, no mid-course braking

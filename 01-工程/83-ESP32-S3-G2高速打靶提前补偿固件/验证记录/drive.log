@@ -1,0 +1,16 @@
+PASS MG996R side=-1 pause=0 slew=900 target=1833 us reached=70 sent=110 centered=315 ms
+PASS MG996R side=-1 pause=0 slew=900 target=1722 us reached=45 sent=85 centered=265 ms
+PASS MG996R side=-1 pause=0 slew=500 target=1833 us reached=70 sent=110 centered=315 ms
+PASS MG996R side=-1 pause=0 slew=500 target=1722 us reached=45 sent=85 centered=265 ms
+PASS MG996R side=-1 pause=1 slew=900 target=1811 us reached=345 sent=560 centered=1660 ms
+PASS MG996R side=-1 pause=1 slew=900 target=1700 us reached=225 sent=560 centered=1540 ms
+PASS MG996R side=-1 pause=1 slew=500 target=1811 us reached=625 sent=685 centered=2140 ms
+PASS MG996R side=-1 pause=1 slew=500 target=1700 us reached=400 sent=560 centered=1795 ms
+PASS MG996R side=+1 pause=0 slew=900 target=1167 us reached=70 sent=110 centered=315 ms
+PASS MG996R side=+1 pause=0 slew=900 target=1278 us reached=45 sent=85 centered=265 ms
+PASS MG996R side=+1 pause=0 slew=500 target=1167 us reached=70 sent=110 centered=315 ms
+PASS MG996R side=+1 pause=0 slew=500 target=1278 us reached=45 sent=85 centered=265 ms
+PASS MG996R side=+1 pause=1 slew=900 target=1189 us reached=350 sent=560 centered=1660 ms
+PASS MG996R side=+1 pause=1 slew=900 target=1300 us reached=225 sent=560 centered=1540 ms
+PASS MG996R side=+1 pause=1 slew=500 target=1189 us reached=625 sent=685 centered=2140 ms
+PASS MG996R side=+1 pause=1 slew=500 target=1300 us reached=400 sent=560 centered=1795 ms

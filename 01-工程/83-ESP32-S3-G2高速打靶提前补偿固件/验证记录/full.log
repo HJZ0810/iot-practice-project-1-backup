@@ -1,0 +1,20 @@
+hist10 2180 divergences 0 first mm - bridges 0 brakes 2 2 arm 934 shots 0
+hist11 2139 divergences 0 first mm - bridges 0 brakes 2 2 arm 938 shots 0
+plain 1930 divergences 0 first mm - bridges 0 brakes 2 2 arm 926 shots 0
+patch 1930 divergences 261 first mm 4775.0 bridges 0 brakes 2 2 arm 569 shots 2
+blink 1930 divergences 261 first mm 4775.0 bridges 0 brakes 2 2 arm 569 shots 2
+edge 1930 divergences 261 first mm 4775.0 bridges 0 brakes 2 2 arm 569 shots 2
+sustained 1265 divergences 1 first mm 6320.1 bridges 0 brakes 3 2 arm 540 shots 0
+offset50_-1 1930 divergences 228 first mm 4775.0 bridges 0 brakes 2 2 arm 569 shots 2
+offset50_1 1930 divergences 228 first mm 4775.0 bridges 0 brakes 2 2 arm 569 shots 2
+offset80_-1 1930 divergences 223 first mm 4775.0 bridges 0 brakes 2 2 arm 569 shots 2
+offset80_1 1930 divergences 223 first mm 4775.0 bridges 0 brakes 2 2 arm 569 shots 2
+offset90_-1 1930 divergences 225 first mm 4775.0 bridges 0 brakes 2 2 arm 569 shots 2
+offset90_1 1930 divergences 225 first mm 4775.0 bridges 0 brakes 2 2 arm 569 shots 2
+offset100_-1 1930 divergences 252 first mm 4775.0 bridges 0 brakes 2 2 arm 569 shots 2
+offset100_1 1930 divergences 252 first mm 4775.0 bridges 0 brakes 2 2 arm 569 shots 2
+PASS sustained search 1930 ticks, no loss latch, duty [65.     48.6336]
+PASS history steering, wheels, brake, AI, patches, no map
+PASS swapped A/B, no hints, manual stop during >5 s loss, re-acquisition
+PASS 144 runs: 6 orders, 4 duty/speed pairs, 2 directions, C 540/600/680 mm, B gap 75/140/445 mm, noise
+PASS first IR same tick as AI decision; C return, finish and shot times checked

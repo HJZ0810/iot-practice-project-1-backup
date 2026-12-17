@@ -1,0 +1,3 @@
+PASS no confirmed turn, two optical markers, no shot
+PASS two shots without optical markers; C straight ignored
+PASS new turn cancels unfinished 2 m request; no patch fallback, no stop

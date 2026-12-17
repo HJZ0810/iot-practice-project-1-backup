@@ -1,0 +1,4 @@
+PASS v29-v33 migrations, retained pan calibration, fixed preset, v34 independent distances, angle range and persistence, exit 0-200, finish 0-500
+PASS 4008 lap-distance cases; 8-lap cap, actual closure origin, encoder fault, timeout
+PASS G27 and G28
+{'start_frame': 4210, 'requested_cm': 80, 'travel_mm': 800, 'ms': 800.36} []

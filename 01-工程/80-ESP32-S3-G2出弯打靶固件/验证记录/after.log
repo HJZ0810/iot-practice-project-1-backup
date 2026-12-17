@@ -1,0 +1,6 @@
+d40592482b14 1.6.58-g2 ota_0 7cd0c7e19f9e84dfff59736e34ef844a86141e0c69b6fa27afc4102fa9a724b5 age 2 pending False
+active
+PASS final OTA and idle beacon
+http://127.0.0.1:18765/ 200 73a84fe7d4c68d7c3d5c789effcbe03071859ac3e836e205331a42d6eb2ae97d
+https://iot.luo-jin-ai.com/trail-car/ 200 73a84fe7d4c68d7c3d5c789effcbe03071859ac3e836e205331a42d6eb2ae97d
+PASS dashboard local and public

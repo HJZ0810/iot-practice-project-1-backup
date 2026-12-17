@@ -1,0 +1,6 @@
+2 13 cm, first 8.18 9.78 third 7.84 10.05 shift 0.0 0.0 0.0
+3 13 cm, first 8.6 10.63 third 7.84 10.05 shift 0.42 0.74 0.85
+4 13 cm, first 9.86 12.32 third 7.84 10.05 shift 1.68 2.06 2.54
+5 13 cm, first 11.11 12.77 third 7.84 10.05 shift 2.93 2.95 2.99
+2 15 cm, first 8.18 9.78 third 9.56 12.21 shift 1.71 1.78 2.16
+PASS independent first and third bend settings, 80 simulated submissions, B-C-A

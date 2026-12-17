@@ -1,0 +1,15 @@
+PASS 390 timing in arrival order, partial, completed, cache, multi, reset
+PASS 390 exit distance save/readback, independent finish, gyro, launch and exclusive mode
+PASS 390 no cloud launch without LAN
+PASS 390 prepan and stationary burst mutually exclusive
+PASS 390 blank plan/local save/reload/drag/swap/rotate/running/pan/no course requests
+PASS 1536 timing in arrival order, partial, completed, cache, multi, reset
+PASS 1536 exit distance save/readback, independent finish, gyro, launch and exclusive mode
+PASS 1536 no cloud launch without LAN
+PASS 1536 prepan and stationary burst mutually exclusive
+PASS 1536 blank plan/local save/reload/drag/swap/rotate/running/pan/no course requests
+PASS 320 timing in arrival order, partial, completed, cache, multi, reset
+PASS 320 exit distance save/readback, independent finish, gyro, launch and exclusive mode
+PASS 320 no cloud launch without LAN
+PASS 320 prepan and stationary burst mutually exclusive
+PASS 320 blank plan/local save/reload/drag/swap/rotate/running/pan/no course requests

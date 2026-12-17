@@ -1,0 +1,15 @@
+PASS no training, trace, event logger, upload path or recorder endpoints in firmware
+PASS unchanged optical AI, previous settings retained, exit shot parameter added
+PASS embedded gray_w0 3328
+PASS embedded gray_b0 128
+PASS embedded gray_w1 768
+PASS embedded gray_b1 96
+PASS embedded gray_w2 840
+PASS embedded gray_b2 140
+PASS embedded gray_masks 30
+PASS embedded gray_centers 30
+PASS embedded off 7136 bytes d7f7c2d2fc352dad6f2c829a5ac3a805f66e0905cc7ce02ab5f1984f70268218
+PASS embedded on 7136 bytes 019c93ccd9518aa2c77effe981bc981105780e1be58b20a421f0a14a546b3a51
+PASS version 1.6.61-g2 / previous parameters and partitions / ELF 29bd1abbb2d4ecdda290682e3967d5bbfb2699a54d425710f038a8dca4ee90a2
+SHA256 533bf5427b9fa17807bed7686ccdbd9d6af2fbd1286e73bfda69dfef29b16102
+PASS embedded patch classifier 156 bytes

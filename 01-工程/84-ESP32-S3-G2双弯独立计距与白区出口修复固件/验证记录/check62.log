@@ -1,0 +1,11 @@
+PASS 32 100-duty injected exits, both steering signs, two speeds, C return, two shots, no stop
+edge 61 30mm steer us 1779 bridge 1 white ms 5390
+edge 62 30mm steer us 2107 bridge 0 white ms 5300
+outer 61 30mm steer us 1779 bridge 1 white ms 5400
+outer 62 30mm steer us 2107 bridge 0 white ms 5300
+pair 61 30mm steer us 1780 bridge 1 white ms 5300
+pair 62 30mm steer us 2107 bridge 0 white ms 5300
+spot 61 30mm steer us 1780 bridge 0 white ms 0
+spot 62 30mm steer us 1780 bridge 1 white ms 5300
+bias 61 30mm steer us 1698 bridge 1 white ms 5300
+bias 62 30mm steer us 1780 bridge 1 white ms 5300

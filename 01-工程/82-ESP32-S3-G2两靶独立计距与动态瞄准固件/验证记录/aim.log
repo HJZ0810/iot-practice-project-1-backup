@@ -1,0 +1,3 @@
+PASS arc removal, both directions, countersteer after 80 ms quiet, no rearm, white skipped, missing first, single trigger
+PASS 144 AIM simulations, 3 Hz +/-6 deg, longest to IR hold 95 ms, no brakes, clamps and IMU fallback
+Ideal command RMS error (20ms prediction, no shaft model) 4.168 -> 0.294 degrees
