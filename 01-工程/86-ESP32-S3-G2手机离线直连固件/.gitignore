@@ -1,0 +1,7 @@
+build/
+sdkconfig
+sdkconfig.old
+main/dashboard.gz
+__pycache__/
+*.pyc
+screens/

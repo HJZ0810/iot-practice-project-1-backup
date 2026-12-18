@@ -4,6 +4,8 @@
 
 AI 模型（驾驶预测 / 灰度识别 / 补丁分类）的说明与文件入口见 [AI 模型](#ai-模型)。
 
+**[手机热点离线版下载](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.6.64-g2-offline)** · [ESP32-S3 接线、首次烧录和手机升级](01-工程/86-ESP32-S3-G2手机离线直连固件/) · [界面截图](02-截图/86-手机离线直连/)
+
 ## 全部固件版本一览（从旧到新）
 
 | 存档编号 | 版本 | 主题 | Release |
@@ -106,6 +108,7 @@ AI 模型（驾驶预测 / 灰度识别 / 补丁分类）的说明与文件入�
 | 83 | 1.6.61-g2 | 高速打靶提前补偿 | [v1.6.61-g2](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.6.61-g2) |
 | 84 | 1.6.62-g2 | 双弯独立计距与白区出口修复 | [v1.6.62-g2](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.6.62-g2) |
 | 85 | 1.6.63-g2 | 低速自动换算与白区纠偏 | [v1.6.63-g2](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.6.63-g2) |
+| 86 | 1.6.64-g2-offline | 一氧化二氢 · 手机直连与离线升级 | [v1.6.64-g2-offline](https://github.com/HJZ0810/iot-practice-project-1-backup/releases/tag/v1.6.64-g2-offline) |
 
 注：部分快照 1.4.10 / 1.4.17 / 1.4.18 仅存局部文件，见 [01-工程/早期固件-1.1.0至1.4.26/部分快照/](01-工程/早期固件-1.1.0至1.4.26/)，无独立 Release。
 
