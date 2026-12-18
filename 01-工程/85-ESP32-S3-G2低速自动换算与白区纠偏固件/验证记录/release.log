@@ -1,0 +1,8 @@
+1.6.62-g2 ota_1 2880f7c7dd4d438f1f86ca0e47d1b60c272c4f8b36ebed98ee36eed65bb1f448 6 False
+/var/backups/trail-car-diag/pre-1663-20261217-123107
+active
+dashboard.html 56dc4f73af1f43d51cb860a8d3c7d6e90a645b4e500aa40401d85c0e5a78aa07
+relay.py 869f2a026c7e3c4cd21cdebd42e6d849f4f83bc78d56f5d94c16984d294eaf0c
+http://127.0.0.1:18765/ 200 56dc4f73af1f43d51cb860a8d3c7d6e90a645b4e500aa40401d85c0e5a78aa07
+https://iot.luo-jin-ai.com/trail-car/ 200 56dc4f73af1f43d51cb860a8d3c7d6e90a645b4e500aa40401d85c0e5a78aa07
+PASS release 1.6.63

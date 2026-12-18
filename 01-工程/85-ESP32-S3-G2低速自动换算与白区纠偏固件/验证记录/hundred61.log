@@ -1,0 +1,12 @@
+run 42 12
+80 sides [2. 1. 2. 1.] distance [ 2521.1  7715.6 12610.4 17713.4] yaw [ 80.6 275.4 448.3 633.3]
+run 42 13
+80 sides [2. 1. 2. 1.] distance [ 2721.9  7824.2 12760.2 17853.7] yaw [ 85.  275.4 447.7 634.4]
+run 42 14
+80 sides [2. 1. 2. 1.] distance [ 2597.6  7761.3 12639.1 17676.4] yaw [ 77.8 270.8 445.6 631.6]
+run 42 15
+run 44 10
+80 sides [2. 1. 2. 1.] distance [ 2915.5  8044.9 13001.7 18017.2] yaw [ 79.9 267.3 442.6 627.7]
+run 44 11
+80 sides [2. 1. 2. 1.] distance [ 2960.3  8073.5 12978.8 18118.6] yaw [ 85.6 269.7 443.7 632.7]
+PASS real 100% duty gyro/encoder inputs with synthetic marker positions, two laps each, 5 runs at 2/13 cm

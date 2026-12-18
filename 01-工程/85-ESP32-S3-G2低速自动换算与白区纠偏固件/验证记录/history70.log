@@ -1,0 +1,25 @@
+run 42 7
+distance 19801 flags 259
+first/third direction [ 1. -1.  1. -1.] total 19646.7 gate [ 2722.   7798.5 12622.6 17707.8] ir [ 2768.5  7839.7 12668.9 17749.3]
+v mm/s [696. 743. 699. 739.] delta mm [46.5 41.2 46.3 41.5]
+run 42 8
+distance 13949 flags 259
+first/third direction [ 1. -1.  1.] total 13948.6 gate [ 2626.8  7720.6 12564.9] ir [ 2672.8  7762.1 12612.4]
+v mm/s [696. 740. 704.] delta mm [46.  41.5 47.5]
+run 44 1
+distance 19802 flags 259
+first/third direction [ 1. -1.  1. -1.] total 19648.0 gate [ 3215.6  8280.6 13134.1 18197. ] ir [ 3261.3  8321.5 13180.4 18234. ]
+v mm/s [694. 736. 703. 730.] delta mm [45.7 40.9 46.3 37. ]
+run 44 2
+distance 19802 flags 259
+first/third direction [ 1. -1.  1. -1.] total 19647.5 gate [ 3101.3  8179.6 13049.8 18090.4] ir [ 3148.4  8216.8 13100.1 18130.8]
+v mm/s [700. 743. 711. 743.] delta mm [47.1 37.2 50.3 40.4]
+run 44 3
+distance 19803 flags 323
+first/third direction [ 1. -1.  1. -1.] total 19649.2 gate [ 3022.9  8080.9 12955.1 18019.9] ir [ 3069.2  8117.6 13001.2 18057. ]
+v mm/s [691. 730. 691. 727.] delta mm [46.3 36.7 46.1 37.1]
+run 44 4
+distance 19801 flags 323
+first/third direction [ 1. -1.  1. -1.] total 19648.6 gate [ 2921.3  8019.3 12871.3 17942.9] ir [ 2965.4  8060.1 12917.2 17979.8]
+v mm/s [719. 731. 750. 727.] delta mm [44.1 40.8 45.9 36.9]
+PASS six 70% traces with simulated B-C-A markers, 23 submissions
